@@ -11,7 +11,7 @@
 | `indelible.Imagery` | Deepfake prevention for insurance carriers | `~/indelible.Imagery` |
 | `indelible.Infrastructure` | Spatial reconstruction and analysis, with an environmental remote-sensing path | `~/indelible.Infrastructure` |
 | `indelible.Media` | Personally owned and operated content creation and distribution. Dormant | `~/indelible.Media` |
-| `indelible.Systems` | AI coordination and constraint. Not started | none yet |
+| `indelible.Systems` | AI coordination and constraint. Not started | `~/indelible.Systems` |
 
 **Lemma Cooperative is not a venture of `indelible.`** It is a separate entity and lives at `~/lemma`.
 
@@ -22,3 +22,5 @@
 | `website/` | **The unified website.** One site for `indelible.`, with a page serving as the main page for each venture, starting with `indelible.Imagery` and then `indelible.Infrastructure`. Moved from `indelible-blob` on 29 September 2026 |
 | `shared/` | The shared TypeScript library the website builds against. **A copy**, taken from `indelible-blob` on 29 September 2026; the ventures keep their own |
 | `package.json` | Ties `website/` and `shared/` together as one workspace |
+| `brand/` | **The unified `indelible.` brand kit and every wordmark and logo variant.** Every venture aligns to it; ventures differ only in the color of their name after the `indelible.` prefix (C.I.C., 29 September 2026). Moved from `indelible-blob/docs/products/indelible-imagery/brand/`. The kit file still carries its Imagery name and content until the content pass |
+| `docs/canon/THREAT_MODEL_GROUNDING.md` | The adversary base every venture's threat model builds on. Moved from `indelible-blob` on 29 September 2026 |
