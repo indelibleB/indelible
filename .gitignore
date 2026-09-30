@@ -1,0 +1,13 @@
+# Secrets
+.env
+.env.*
+
+# Dependencies and builds
+node_modules/
+dist/
+build/
+
+# OS and Windows download markers
+*:Zone.Identifier
+.DS_Store
+Thumbs.db
