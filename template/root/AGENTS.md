@@ -18,7 +18,7 @@
 
 ### 2. No agent commits without per-change approval
 
-**Agents propose diffs. The C.I.C. reviews. Commits happen on approval.** There is no exception to this and it is not a formality.
+**Agents propose diffs. The C.I.C. reviews. Commits happen on approval.** There is no exception to this and it is not a formality. **Ask before every commit and push, and version only at the end of the day or at a major operational milestone** (C.I.C., 1 October 2026): one approval covers one commit set, never the rest of a session.
 
 ⚠ **Git runs from Windows or from WSL** (C.I.C., 1 October 2026), **in a repository whose committed `.gitattributes` carries the template's line-ending rule.** Without it, WSL git reads Windows line endings as changes and reports phantom modifications across the tree, so use Windows git only until it lands. **Each side keeps its own config: set the commit identity and the GitHub host aliases on both.**
 

@@ -9,8 +9,9 @@ docs/technical/ledger/audits/
 .env
 .env.*
 
-# OS and Windows download markers
-*:Zone.Identifier
+# OS and Windows download markers. No colon: Windows git sees the colon as
+# a private-use character, so *:Zone.Identifier never matches there.
+*Zone.Identifier
 .DS_Store
 Thumbs.db
 

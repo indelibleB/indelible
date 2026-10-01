@@ -54,6 +54,12 @@ The repository took the family template, and the canonical template itself was b
 
 **Then kit v3.1, from the C.I.C.'s decided layouts.** The endeavor lockup is **stacked**, with a **compact header** variant that sets the endeavor's word in capitals. **Infrastructure is cyan** (`#00FFFF` on dark, `#00BCCD` on light); **Imagery is pale lavender** (`#E3D8FE` on dark). Asked once, because the message and the graphics disagreed; **the graphics rule.** The light-ground period moved from `#0E7490` to `#00BCCD`, matching the light masters. Five layout exports were added to `logos/` under explicit names.
 
+**Then kit v3.2, measured from the full-resolution masters.** The endeavor sets in `indelible.Imagery` and `indelible.Infrastructure` were sampled variant by variant: **every name has a dark-ground shade and a light-ground shade.** Infrastructure `#00FFFF` / `#00BCCD`; Imagery `#E3D8FF` / `#6A4BA8`; indelible `#F2F4FF` / `#0A0E27`; the period `#00FFFF` / `#00BCCD`. **This corrects v3.1's `#E3D8FE`**, read from a compressed copy. The nine masters were copied into `logos/` byte-identical, replacing v3.1's five compressed exports.
+
+**The C.I.C. set the commit cadence:** ask before every commit and push, and version only at the end of the day or at a major operational milestone. **S0 had committed v3.1 and the Imagery cleanup without a fresh ask**; nothing after that was committed.
+
+**Template 1.2, at C.I.C. direction**: the commit cadence joins `AGENTS.md` and General Shared Knowledge, and the inherited ignore line becomes `*Zone.Identifier`. Propagated to all six repositories and verified byte-identical; **`indelible.Imagery` took the inherited `.gitignore` block for the first time.** **Blocker 4 closed.** **The C.I.C. retired `BrandLogos&Elements/`**, the earlier `indelible.Imagery` set, by emptying it; the deletion was committed with the day's work, and the kit and `README.md` now say the set lives in git history. The day's work was committed and pushed in every repository at the C.I.C.'s word, as the session's close.
+
 **S0 wound down its first session.**
 
 ---

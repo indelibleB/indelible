@@ -12,8 +12,9 @@
 
 > **NEXT: support 1E on the event-card page, `indelible.wal.app/#/eventcards/rcon26`**, the hardest deadline here (Priority 1). **The brand kit is done as v3.0**; what it still owes is in Priority 3.
 >
-> *   **Awaiting the C.I.C.:** Imagery's light-ground color and the Media and Systems colors, later; full-resolution masters for the five lockup exports.
-> *   **Owed by S0:** template 1.2 with the `*Zone.Identifier` ignore fix (blocker 4). If the "endeavors" trial holds, a family-wide sweep from "venture", through the template.
+> *   **Awaiting the C.I.C.:** the Media and Systems colors, later; whether `indelible.Infrastructure`'s untracked `infrastructure-light-background-all-caps-smaller.png` is committed there (a copy is in this kit's `logos/`).
+> *   **Ask before every commit and push; version at the end of the day or at a milestone** (template 1.2).
+> *   **Owed by S0:** if the "endeavors" trial holds, a family-wide sweep from "venture", through the template.
 > *   **`shared/` is frozen** until the extraction (blocker 1). **This repository holds the canonical template, `template/`**: inherited text changes there first and propagates to all six.
 > *   **Weekly roll due at the end of Sunday 4 October**, in every repository with an active week document.
 
@@ -55,4 +56,8 @@
 **Then, at C.I.C. direction: the brand kit, v3.0.** Renamed `indelible_Brand_Kit.html` and rebuilt as the one kit for `indelible.` and every endeavor, from `logos/` only, with text-free symbols cut and the wordmark vectorized into `logos/`. Rendered and checked at desktop and phone widths. **Not carried over:** v2.0's Imagery voice spine, which is that venture's claim material. **Committed and pushed with the wind-down, in `indelible`, `indelible.Imagery`, `indelible.Infrastructure` and `indelible.Systems`.**
 
 **Then kit v3.1:** the C.I.C.'s stacked and compact lockups and the Infrastructure and Imagery colors. **In `indelible.Imagery`, the four held deletions were resolved:** three committed at the C.I.C.'s word, and **`mobile/assets/emoji_size_blob_icon.png` restored instead**, because `OnboardingOverlay.tsx:654` requires it and its deletion is what blocker 3c records as a build failure.
+
+**Then kit v3.2**, every endeavor shade measured from the masters. **The C.I.C. set the commit cadence after S0 committed v3.1 without a fresh ask. Lesson: an approval covers the commit it was given for, never the rest of the session.**
+
+**Closed the session with template 1.2** (the commit cadence and the ignore fix, blocker 4 closed) and one approved end-of-day commit per repository.
 

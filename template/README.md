@@ -1,6 +1,6 @@
 # The `indelible.` repository template
 
-**Version 1.1, 1 October 2026.** Built by S0 CoordinationHub at C.I.C. direction, the day after one repository became six.
+**Version 1.2, 1 October 2026.** Built by S0 CoordinationHub at C.I.C. direction, the day after one repository became six.
 
 ## What this is
 
@@ -25,12 +25,12 @@
 
 | Repository | Entity | Template |
 |---|---|---|
-| `indelible` | The root organization. **Holds this template** | 1.1 |
-| `indelible.Imagery` | Deepfake prevention for insurance carriers. **The origin of the method** | 1.1 |
-| `indelible.Infrastructure` | Spatial reconstruction and analysis, with an environmental remote-sensing path | 1.1 |
-| `indelible.Systems` | AI coordination and constraint | 1.1 |
-| `indelible.Media` | Personally owned content creation and distribution. Dormant | 1.1 |
-| `lemma` | Lemma Cooperative. **A separate legal entity, not a venture.** It takes the method; whether the shared standard binds it is awaiting the C.I.C. (METHOD §7) | 1.1 |
+| `indelible` | The root organization. **Holds this template** | 1.2 |
+| `indelible.Imagery` | Deepfake prevention for insurance carriers. **The origin of the method** | 1.2 |
+| `indelible.Infrastructure` | Spatial reconstruction and analysis, with an environmental remote-sensing path | 1.2 |
+| `indelible.Systems` | AI coordination and constraint | 1.2 |
+| `indelible.Media` | Personally owned content creation and distribution. Dormant | 1.2 |
+| `lemma` | Lemma Cooperative. **A separate legal entity, not a venture.** It takes the method; whether the shared standard binds it is awaiting the C.I.C. (METHOD §7) | 1.2 |
 
 ## Opening a new repository from the template
 
@@ -70,5 +70,6 @@ Compare each inherited file and section in the repository against this folder. *
 
 | Version | Date | What changed |
 |---|---|---|
+| 1.2 | 1 October 2026 | **The commit cadence** (C.I.C.): ask before every commit and push; version at the end of the day or at a major milestone. **And the download-marker ignore rule** becomes `*Zone.Identifier`, since Windows git never matched the colon form. Changed: `root/AGENTS.md`, General Shared Knowledge, `root/.gitignore` |
 | 1.1 | 1 October 2026 | **The git rule relaxed** (C.I.C.): git may run from Windows or WSL in a repository whose committed `.gitattributes` carries the line-ending rule, with identity and host aliases set on both sides. Changed: `root/AGENTS.md`, General Shared Knowledge in `AGENT_PLAYBOOKS.md`, and the Git state line of the `SPRINT_STATUS.md` skeleton |
 | 1.0 | 30 September 2026 | Created from `indelible.Imagery`'s documentation system. METHOD gained §7 (inheritance across a family) and §4b check 6 in the same act |

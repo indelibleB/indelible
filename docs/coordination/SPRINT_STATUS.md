@@ -42,7 +42,7 @@
 2.  **The website rebuild** (C.I.C., 1 October 2026). **`indelible.wal.app` is the root and the final address**; `indelibleblob.wal.app` serves the same Blob build and is transitional. **The root landing page is a concise overview of vision and values. Main navigation leads to each endeavor's home**, and each grows its own site from there: **`indelible.Infrastructure` first, then `indelible.Imagery`**, each only as far as its own foundation documents support. **An animated, interactive 3D site**, its signature the text-free blob-in-cube mark in 3D, with readable contrast, reduced-motion support and a static fallback. **Seat 1E.**
     *   **Features keep working wherever they go.** Verify and the Guides go to `indelible.Media`, which already holds a copy of this site; the Survey goes there tentatively. **They leave this site only after Media deploys its own.** **The Admin page is deleted** (C.I.C.: it is a client-side flag over invented figures).
     *   **The root copy needs Constitution Parts 1 and 2**, which are unwritten.
-3.  **The brand kit is v3.1, [`indelible_Brand_Kit.html`](../products/brand/indelible_Brand_Kit.html)**, the one kit for `indelible.` and every endeavor. **Ruled 1 October:** the endeavor lockup is stacked, with a compact header variant setting the endeavor's word in capitals; **Infrastructure is cyan** (`#00FFFF` dark, `#00BCCD` light), **Imagery pale lavender** (`#E3D8FE` dark). **Owed to it:** Imagery's light-ground color and the Media and Systems colors (C.I.C., later), full-resolution lockup masters, a large text-free symbol master, and the 3D mark once 1E builds it. **Keep it poignant, comprehensive, yet concise**; `logos/` is the current set (C.I.C., 1 October 2026).
+3.  **The brand kit is v3.2, [`indelible_Brand_Kit.html`](../products/brand/indelible_Brand_Kit.html)**, the one kit for `indelible.` and every endeavor. **Ruled 1 October:** the endeavor lockup is stacked, with a compact header variant setting the endeavor's word in capitals; **Infrastructure is cyan** (`#00FFFF` dark, `#00BCCD` light), **Imagery lavender** (`#E3D8FF` dark, `#6A4BA8` light), measured from the masters. **Owed to it:** the Media and Systems colors (C.I.C., later), a large text-free symbol master, and the 3D mark once 1E builds it. **Keep it poignant, comprehensive, yet concise**; `logos/` is the current set (C.I.C., 1 October 2026).
 4.  **The shared standard**, awaiting the C.I.C.
 
 ---
@@ -55,15 +55,14 @@
 
 **3. `LICENSE` is not yet written.** Every repository is private and keeps all rights by default. **Who holds the copyright is the C.I.C.'s decision with L1 and L2** (`indelible.Imagery` blocker 79). The text is ready in `template/root/LICENSE`.
 
-**4. Windows does not see the `*:Zone.Identifier` ignore rule.** Through `\\wsl.localhost`, Windows git reads the colon in these download-marker files as a private-use character, so the inherited rule never matches and the markers show as untracked. Two were deleted before the 1 October commit. **The fix is a template change**, adding `*Zone.Identifier`, and propagates as 1.2. S0.
-
 ---
 
 ## Git state
 
 *   **Remote:** indelibleB/indelible, private. **Branch:** `main`.
 *   **Standing rule:** agents propose diffs, the C.I.C. reviews, commits happen on approval.
-*   **All six repositories were committed and pushed on 1 October**; here, `eacbd4e`. **The S0 wind-down of 1 October is not yet committed.**
+*   **Cadence (C.I.C., 1 October 2026): ask before every commit and push, and version only at the end of the day or at a major operational milestone.** Inherited family-wide in template 1.2.
+*   **1 October closed with all six repositories committed and pushed**, on template 1.2.
 *   ⚠ **Git runs from Windows or WSL** (C.I.C., 1 October 2026). `.gitattributes` is committed and no text is stored with CRLF, so both sides agree. The commit identity and the `github-indelibleB` host alias are set on both.
 
 ---
