@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4161 1068" width="4161" height="1068" role="img" aria-label="indelible.">
   <title>indelible.</title>
-  <desc>The indelible. wordmark. Outlines from Instrument Sans SemiBold (SIL Open Font License 1.1); no font dependency. indelible takes currentColor; the period is fixed in print cyan.</desc>
+  <desc>The indelible. wordmark. Outlines from Instrument Sans SemiBold (SIL Open Font License 1.1); no font dependency. indelible takes currentColor; the period is fixed in light-ground cyan.</desc>
   <g transform="translate(60 793) scale(1 -1)">
     <g fill="currentColor">
       <path transform="translate(0.00 0)" d="M67 0V510H193V0ZM61 594V733H198V594Z"/>
@@ -13,7 +13,7 @@
       <path transform="translate(2995.00 0)" d="M67 0V720H193V0Z"/>
       <path transform="translate(3225.00 0)" d="M296 -10Q215 -10 154.5 24.0Q94 58 60.5 118.0Q27 178 27 256Q27 334 60.5 393.5Q94 453 154.0 486.5Q214 520 294 520Q370 520 426.0 488.5Q482 457 513.0 400.0Q544 343 544 267Q544 253 543.0 241.0Q542 229 540 217H105V305H443L417 281Q417 353 384.0 389.0Q351 425 292 425Q228 425 190.5 381.0Q153 337 153 254Q153 172 190.5 128.5Q228 85 297 85Q337 85 367.0 100.0Q397 115 411 146H530Q505 74 445.5 32.0Q386 -10 296 -10Z"/>
     </g>
-    <g fill="#0E7490" transform="translate(3766.00 0)">
+    <g fill="#00BCCD" transform="translate(3766.00 0)">
       <path transform="translate(0.00 0)" d="M65 0V144H210V0Z"/>
     </g>
   </g>

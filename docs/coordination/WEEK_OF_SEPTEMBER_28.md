@@ -52,6 +52,8 @@ The repository took the family template, and the canonical template itself was b
 
 **The brand kit became v3.0, at C.I.C. direction.** Renamed `indelible_Brand_Kit.html`, the one kit for `indelible.` and every endeavor, built from `logos/` only. **Added to `logos/`:** two text-free symbols cut from the transparent lockups (`indelible-mark-opaline-cube.png`, `indelible-mark-dark-cube.png`), the `indelible.` wordmark as vector in screen and print (`indelible_wordmark.svg`, `indelible_wordmark_print.svg`, from the earlier outlines), and the die-cut sticker renamed `indelible-sticker-die-cut.png`. **New in the kit:** "endeavors" and the never-list of "subsidiary," "parent" and "umbrella"; the two cube finishes, one per ground; the mark in 3D; endeavor name colors, with **Infrastructure, Media and Systems not yet chosen**; contrast measured, every text color passing WCAG AA. **Left out on purpose:** v2.0's voice spine, register by room and figure rules, which are `indelible.Imagery`'s claim material. **Blocker 2 closed.** Live references repointed here and in `indelible.Imagery`.
 
+**Then kit v3.1, from the C.I.C.'s decided layouts.** The endeavor lockup is **stacked**, with a **compact header** variant that sets the endeavor's word in capitals. **Infrastructure is cyan** (`#00FFFF` on dark, `#00BCCD` on light); **Imagery is pale lavender** (`#E3D8FE` on dark). Asked once, because the message and the graphics disagreed; **the graphics rule.** The light-ground period moved from `#0E7490` to `#00BCCD`, matching the light masters. Five layout exports were added to `logos/` under explicit names.
+
 **S0 wound down its first session.**
 
 ---
