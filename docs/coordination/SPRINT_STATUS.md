@@ -4,7 +4,7 @@
 >
 > **This file is always current, like `technical/canon/`: it says what is happening, what is blocked and what is next, and it is revised in place.** The week documents are the append-only record of what happened. **History does not accumulate here.** A closed item leaves this file and is recorded in the week document of the day it closed.
 
-**Last updated:** 1 October 2026 by **S0 CoordinationHub**: the website rulings, seat 1E opened, template 1.1. ✅ **STAMPED CURRENT.**
+**Last updated:** 1 October 2026 by **S0 CoordinationHub**, at the close of its first session: the website rulings, seat 1E, template 1.1, the event-card URL. ✅ **STAMPED CURRENT.**
 
 **Active week:** [`WEEK_OF_SEPTEMBER_28.md`](WEEK_OF_SEPTEMBER_28.md).
 
@@ -38,24 +38,24 @@
 
 ## Priorities
 
-1.  **The R-CON connection page. Deadline: the card print run, ahead of R-CON, 12 to 16 October.** An unlisted page that only the QR code on the event's business cards reaches: one-tap contact save, the Calendly booking link tagged by event, and nothing else. **The URL must be proven on the live portal before it is printed**: today only the home page resolves by path, and `/#/...` works because the site uses `HashRouter`. **Seat 1E.**
+1.  **The R-CON connection page. Deadline: the card print run, ahead of R-CON, 12 to 16 October.** An unlisted page that only the QR code on the event's business cards reaches: one-tap contact save, the Calendly booking link tagged by event, and nothing else. **The URL is ruled: `indelible.wal.app/#/eventcards/rcon26`**, and per team member `#/eventcards/rcon26/<member>` (C.I.C., 1 October 2026). **Naming is always explicit.** The scheme lets each event's cards, and each member's, be counted by the follow-ups they produce as events move from active to archive. It rests on `HashRouter`, the same mechanism that serves `/#/verify` today. **Seat 1E.**
 2.  **The website rebuild** (C.I.C., 1 October 2026). **`indelible.wal.app` is the root and the final address**; `indelibleblob.wal.app` serves the same Blob build and is transitional. **The root landing page is a concise overview of vision and values. Main navigation leads to each endeavor's home**, and each grows its own site from there: **`indelible.Infrastructure` first, then `indelible.Imagery`**, each only as far as its own foundation documents support. **An animated, interactive 3D site**, its signature the text-free blob-in-cube mark in 3D, with readable contrast, reduced-motion support and a static fallback. **Seat 1E.**
     *   **Features keep working wherever they go.** Verify and the Guides go to `indelible.Media`, which already holds a copy of this site; the Survey goes there tentatively. **They leave this site only after Media deploys its own.** **The Admin page is deleted** (C.I.C.: it is a client-side flag over invented figures).
     *   **The root copy needs Constitution Parts 1 and 2**, which are unwritten.
-3.  **The brand kit content pass.** Not everything in `logos/` belongs in the kit: **keep it poignant, comprehensive, yet concise** (C.I.C., 1 October 2026). The 3D mark joins it once built. **`logos/` is the current-use set; `BrandLogos&Elements/` is mostly outdated** (C.I.C., 1 October 2026).
+3.  **The brand kit is v3.0, [`indelible_Brand_Kit.html`](../products/brand/indelible_Brand_Kit.html)**, the one kit for `indelible.` and every endeavor (1 October 2026). **Owed to it:** the name colors for Infrastructure, Media and Systems (C.I.C.; Infrastructure's first, for its home page), a large text-free symbol master, and the 3D mark once 1E builds it. **Keep it poignant, comprehensive, yet concise**; `logos/` is the current set (C.I.C., 1 October 2026).
 4.  **The shared standard**, awaiting the C.I.C.
 
 ---
 
 ## Live blockers
 
-> **Only what is live.** Numbers are permanent identifiers and are never reissued; a gap means the item closed and is recorded in a week document. **New items continue from 4.**
+> **Only what is live.** Numbers are permanent identifiers and are never reissued; a gap means the item closed and is recorded in a week document. **New items continue from 5.**
 
 **1. `shared/` is one of three identical copies of the security-critical library** (`indelible.Imagery` blocker 78). ⛔ **No edit to any copy before it is extracted into one package.** The website builds against this copy.
 
-**2. The brand kit's file and content still carry `indelible.Imagery`'s name.** It is the unified kit by ruling and not yet in content.
-
 **3. `LICENSE` is not yet written.** Every repository is private and keeps all rights by default. **Who holds the copyright is the C.I.C.'s decision with L1 and L2** (`indelible.Imagery` blocker 79). The text is ready in `template/root/LICENSE`.
+
+**4. Windows does not see the `*:Zone.Identifier` ignore rule.** Through `\\wsl.localhost`, Windows git reads the colon in these download-marker files as a private-use character, so the inherited rule never matches and the markers show as untracked. Two were deleted before the 1 October commit. **The fix is a template change**, adding `*Zone.Identifier`, and propagates as 1.2. S0.
 
 ---
 
@@ -63,6 +63,7 @@
 
 *   **Remote:** indelibleB/indelible, private. **Branch:** `main`.
 *   **Standing rule:** agents propose diffs, the C.I.C. reviews, commits happen on approval.
+*   **All six repositories were committed and pushed on 1 October**; here, `eacbd4e`. **The S0 wind-down of 1 October is not yet committed.**
 *   ⚠ **Git runs from Windows or WSL** (C.I.C., 1 October 2026). `.gitattributes` is committed and no text is stored with CRLF, so both sides agree. The commit identity and the `github-indelibleB` host alias are set on both.
 
 ---

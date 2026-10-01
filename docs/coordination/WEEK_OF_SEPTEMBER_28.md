@@ -44,7 +44,15 @@ The repository took the family template, and the canonical template itself was b
 
 **The C.I.C. reorganized the brand folder by usefulness:** `docs/products/brand/logos/` holds what is in current use for `indelible.`, including the two cube sticker marks and the two emoji blob icons moved in from `BrandLogos&Elements/`, **most of which is now outdated.**
 
-**Seat 1E Website Lead was opened** (METHOD §7): role section and roster in `AGENT_PLAYBOOKS.md`, and `tasks/1E_website_lead.md`. **Nothing committed.**
+**Seat 1E Website Lead was opened** (METHOD §7): role section and roster in `AGENT_PLAYBOOKS.md`, and `tasks/1E_website_lead.md`.
+
+**Later: committed and pushed across the family, at C.I.C. direction.** Here `eacbd4e`; `indelible.Imagery` `45cc07d`, `indelible.Infrastructure` `203eb3d`, `indelible.Media` `257a8a5`, `indelible.Systems` `cbc822d`, `lemma` `49bacc2`, each carrying 30 September's outstanding work and template 1.1. **Imagery's four deliberately unstaged deletions stayed out** (its blocker 3c). Two Windows download markers beside the new sticker marks were deleted rather than committed (blocker 4).
+
+**The event-card URL was ruled: `indelible.wal.app/#/eventcards/rcon26`**, and `#/eventcards/rcon26/<member>` per team member. **Naming is always explicit** (C.I.C.), so each event's cards, and each member's, can be counted by the follow-ups they produce.
+
+**The brand kit became v3.0, at C.I.C. direction.** Renamed `indelible_Brand_Kit.html`, the one kit for `indelible.` and every endeavor, built from `logos/` only. **Added to `logos/`:** two text-free symbols cut from the transparent lockups (`indelible-mark-opaline-cube.png`, `indelible-mark-dark-cube.png`), the `indelible.` wordmark as vector in screen and print (`indelible_wordmark.svg`, `indelible_wordmark_print.svg`, from the earlier outlines), and the die-cut sticker renamed `indelible-sticker-die-cut.png`. **New in the kit:** "endeavors" and the never-list of "subsidiary," "parent" and "umbrella"; the two cube finishes, one per ground; the mark in 3D; endeavor name colors, with **Infrastructure, Media and Systems not yet chosen**; contrast measured, every text color passing WCAG AA. **Left out on purpose:** v2.0's voice spine, register by room and figure rules, which are `indelible.Imagery`'s claim material. **Blocker 2 closed.** Live references repointed here and in `indelible.Imagery`.
+
+**S0 wound down its first session.**
 
 ---
 

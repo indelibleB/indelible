@@ -132,7 +132,7 @@ Read your task file from `docs/coordination/tasks/`, named in the Roster. This i
 2. **Claim discipline on every line.** The root organization makes no product claim of its own. **Every line about an endeavor obeys that endeavor's claim law**, and **nothing is written for an endeavor whose foundation documents do not yet support it.** No external figure appears unless it is a `ratified` corpus entry.
 3. **Brand fidelity.** The kit in `docs/products/brand/` is the master. **A change the site needs is proposed to the kit first.**
 4. **Security and function.** Ship the least code each page needs. **A feature that moves to an endeavor keeps working there before it leaves this site.** `shared/` is frozen (blocker 1).
-5. **Unlisted pages stay unlisted, and are treated as public.** A Walrus site's page list is readable on chain, so nothing goes on an unlisted page that could not go on the card that leads to it.
+5. **Unlisted pages stay unlisted, and are treated as public.** Everything a Walrus site serves is public, its file list is on chain, and a hash route ships inside the bundle, so nothing goes on an unlisted page that could not go on the card that leads to it.
 
 **Escalate to the C.I.C.** on any claim you cannot trace, any change to the brand kit, any deploy, and anything that would publish a person's contact details.
 
