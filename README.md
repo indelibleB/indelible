@@ -22,5 +22,10 @@
 | `website/` | **The unified website.** One site for `indelible.`, with a page serving as the main page for each venture, starting with `indelible.Imagery` and then `indelible.Infrastructure`. Moved from `indelible-blob` on 29 September 2026 |
 | `shared/` | The shared TypeScript library the website builds against. **A copy**, taken from `indelible-blob` on 29 September 2026; the ventures keep their own |
 | `package.json` | Ties `website/` and `shared/` together as one workspace |
-| `brand/` | **The unified `indelible.` brand kit and every wordmark and logo variant.** Every venture aligns to it; ventures differ only in the color of their name after the `indelible.` prefix (C.I.C., 29 September 2026). Moved from `indelible-blob/docs/products/indelible-imagery/brand/`. The kit file still carries its Imagery name and content until the content pass |
-| `docs/canon/THREAT_MODEL_GROUNDING.md` | The adversary base every venture's threat model builds on. Moved from `indelible-blob` on 29 September 2026 |
+| `docs/products/brand/` | **The unified `indelible.` brand kit and every wordmark and logo variant.** Every venture aligns to it; ventures differ only in the color of their name after the `indelible.` prefix (C.I.C., 29 September 2026). Moved from `indelible-blob/docs/products/indelible-imagery/brand/`. The kit file still carries its Imagery name and content until the content pass. **Moved from `brand/` at the repository root on 30 September 2026**, joining the logo variants already in `docs/products/brand/logos/` |
+| `docs/technical/canon/THREAT_MODEL_GROUNDING.md` | The adversary base every venture's threat model builds on. Moved from `indelible-blob` on 29 September 2026 |
+| `template/` | **The canonical repository template every repository in the family inherits from** (METHOD §7). Added 30 September 2026. Read `template/README.md` before changing anything in it |
+
+## Working in this repository
+
+**Read [`AGENTS.md`](AGENTS.md) first**, human or agent. It points at the mandatory sync system in [`docs/foundation/AGENT_PLAYBOOKS.md`](docs/foundation/AGENT_PLAYBOOKS.md). **This repository runs the `indelible.` family template, version 1.0** (30 September 2026); `docs/foundation/INHERITANCE.md` says which files are inherited and which are this entity's own.

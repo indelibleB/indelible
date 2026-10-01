@@ -1,0 +1,24 @@
+# Store text with LF line endings, so Windows git and WSL git agree on
+# what changed. Without this, WSL git reports phantom modifications on
+# every file Windows checked out with CRLF. (Template 1.0, METHOD §7.)
+* text=auto eol=lf
+
+# Binary files: never convert.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.pdf binary
+*.pptx binary
+*.docx binary
+*.xlsx binary
+*.zip binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.mp4 binary
+*.mov binary
+*.apk binary

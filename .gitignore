@@ -1,6 +1,21 @@
+# --- Inherited from the indelible. template (METHOD §7). Merge, do not overwrite. ---
+
+# Security audits enumerate live vulnerabilities. The rule is DIRECTORY-level on
+# purpose: on 5 September 2026 a path-specific rule silently stopped matching when
+# the files moved. A move is not complete until `git check-ignore` confirms this.
+docs/technical/ledger/audits/
+
 # Secrets
 .env
 .env.*
+
+# OS and Windows download markers
+*:Zone.Identifier
+.DS_Store
+Thumbs.db
+
+# --- Owned by this repository. Original lines kept; exact duplicates of the rules above removed. ---
+# Secrets
 
 # Dependencies and builds
 node_modules/
@@ -8,6 +23,3 @@ dist/
 build/
 
 # OS and Windows download markers
-*:Zone.Identifier
-.DS_Store
-Thumbs.db
