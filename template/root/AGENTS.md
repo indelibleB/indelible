@@ -20,7 +20,7 @@
 
 **Agents propose diffs. The C.I.C. reviews. Commits happen on approval.** There is no exception to this and it is not a formality.
 
-⚠ **Run git from Windows, never from inside WSL.** WSL git reads Windows line endings as changes and reports phantom modifications across the tree. **Reading and editing from WSL is fine. Only the git binary matters.**
+⚠ **Git runs from Windows or from WSL** (C.I.C., 1 October 2026), **in a repository whose committed `.gitattributes` carries the template's line-ending rule.** Without it, WSL git reads Windows line endings as changes and reports phantom modifications across the tree, so use Windows git only until it lands. **Each side keeps its own config: set the commit identity and the GitHub host aliases on both.**
 
 ### 3. Claim law binds you
 

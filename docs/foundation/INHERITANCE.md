@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Repository** | `indelible.` |
-| **Template version taken** | 1.0 |
+| **Template version taken** | 1.1, updated 1 October 2026 |
 | **Taken on** | 30 September 2026 |
 | **Canonical template** | `../indelible/template/` |
 

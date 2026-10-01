@@ -4,7 +4,7 @@
 >
 > **This file is always current, like `technical/canon/`: it says what is happening, what is blocked and what is next, and it is revised in place.** The week documents are the append-only record of what happened. **History does not accumulate here.** A closed item leaves this file and is recorded in the week document of the day it closed.
 
-**Last updated:** 30 September 2026 by **S0 CoordinationHub**, at the opening of this repository from template 1.0. ✅ **STAMPED CURRENT.**
+**Last updated:** 1 October 2026 by **S0 CoordinationHub**: the website rulings, seat 1E opened, template 1.1. ✅ **STAMPED CURRENT.**
 
 **Active week:** [`WEEK_OF_SEPTEMBER_28.md`](WEEK_OF_SEPTEMBER_28.md).
 
@@ -30,15 +30,20 @@
 *   **Every public line about a venture obeys that venture's claim law.** Today that is `indelible.Imagery`'s, under Claim Law in `../indelible.Imagery/docs/coordination/SPRINT_STATUS.md`. **Read it in full before writing a word of website copy.** The one line to carry: **origin and integrity are the two things `indelible.Imagery` proves; everything else is roadmap or someone else's claim. Never pair a hardware word with a truth word.**
 *   **Nothing on the site may cite an entry that is not `ratified`** in `../lemma/docs/technical/corpus/CITATIONS.md`.
 *   **The brand kit in `docs/products/brand/` is the master.** No artifact departs from it, and a brand change happens there first.
+*   **"Endeavors," on trial** (C.I.C., 1 October 2026). Public copy calls `indelible.Imagery`, `indelible.Infrastructure` and the rest **endeavors**, because "venture" does not sit with the values of `indelible.`. **Never "subsidiary," "parent" or "umbrella"**: each is its own legal entity, and ownership is undecided (Constitution Part 3). The records still say "venture"; a family-wide sweep waits on the trial.
+*   **Lemma and `veracity` never appear on the site** (C.I.C., 1 October 2026).
 *   **House style:** no em dashes, American English, APA 7th citations. Plain speech.
 
 ---
 
 ## Priorities
 
-1.  **The website rebuild. The C.I.C.'s next session in this repository.** One site for `indelible.`, with a page per venture, starting with `indelible.Imagery` and then `indelible.Infrastructure`. The site leaves the retired name, and **the two deployed hostnames and the Calendly booking link move with it** (`indelible.Imagery` blocker 50). The root `README.md` of `indelible.Imagery` is the reference for tone: the two things proven, the analog-hole limit stated first, roadmap marked as roadmap. **A website seat is opened here on C.I.C. direction when the work starts** (METHOD §7; `indelible.Imagery`'s 1E is the worked example).
-2.  **The brand kit content pass.** `docs/products/brand/indelible_Imagery_Brand_Kit.html` is the unified kit and still carries its Imagery name and content.
-3.  **The shared standard**, awaiting the C.I.C.
+1.  **The R-CON connection page. Deadline: the card print run, ahead of R-CON, 12 to 16 October.** An unlisted page that only the QR code on the event's business cards reaches: one-tap contact save, the Calendly booking link tagged by event, and nothing else. **The URL must be proven on the live portal before it is printed**: today only the home page resolves by path, and `/#/...` works because the site uses `HashRouter`. **Seat 1E.**
+2.  **The website rebuild** (C.I.C., 1 October 2026). **`indelible.wal.app` is the root and the final address**; `indelibleblob.wal.app` serves the same Blob build and is transitional. **The root landing page is a concise overview of vision and values. Main navigation leads to each endeavor's home**, and each grows its own site from there: **`indelible.Infrastructure` first, then `indelible.Imagery`**, each only as far as its own foundation documents support. **An animated, interactive 3D site**, its signature the text-free blob-in-cube mark in 3D, with readable contrast, reduced-motion support and a static fallback. **Seat 1E.**
+    *   **Features keep working wherever they go.** Verify and the Guides go to `indelible.Media`, which already holds a copy of this site; the Survey goes there tentatively. **They leave this site only after Media deploys its own.** **The Admin page is deleted** (C.I.C.: it is a client-side flag over invented figures).
+    *   **The root copy needs Constitution Parts 1 and 2**, which are unwritten.
+3.  **The brand kit content pass.** Not everything in `logos/` belongs in the kit: **keep it poignant, comprehensive, yet concise** (C.I.C., 1 October 2026). The 3D mark joins it once built. **`logos/` is the current-use set; `BrandLogos&Elements/` is mostly outdated** (C.I.C., 1 October 2026).
+4.  **The shared standard**, awaiting the C.I.C.
 
 ---
 
@@ -58,7 +63,7 @@
 
 *   **Remote:** indelibleB/indelible, private. **Branch:** `main`.
 *   **Standing rule:** agents propose diffs, the C.I.C. reviews, commits happen on approval.
-*   ⚠ **Run git from Windows, never from inside WSL.**
+*   ⚠ **Git runs from Windows or WSL** (C.I.C., 1 October 2026). `.gitattributes` is committed and no text is stored with CRLF, so both sides agree. The commit identity and the `github-indelibleB` host alias are set on both.
 
 ---
 

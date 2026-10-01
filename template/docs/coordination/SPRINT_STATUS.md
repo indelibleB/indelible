@@ -44,7 +44,7 @@
 
 *   **Remote:** {{REMOTE}}, private. **Branch:** `{{WORK_BRANCH}}`.
 *   **Standing rule:** agents propose diffs, the C.I.C. reviews, commits happen on approval.
-*   ⚠ **Run git from Windows, never from inside WSL.**
+*   ⚠ **Git runs from Windows or WSL once `.gitattributes` is committed and no text is stored with CRLF** (template 1.1). State which applies here.
 
 ---
 

@@ -1,6 +1,6 @@
 # The `indelible.` repository template
 
-**Version 1.0, 30 September 2026.** Built by S0 CoordinationHub at C.I.C. direction, the day after one repository became six.
+**Version 1.1, 1 October 2026.** Built by S0 CoordinationHub at C.I.C. direction, the day after one repository became six.
 
 ## What this is
 
@@ -25,12 +25,12 @@
 
 | Repository | Entity | Template |
 |---|---|---|
-| `indelible` | The root organization. **Holds this template** | 1.0 |
-| `indelible.Imagery` | Deepfake prevention for insurance carriers. **The origin of the method** | 1.0 |
-| `indelible.Infrastructure` | Spatial reconstruction and analysis, with an environmental remote-sensing path | 1.0 |
-| `indelible.Systems` | AI coordination and constraint | 1.0 |
-| `indelible.Media` | Personally owned content creation and distribution. Dormant | 1.0 |
-| `lemma` | Lemma Cooperative. **A separate legal entity, not a venture.** It takes the method; whether the shared standard binds it is awaiting the C.I.C. (METHOD §7) | 1.0 |
+| `indelible` | The root organization. **Holds this template** | 1.1 |
+| `indelible.Imagery` | Deepfake prevention for insurance carriers. **The origin of the method** | 1.1 |
+| `indelible.Infrastructure` | Spatial reconstruction and analysis, with an environmental remote-sensing path | 1.1 |
+| `indelible.Systems` | AI coordination and constraint | 1.1 |
+| `indelible.Media` | Personally owned content creation and distribution. Dormant | 1.1 |
+| `lemma` | Lemma Cooperative. **A separate legal entity, not a venture.** It takes the method; whether the shared standard binds it is awaiting the C.I.C. (METHOD §7) | 1.1 |
 
 ## Opening a new repository from the template
 
@@ -70,4 +70,5 @@ Compare each inherited file and section in the repository against this folder. *
 
 | Version | Date | What changed |
 |---|---|---|
+| 1.1 | 1 October 2026 | **The git rule relaxed** (C.I.C.): git may run from Windows or WSL in a repository whose committed `.gitattributes` carries the line-ending rule, with identity and host aliases set on both sides. Changed: `root/AGENTS.md`, General Shared Knowledge in `AGENT_PLAYBOOKS.md`, and the Git state line of the `SPRINT_STATUS.md` skeleton |
 | 1.0 | 30 September 2026 | Created from `indelible.Imagery`'s documentation system. METHOD gained §7 (inheritance across a family) and §4b check 6 in the same act |

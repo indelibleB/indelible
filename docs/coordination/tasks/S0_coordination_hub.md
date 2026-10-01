@@ -8,13 +8,14 @@
 
 ## RESUME HERE
 
-**Opened 30 September 2026** from template 1.0, by S0 of `indelible.Imagery` at C.I.C. direction. **No agent has yet held this seat in this repository.**
+**Last held 1 October 2026**, the first session from this repository's own sync.
 
-> **NEXT: the website rebuild, the C.I.C.'s next session here.** Sync, then read `SPRINT_STATUS.md` Priorities and Claim Law, then propose. **The first act is opening a website seat** on C.I.C. direction (METHOD §7).
+> **NEXT: support 1E on the R-CON connection page**, which has the hardest deadline in the repository (`SPRINT_STATUS.md` Priority 1). Then the brand kit content pass.
 >
-> *   **This repository also holds the canonical template, `template/`.** Read `template/README.md` before touching it. **A change to an inherited file starts there and propagates to all six repositories.**
-> *   **`shared/` is frozen** until the extraction (blocker 1).
-> *   The family's shared standard is awaiting the C.I.C. Until it is ruled, website copy follows `indelible.Imagery`'s claim law.
+> *   **Awaiting the C.I.C.:** commit approval for 1 October's changes, here and in the five sibling repositories (template 1.1). **The file list is in the session below.**
+> *   **Proposed, not started:** a family-wide sweep from "venture" to "endeavor", if the trial holds. It touches inherited text, so it goes through the template.
+> *   **`shared/` is frozen** until the extraction (blocker 1). **This repository also holds the canonical template, `template/`**: a change to inherited text starts there and propagates to all six.
+> *   **Weekly roll due at the end of Sunday 4 October.**
 
 ---
 
@@ -36,3 +37,16 @@
 ## Sessions
 
 *(Newest first. Each session records what was asked, what was done, and what was deliberately not done.)*
+
+### 1 October 2026: first sync, the website rulings, seat 1E, template 1.1
+
+**Asked:** check in as S0 on the website rebuild; then, on approval, open 1E and relax the git rule.
+
+**Done:** synced in full and audited `website/` and the live site read-only. **Recorded the C.I.C.'s rulings** in `SPRINT_STATUS.md` and the week document. **Opened 1E.** **Propagated template 1.1** (the git rule) to all six repositories, byte-identical and verified, and wrote each repository's own line-ending state into its Git state line. **Mirrored the SSH alias and identity rules into Windows git** (`C:\Users\theil\.gitconfig`, backed up to `.gitconfig.bak-20261001`; `C:\Users\theil\.ssh\config`, new).
+
+**For commit, per repository:**
+*   `indelible`: `AGENTS.md`, `docs/foundation/AGENT_PLAYBOOKS.md`, `docs/foundation/INHERITANCE.md`, `docs/coordination/SPRINT_STATUS.md`, `docs/coordination/WEEK_OF_SEPTEMBER_28.md`, `docs/coordination/tasks/S0_coordination_hub.md`, `docs/coordination/tasks/1E_website_lead.md` (new), `template/README.md`, `template/root/AGENTS.md`, `template/docs/foundation/AGENT_PLAYBOOKS.md`, `template/docs/coordination/SPRINT_STATUS.md`.
+*   `indelible.Imagery`, `indelible.Infrastructure`, `indelible.Media`, `indelible.Systems`, `lemma`: `AGENTS.md`, `docs/foundation/AGENT_PLAYBOOKS.md`, `docs/foundation/INHERITANCE.md`, `docs/coordination/SPRINT_STATUS.md`, `docs/coordination/WEEK_OF_SEPTEMBER_28.md`.
+
+**Deliberately not done:** no website code changed; no deploy; **the redesign brief was not filed** (C.I.C.); no "venture" sweep; **the two untracked logo files** in `docs/products/brand/logos/` were left for the kit pass. **Found in passing and recorded where it belongs:** `indelible.Imagery` and `indelible.Media` carry only an LFS rule in `.gitattributes`, so neither qualifies for WSL git yet.
+

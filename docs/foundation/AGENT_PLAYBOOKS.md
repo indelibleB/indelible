@@ -64,7 +64,7 @@ Read your task file from `docs/coordination/tasks/`, named in the Roster. This i
 - **Wind down honestly, across three files.** *(Extended 17 September 2026 by S0, rolling in a C.I.C. ruling of 9 September.)* Before closing a session: **reread your own `RESUME HERE` block and delete what is no longer true**, because a stale resume block is a false statement the next agent will act on; **record what you did in the active `WEEK_OF_*.md` doc**, in the day it happened; and **record anything cross-cutting in `SPRINT_STATUS.md`**, meaning findings, blockers, claim-law proposals and escalations. ⚠ **The boundary, and both halves of it have failed in practice: EVERY AGENT WRITES WHAT IT OWNS, NO AGENT STAMPS.** Recording into shared state is the system working. **Declaring a file current is S0's roll act alone.** ⭐ **A finding parked where only its author looks has not been delivered; a finding stamped by its author has been over-delivered.** **Write freely, stamp never.**
 - **Roles are named by function, never by vendor. Binding, 7 September 2026.** A layer, a seat or a role is defined by **what it does**, and its name may not carry the name of whatever service currently staffs it. Seats carry a function and a code (S0, 1A, L0), and the security seat is the **Quality & Security Advisor**. Names that bound the organization's structure to its vendors made the org chart read as a procurement decision and implied a seat would change meaning if the tool behind it changed. **Naming a tool inside a workflow is different and stays**: "run the scanner on all PRs" names an instrument, not a seat. Archives keep the names they were written under.
 - **Single source of truth:** `docs/coordination/SPRINT_STATUS.md`. Always check it before starting work.
-- **Git:** **agents propose diffs; the C.I.C. reviews; commits happen on approval.** ⚠ **Run git from Windows, never from inside WSL, on every repository in this family.** WSL git reads Windows line endings as changes and reports phantom modifications across the tree. Branches and remotes for this repository are under Local Knowledge.
+- **Git:** **agents propose diffs; the C.I.C. reviews; commits happen on approval.** ⚠ **Git may run from Windows or from WSL** (C.I.C., 1 October 2026), **in any repository of this family whose committed `.gitattributes` carries the template's line-ending rule.** Without it, WSL git reads Windows line endings as changes and reports phantom modifications across the tree, so use Windows git only until it lands. **Each side keeps its own config**, so the commit identity and the GitHub host aliases must be set on both. Branches and remotes for this repository are under Local Knowledge.
 - **Agent boundaries:** your task file is your private intra-agent workspace. Do not read other agents' task files unless explicitly directed by the C.I.C. Coordination happens through `SPRINT_STATUS.md` and the week documents.
 - **No unsanctioned edits:** never begin editing code, config, or documentation without first proposing your plan to the C.I.C. and receiving explicit approval.
 - **Escalation** follows the chain under Local Knowledge. When a repository has no chain yet, escalate to the C.I.C. directly.
@@ -94,11 +94,12 @@ Read your task file from `docs/coordination/tasks/`, named in the Roster. This i
 
 ## Roster *(owned)*
 
-**One seat to start.** Every other seat is opened when the work needs it, on C.I.C. direction (METHOD §7, Opening a seat).
+**Two seats.** Every other seat is opened when the work needs it, on C.I.C. direction (METHOD §7, Opening a seat).
 
-| Seat | Role section | Task file |
-|---|---|---|
-| **S0 CoordinationHub** | Below | `docs/coordination/tasks/S0_coordination_hub.md` |
+| Seat | Role section | Task file | Opened |
+|---|---|---|---|
+| **S0 CoordinationHub** | Below | `docs/coordination/tasks/S0_coordination_hub.md` | 30 September 2026 |
+| **1E Website Lead** | Below | `docs/coordination/tasks/1E_website_lead.md` | 1 October 2026 |
 
 ---
 
@@ -118,3 +119,21 @@ Read your task file from `docs/coordination/tasks/`, named in the Roster. This i
 **Escalate to the C.I.C.** on values misalignment, irreconcilable conflict between agents, a communication breakdown, a structural decision, or any compromise of the documentation's integrity.
 
 **Success is measured by one thing:** an agent arriving cold, on any model, can sync from these files alone and do the right work.
+
+---
+
+## 1E: Website Lead
+
+**Your role:** build and maintain the unified website at `indelible.wal.app`, in `website/`. **The root landing page gives the vision and values of `indelible.`, and each endeavor's home page grows its own site from there**, starting with `indelible.Infrastructure` and then `indelible.Imagery` (C.I.C., 1 October 2026). *(Adapted from `indelible.Imagery`'s 1E, which is the worked example.)*
+
+**Your responsibilities:**
+
+1. **The site itself.** Structure, routing, the 3D brand mark, motion, and the deploy to Walrus Sites. **Content works with animation off, motion respects reduced-motion settings, and text is readable on every surface.**
+2. **Claim discipline on every line.** The root organization makes no product claim of its own. **Every line about an endeavor obeys that endeavor's claim law**, and **nothing is written for an endeavor whose foundation documents do not yet support it.** No external figure appears unless it is a `ratified` corpus entry.
+3. **Brand fidelity.** The kit in `docs/products/brand/` is the master. **A change the site needs is proposed to the kit first.**
+4. **Security and function.** Ship the least code each page needs. **A feature that moves to an endeavor keeps working there before it leaves this site.** `shared/` is frozen (blocker 1).
+5. **Unlisted pages stay unlisted, and are treated as public.** A Walrus site's page list is readable on chain, so nothing goes on an unlisted page that could not go on the card that leads to it.
+
+**Escalate to the C.I.C.** on any claim you cannot trace, any change to the brand kit, any deploy, and anything that would publish a person's contact details.
+
+**Success is measured by one thing:** a first-time visitor understands what `indelible.` is and reaches the right endeavor, and nothing they read is untrue.
