@@ -1,0 +1,47 @@
+/* Brand kit v3.2, docs/products/brand/indelible_Brand_Kit.html. The kit is the
+   master: a change here starts as a change there. Fonts are served from this
+   site, not a third party, so a visit reports the visitor to nobody. */
+
+@font-face {
+  font-family: 'Instrument Sans';
+  src: url('/fonts/InstrumentSans-latin.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Martian Mono';
+  src: url('/fonts/MartianMono-latin.woff2') format('woff2');
+  font-weight: 400 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Ground and text */
+  --ground: #0A0E27;
+  --ground2: #11183B;
+  --panel: #0D1233;
+  --rule: #1E2755;
+  --bone: #F2F4FF;
+  --slate: #8891C2;
+
+  /* Identity: the names, dark-ground shades */
+  --cyan: #00FFFF;
+  --cyan-t: #4DD9E6;
+  --imagery: #E3D8FF;
+  --cube: #BE93FD;
+
+  /* Verdicts: rationed, never decoration */
+  --anchor: #00FF88;
+  --reach: #FFD700;
+  --reach-t: #E8C34A;
+  --fail: #FF006E;
+
+  --sans: 'Instrument Sans', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif;
+  --mono: 'Martian Mono', SFMono-Regular, Menlo, Consolas, monospace;
+
+  --measure: 1120px;
+  --gutter: clamp(20px, 5vw, 48px);
+}

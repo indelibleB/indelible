@@ -91,7 +91,7 @@ export default function Navigation() {
                     ))}
                     <button
                         className="flex items-center gap-2 px-4 py-2 border border-emerald-500/50 text-emerald-400 rounded-lg text-sm font-semibold hover:bg-emerald-500/10 transition-all"
-                        onClick={() => window.open('https://calendly.com/indelible-blob-proton/30min', '_blank')}
+                        onClick={() => window.open('https://calendly.com/indelible_collective/30min', '_blank')}
                     >
                         <Calendar className="w-4 h-4" />
                         Book Call
@@ -162,7 +162,7 @@ export default function Navigation() {
                             <button
                                 className="flex items-center justify-center gap-2 px-4 py-3 bg-emerald-500 text-black rounded-lg font-bold"
                                 onClick={() => {
-                                    window.open('https://calendly.com/indelible-blob-proton/30min', '_blank');
+                                    window.open('https://calendly.com/indelible_collective/30min', '_blank');
                                     setMobileMenuOpen(false);
                                 }}
                             >

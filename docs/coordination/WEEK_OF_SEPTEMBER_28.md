@@ -62,6 +62,55 @@ The repository took the family template, and the canonical template itself was b
 
 **S0 wound down its first session.**
 
+**1E held its seat for the first time**, the same day, on `buildBreakBuild`. **Built the R-CON event-card page** at `#/eventcards/rcon26`: its own small bundle, about 70 KB compressed rather than the whole site's 660 KB, with no 3D scene or wallet code; the `indelible.Infrastructure` lockup; a tagged Calendly button (Calendly records `utm_*` tags on bookings); email buttons for jeremy.indelible@proton.me and joe.indelible@proton.me; a saved contact noting "Met at R-CON 2026"; and **a home link in the corner that leads out only**, since nothing on the site links back (C.I.C.). Instrument Sans is served from the site, with its license. **Also:** the Admin page deleted; the browser tab and app name now say `indelible.`; dependencies pinned to the last shipped `yarn.lock`, and the build's CSS matched the live site's byte for byte. Tested at three screen sizes, with and without motion. **The C.I.C. ruled that no agent deploys**: an agent tests on `buildBreakBuild`, the C.I.C. tests locally, the work merges to `main`, and the C.I.C. deploys. **Nothing committed.**
+
+**Later, 1E built Phase 1 of the rebuild on `buildBreakBuild`**, after the C.I.C. ruled the home page and the vision-and-values page one page, the Survey live on Formspree, the old features unplugged into a `media/` skeleton, and "Start a conversation" to the new Calendly link. **The production build fell from about 660 KB to about 110 KB compressed**, and was checked to carry no wallet, Seal or verifier code and no Google Fonts. **Found and fixed:** the old footer newsletter's private mode encrypted a signup and discarded it while saying "You're subscribed!", and its public mode said the same when Formspree failed. The Survey's equivalent option was already disabled, so the Survey was not affected. **The event card** now copies each email instead of opening a mail app, and saves a contact per person (Jeremy Jeffay and Joe Alexander, their titles, the dark cube as the photo).
+
+**S0 then drafted the guiding principles** for `indelible.`, `indelible.Infrastructure`, `indelible.Media` and `indelible.Systems`, at C.I.C. direction, each as `GUIDING_PRINCIPLES_DRAFT.md` beside the skeleton, **awaiting the C.I.C.** Blocker 5 opened for drift found in `indelible.Imagery`'s foundation. **Nothing committed.**
+
+---
+
+### Thursday 1 October, evening: the home story and the first copy
+
+*   **1E finished the home page's 3D story** with the Steward's models, and the Steward approved it after three refinements: the cube assembling from outside in, the copies fended off as it arrives, and the departing lights handed off to the endeavor cards. **A bug of 1E's was found and fixed on the way:** the compressed models store each part's position on the part, and setting it outright had sent every piece to the center of the blob.
+*   **The first site copy went in as a draft** (`website/src/site/copy.ts`), from the root guiding-principles draft and each endeavor's claim law, for the Steward to review on the dev server. **Nothing committed.**
+
+### Thursday 1 October, late: template 1.3, the Steward and claim law
+
+*   **Template 1.3 propagated by S0 of `indelible.`, at the Steward's direction.** **"Steward" replaces "C.I.C."** for the human who sets the mission, rules on proposals and approves every commit and deploy: the acronym meant nothing to anyone but its author, and read to others as "commander in chief". **Live documents use the new word; records keep the words they were written in, so earlier entries in this document still say "C.I.C."** **Claim law moved out of the sprint file into `docs/foundation/CLAIM_LAW.md`** and joined step 1 of the sync system, because a standing rule does not belong in the active workspace. The template gained a `CLAIM_LAW.md` skeleton; this repository's draft guiding principles and the brand kit point to the new file. `INHERITANCE.md` records 1.3. **Nothing committed.**
+
+
+---
+
+### Friday 2 October, early: the session closes
+
+*   **S0 and 1E wound down** at the Steward's direction, across their task files, this document and `SPRINT_STATUS.md` (stamped current). **No git work tonight:** the Steward reviews the site in its latest form and commits before any further breaking work. **Next session:** the two endeavor pages' 3D stories.
+
+### Friday 2 October: the endeavor stories
+
+*   **The Steward ruled the commit checkpoint:** work continues until the website is complete, then it is committed once, reviewed and approved for production.
+*   **1E built both endeavor pages' 3D stories on `buildBreakBuild`**, replacing the last two "Copy pending" boxes. **Infrastructure's is drawn from the Steward's own capture**, a 3D Gaussian splat of a red-rock and pine hillside (`docs/products/brand/3d/redrocks3DGS.ply`, 231 MB, in Git LFS; the folder now uses about 420 MB of the 1 GB allowance), prepared by a new script to 5.1 MB, and 2.6 MB for phones, and drawn by a small renderer of 1E's own rather than a 900 KB library. A drawn drone's pass reveals the model; the trees vanish from it without anything showing; the limit is stated; the model gathers into the blob as the cube forms. **Imagery's** draws only what its claim law calls proven: capture, a fingerprint on a public record, anyone checking, and an edited copy whose whole fingerprint changes. The home story now shares their shell and cube assembly, its timing unchanged. **Captions are draft copy in `copy.ts`.** Types, lint, a production build, a headless WebGL2 compile of the splat shaders (which caught a fragment-shader error, fixed) and a check of the loader on the real file pass. **Not yet seen running; the Steward reviews locally. Nothing committed.**
+
+*   **Later: the Steward tested.** The drone's pass worked and the splat did not draw. **Cause, 1E's:** each splat's quad was built with its axes turned clockwise, so all of them were culled as back faces, silently. Fixed, and drawn double-sided. **Imagery's How it works was rebuilt after the Steward's Startup World Cup solution slide** ("Made at capture. Not inferred afterward.") with its three poster illustrations. The Steward ruled the hillside needs no place name or capture method. **Nothing committed.**
+
+*   **Last, at the Steward's direction:** Imagery's How it works became a short 3D story of one insurance claim at a house, from the Steward's 3D models of the slide's three illustrations, the brand's mark standing in for their blob; the illustrated cards remain as its fallback. The splat was made sharper by keeping every surviving splat on desktop, a detail-keeping set on phones, and a closer view. **Nothing committed.**
+
+*   **Then, the Steward's two notes on How it works and a try at view-dependent color:** the browser's panes are built clean in code, because the generator had modeled the flat blob into their surface, and both hash strips now carry the slide's one pattern, so the fingerprints match exactly. The splat keeps first-order view-dependent color on desktop (15.0 MB), measured as a subtle shift. **Nothing committed.**
+
+*   **Then a readability and brand-color review of all four 3D stories, at the Steward's direction,** captured at every caption on desktop and phone. **Fixed:** each scene's focus now renders clear of the captions (a shared framing rule); captions sit on a quiet panel in the kit's Panel navy and hand off without overlapping; arrivals and departures that slid through captions are short fades; Imagery's early photos sit higher. **Brand colors:** matches are now the kit's anchor green (it had been Infrastructure's cyan), failed checks the refusal color, and cyan, amber and white used decoratively became bone; the washing glow is gone. The values heading on the home page is centered. **Infrastructure's frames were not captured** (the Steward stopped it: the caption panel settles its readability). **Nothing committed.**
+
+---
+
+### Saturday 3 October: the site goes live
+
+*   **The Steward put the rebuilt website live on Walrus**, from `buildBreakBuild`'s working tree, updating the existing site object `0x045ff5…19cb` on mainnet: the home page and its 3D story, both endeavor homes with their 3D stories and Imagery's 3D How it works, the Survey, and the R-CON page at `#/eventcards/rcon26`. **The agent prepared the build (types, lint, a clean audit: no wallet, verifier or Seal code; 39 MB in 45 files) and the command; the Steward pushed**, keeping the ruling that no agent deploys. **Stored for 2 epochs, a testing choice:** the new files expire on **20 October at 15:10 UTC**, so the final push must land before then. One epoch would have ended on 6 October, before R-CON.
+*   **Nothing is committed:** the live site's source exists only in the working tree until the checkpoint, by the Steward's choice to test on Walrus first.
+*   **The Steward noticed the build still prints `indelible-blob-website`:** the internal package name in `website/package.json`, never served. Its rename joins the release review.
+*   **S0's roll of `SPRINT_STATUS.md`**, at the Steward's direction, the seat held by the session's 1E agent: **closed and moved out:** the R-CON page's merge-and-deploy step, the endeavor stories' local review, the first copy's arrival; **corrected:** "`main` is what is live" (no longer true) and a Priority 2 line that kept Verify and the Guides on the site until Media deploys, which the Steward's later ruling of 1 October had replaced; **added:** the 20 October deadline and the release-review list. Stamped current. **The weekly roll waits for the end of Sunday 4 October**, per the rule that a week rolls at the end of its last day.
+*   **Brand kit v3.3**, at the Steward's direction, S0's seat still held: section 04 now shows the mark in 3D as built, with both 2048 px stills on their own grounds (opaline on navy, dark on white), the rules a 3D story keeps, and where the masters live; section 09 gains the website's 3D stories and the process illustrations; section 10 drops the two assets now delivered. **A phone-width defect older than this version was fixed in the same pass:** the page scrolled sideways at 390 px, from the name examples, the endeavor lockups and one image; each now fits, names unbroken. v3.2 is kept as the scratch backup until the commit.
+*   **The Steward asked for an R-CON presentation series in the Startup World Cup format** (deck with PDF and PPTX, one-page executive summary, light and dark 24x36 posters, image briefs). **It belongs to `indelible.Infrastructure`**, whose sprint file already names it the Steward's next session there and says to open the seat that builds it first; **nothing was built here**, keeping the rule that this repository's agents do not work in siblings. The agent's proposed process and six open questions went with the Steward to that repository's S0.
+*   **The session wound down** at the Steward's direction. **Nothing committed;** the checkpoint follows the reviewers' reports on the live site.
+
 ---
 
 ## Current state and handoff

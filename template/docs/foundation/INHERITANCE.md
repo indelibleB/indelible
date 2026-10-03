@@ -21,6 +21,7 @@
 | `docs/foundation/METHOD_TO_THE_MADNESS.md` | **Inherited in full** |
 | `docs/foundation/AGENT_PLAYBOOKS.md` | **Inherited:** the Sync System and General Shared Knowledge sections. **Owned:** Local Knowledge, Roster and every role section |
 | `docs/foundation/GUIDING_PRINCIPLES.md` | Owned |
+| `docs/foundation/CLAIM_LAW.md` | Owned |
 | `docs/foundation/INHERITANCE.md` | Owned |
 | `docs/coordination/` | Owned, all of it |
 | `docs/technical/README.md` | **Inherited:** the four classes and Adding something new. **Owned:** the registry tables |

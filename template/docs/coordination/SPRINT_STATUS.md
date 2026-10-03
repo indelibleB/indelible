@@ -20,9 +20,11 @@
 
 ---
 
-## Claim law, binding on every agent
+## Claim law
 
-{{CLAIM_LAW}}
+**Claim law lives in [`../foundation/CLAIM_LAW.md`](../foundation/CLAIM_LAW.md).** Read it in full at step 1 of every sync. **Proposed rules awaiting the Steward are listed here until ruled**, then move there.
+
+*None proposed.*
 
 ---
 
@@ -43,7 +45,7 @@
 ## Git state
 
 *   **Remote:** {{REMOTE}}, private. **Branch:** `{{WORK_BRANCH}}`.
-*   **Standing rule:** agents propose diffs, the C.I.C. reviews, commits happen on approval.
+*   **Standing rule:** agents propose diffs, the Steward reviews, commits happen on approval.
 *   ⚠ **Git runs from Windows or WSL once `.gitattributes` is committed and no text is stored with CRLF** (template 1.1). State which applies here.
 
 ---

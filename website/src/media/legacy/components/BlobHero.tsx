@@ -159,7 +159,7 @@ export default function BlobHero() {
                                 className="text-emerald-400 font-bold hover:text-white transition-colors flex items-center gap-2 cursor-pointer relative z-[60] pointer-events-auto"
                                 onClick={(e) => {
                                     e.stopPropagation();
-                                    window.open('https://calendly.com/indelible-blob-proton/30min', '_blank');
+                                    window.open('https://calendly.com/indelible_collective/30min', '_blank');
                                 }}
                             >
                                 <Calendar className="w-5 h-5" />

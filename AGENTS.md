@@ -18,13 +18,13 @@
 
 ### 2. No agent commits without per-change approval
 
-**Agents propose diffs. The C.I.C. reviews. Commits happen on approval.** There is no exception to this and it is not a formality. **Ask before every commit and push, and version only at the end of the day or at a major operational milestone** (C.I.C., 1 October 2026): one approval covers one commit set, never the rest of a session.
+**Agents propose diffs. The Steward reviews. Commits happen on approval.** There is no exception to this and it is not a formality. **Ask before every commit and push, and version only at the end of the day or at a major operational milestone** (Steward, 1 October 2026): one approval covers one commit set, never the rest of a session.
 
-⚠ **Git runs from Windows or from WSL** (C.I.C., 1 October 2026), **in a repository whose committed `.gitattributes` carries the template's line-ending rule.** Without it, WSL git reads Windows line endings as changes and reports phantom modifications across the tree, so use Windows git only until it lands. **Each side keeps its own config: set the commit identity and the GitHub host aliases on both.**
+⚠ **Git runs from Windows or from WSL** (Steward, 1 October 2026), **in a repository whose committed `.gitattributes` carries the template's line-ending rule.** Without it, WSL git reads Windows line endings as changes and reports phantom modifications across the tree, so use Windows git only until it lands. **Each side keeps its own config: set the commit identity and the GitHub host aliases on both.**
 
 ### 3. Claim law binds you
 
-**It lives in [`docs/coordination/SPRINT_STATUS.md`](docs/coordination/SPRINT_STATUS.md) under Claim Law. Read it every sync.** The one line to carry until you do:
+**It lives in [`docs/foundation/CLAIM_LAW.md`](docs/foundation/CLAIM_LAW.md). Read it every sync.** The one line to carry until you do:
 
 > **Say only what you can prove. Everything else is roadmap or someone else's claim.**
 

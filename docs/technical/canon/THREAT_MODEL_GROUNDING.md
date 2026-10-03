@@ -4,7 +4,7 @@
 >
 > ⚠ **What this document is NOT.** **It is not a threat model.** **The threat model is 1D Security and Quality's deliverable, per the engineering playbook and per resume point 2.** **1G's stated contribution is grounding: papers and repeatable results, not assertion.** **Nothing here recommends a control, rates a risk or makes a security judgement.**
 >
-> **Author:** 1G Research & Dev Lead, 12 September 2026, at C.I.C. direction. **Owner of what is built on it: 1D.**
+> **Author:** 1G Research & Dev Lead, 12 September 2026, at the Steward's direction. **Owner of what is built on it: 1D.**
 > **Status:** canon, always current. **Revised in place as the corpus moves.**
 
 ---
@@ -89,4 +89,4 @@
 | [`THREAT_MODEL_SYSTEMS.md`](THREAT_MODEL_SYSTEMS.md) | **`indelible.Systems`** | **AI coordination and constraint.** Embodied agents, unsigned sensor input as a command channel, evaluation that does not survive the test signal |
 | [`THREAT_MODEL_LEMMA_OPEN.md`](THREAT_MODEL_LEMMA_OPEN.md) | **Lemma open research** | **Anything relevant to the shared infrastructure and not tied to a named venture.** Sensor roots, formal foundations, standards and policy |
 
-**`indelible.Infrastructure` replaced `omniSplat` by C.I.C. ruling on 11 September 2026. ✅ Propagated into foundation on 17 September 2026** by S0 at the weekly roll, together with the correction that **Lemma holds guiding principles rather than "constitutional standards."** **Blocker 33 is closed.** *(This line read "is NOT yet propagated into foundation" until 17 September. **It went stale the moment the propagation it described was completed, and it was corrected by S0 on explicit C.I.C. authorization rather than on S0's own authority**, because canon belongs to its owners and an easy line is exactly where that rule would otherwise start eroding.)*
+**`indelible.Infrastructure` replaced `omniSplat` by Steward ruling on 11 September 2026. ✅ Propagated into foundation on 17 September 2026** by S0 at the weekly roll, together with the correction that **Lemma holds guiding principles rather than "constitutional standards."** **Blocker 33 is closed.** *(This line read "is NOT yet propagated into foundation" until 17 September. **It went stale the moment the propagation it described was completed, and it was corrected by S0 on explicit Steward authorization rather than on S0's own authority**, because canon belongs to its owners and an easy line is exactly where that rule would otherwise start eroding.)*

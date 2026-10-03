@@ -1,0 +1,22 @@
+# 3D masters
+
+**The source models for the mark in 3D.** Large files here are stored in Git LFS by this folder's own `.gitattributes`, so the family's inherited root `.gitattributes` stays untouched. **GitHub's free LFS allowance is 1 GB of storage and 1 GB of downloads a month**; this folder used about 189 MB on 1 October 2026, and about 420 MB with the splat master added on 2 October.
+
+| Folder | What it is | Use |
+|---|---|---|
+| `mark-opaline-ronin/` | The opaline mark: an image-to-3D reconstruction supplied by the Steward, 1 October 2026. Seven parts (the blob, the cube's base, top and four posts), about 1 million triangles, painted PBR textures. The source `.obj` (105 MB) was left out, since the `.glb` holds the same model | **The master for the opaline mark.** Reads as the logo from the front, corner-on |
+| `mark-dark-ronin/` | The dark mark, same structure and geometry | **The master for the dark mark** |
+| `mark-reconstruction-manus/` | A simpler reconstruction: plain frame bars, a low-detail blob with five shape variants, flat glass. Its own manifest says it is not an exact recovery | **Motion reference only.** Its blob variants share one vertex layout, so they can drive breathing and "retold copy" shapes. Its 2048 px stills are upscaled from small references |
+| `redrocks3DGS.ply` | **A hillside of red rock and pine, captured by the Steward** as a 3D Gaussian splat, added 2 October 2026. 929,771 splats with full view-dependent color, 231 MB. Stored y-down, with a sky shell at about 765 units | **The master for `indelible.Infrastructure`'s story** |
+| `tools/prep-web-splat.mjs` | The splat's web preparation: turns it upright, levels the ground (an 11 degree tilt), crops the sky and floaters, keeps the most visible splats, base color only, and packs each into 17 bytes. The file layout is documented in the script | Rebuilds `website/public/3d/redrocks-splats.bin` (all 578,562 splats with first-order view-dependent color, 15.0 MB: `<out.bin> 1000000 18 1 sh`) and `redrocks-splats-compact.bin` (300,000, chosen to keep fine detail, 5.1 MB, for phones: `<out.bin> 300000 18 0.5`), each as `node --max-old-space-size=6000 tools/prep-web-splat.mjs redrocks3DGS.ply ...` |
+| `roninHowItWorksStep1Capture/`, `...Step2Fingerprint/`, `...Step3AnyoneVerifies/` | **The Startup World Cup slide's three illustrations as 3D models, by the Steward**, 2 October 2026, each a PBR and a shaded `.glb`. Capture is one fused part, its blob painted on; Fingerprint is a cube frame, a blob, a fingerprint and a thread; Anyone verifies is a browser, its bar, two panes and two fingerprint strips | **`indelible.Imagery`'s How it works story.** The brand's mark replaces their blob and cube |
+| `tools/prep-web-howitworks.mjs` | Their web preparation: names the parts, keeps only the fingerprint and thread from step 2 and cuts away the patch of blob modeled into the fingerprint, by its texture color; keeps only the browser and its bar from step 3, because the generator modeled the blob into the panes and drew the two hash strips differently (the site builds clean panes, and both strips carry the slide's one pattern, `website/public/imagery/fingerprint-strip.webp`); simplifies, WebP textures, meshopt | Rebuilds `website/public/3d/howitworks-*.glb` (2.3 MB together) |
+| `tools/prep-web-mark.mjs` | The web preparation: names the parts, keeps the cube's material separate so it can be adjusted at runtime, centers the model, simplifies the blob and the cube to separate budgets, compresses textures to WebP and geometry with meshopt | Rebuilds the web copies from a master |
+
+**What was learned, 1 October 2026:**
+
+*   **The models are turned 45 degrees about the vertical:** their posts sit mid-side. **The logo's corner-on view is azimuth 0, elevation 35.26 degrees.**
+*   **Keep the generated proportions.** The model is a little squat (1.89 by 1.56 by 1.90) because it was shaped to read correctly from the logo's angle; squaring it makes it look tall.
+*   **Keep the painted materials.** Real see-through glass and a from-scratch glass material both read flatter and grayer than the painted finish on the site's dark ground. A light clear coat and iridescent sheen over the painted texture keeps the look and lets reflections move as it turns.
+
+**The 2048 px text-free stills** rendered from these masters at the logo angle are in `../logos/`: `indelible-mark-opaline-cube-2048.png` and `indelible-mark-dark-cube-2048.png`.

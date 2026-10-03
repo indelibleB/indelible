@@ -29,16 +29,20 @@ export default defineConfig({
   plugins: [
     react(),
     tailwindcss(),
+    // The old site installed a service worker that cached the whole site. This
+    // build ships one that unregisters itself and clears that cache on each
+    // returning visitor's next visit; after that, the site is a plain website.
     VitePWA({
+      selfDestroying: true,
       registerType: 'autoUpdate',
       includeAssets: ['favicon.ico', 'apple-touch-icon.png', 'mask-icon.svg'],
       workbox: {
         maximumFileSizeToCacheInBytes: 10000000, // 10MB limit to accommodate larger Three.js/Sui bundles
       },
       manifest: {
-        name: 'Indelible Blob',
-        short_name: 'Indelible',
-        description: 'Universal Truth Protocol: Hardware-Backed Verification.',
+        name: 'indelible.',
+        short_name: 'indelible.',
+        description: 'indelible. and its endeavors.',
         theme_color: '#000000',
         background_color: '#000000',
         display: 'standalone',

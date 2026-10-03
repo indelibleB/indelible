@@ -1,6 +1,6 @@
 # indelible.
 
-**`indelible.` is the root organization.** It is the shared standard of business and technology that each venture upholds, and the brand that unifies them. **Each venture is its own legal entity with its own repository and its own agent organization.** (C.I.C. ruling, 24 September 2026.)
+**`indelible.` is the root organization.** It is the shared standard of business and technology that each venture upholds, and the brand that unifies them. **Each venture is its own legal entity with its own repository and its own agent organization.** (Steward ruling, 24 September 2026.)
 
 **This folder is named `indelible`, without the period**, because Windows cannot handle a folder name ending in one.
 
@@ -22,7 +22,7 @@
 | `website/` | **The unified website.** One site for `indelible.`, with a page serving as the main page for each venture, starting with `indelible.Imagery` and then `indelible.Infrastructure`. Moved from `indelible-blob` on 29 September 2026 |
 | `shared/` | The shared TypeScript library the website builds against. **A copy**, taken from `indelible-blob` on 29 September 2026; the ventures keep their own |
 | `package.json` | Ties `website/` and `shared/` together as one workspace |
-| `docs/products/brand/` | **The unified `indelible.` brand kit and every wordmark and logo variant.** Every venture aligns to it; ventures differ only in the color of their name after the `indelible.` prefix (C.I.C., 29 September 2026). Moved from `indelible-blob/docs/products/indelible-imagery/brand/`. **`indelible_Brand_Kit.html` is the kit, v3.0 of 1 October 2026**, and `logos/` holds the current masters; the earlier `indelible.Imagery` set was retired on 1 October 2026 and stays in git history. **Moved from `brand/` at the repository root on 30 September 2026** |
+| `docs/products/brand/` | **The unified `indelible.` brand kit and every wordmark and logo variant.** Every venture aligns to it; ventures differ only in the color of their name after the `indelible.` prefix (Steward, 29 September 2026). Moved from `indelible-blob/docs/products/indelible-imagery/brand/`. **`indelible_Brand_Kit.html` is the kit, v3.0 of 1 October 2026**, and `logos/` holds the current masters; the earlier `indelible.Imagery` set was retired on 1 October 2026 and stays in git history. **Moved from `brand/` at the repository root on 30 September 2026** |
 | `docs/technical/canon/THREAT_MODEL_GROUNDING.md` | The adversary base every venture's threat model builds on. Moved from `indelible-blob` on 29 September 2026 |
 | `template/` | **The canonical repository template every repository in the family inherits from** (METHOD §7). Added 30 September 2026. Read `template/README.md` before changing anything in it |
 

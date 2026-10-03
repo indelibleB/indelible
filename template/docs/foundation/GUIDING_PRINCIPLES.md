@@ -1,11 +1,11 @@
 # Constitution of {{ENTITY}}
 
-> **The founding document of `{{ENTITY}}`.** *(Owned. Written by this entity, amended only by the C.I.C.)*
+> **The founding document of `{{ENTITY}}`.** *(Owned. Written by this entity, amended only by the Steward)*
 
 **Version:** 0.1, skeleton, opened {{DATE}} from template {{TEMPLATE_VERSION}}.
 **Purpose:** define the mission, the values, the organization and the decisions of `{{ENTITY}}`. **This is the single source of truth for what this entity is.**
 
-> ⚠ **This constitution is not written yet.** Every section below says what belongs in it. **An empty section that says it is empty is honest; one that looks finished is not.** Until a section is written, an agent treats its subject as undecided and asks the C.I.C. rather than inferring.
+> ⚠ **This constitution is not written yet.** Every section below says what belongs in it. **An empty section that says it is empty is honest; one that looks finished is not.** Until a section is written, an agent treats its subject as undecided and asks the Steward rather than inferring.
 
 ---
 
@@ -17,7 +17,7 @@
 
 ## Part 2: The Values
 
-> *To write:* the values that constrain every decision here. **The family's shared standard is pending the C.I.C.** (see `SPRINT_STATUS.md`). Until it is ruled, the one value carried by the method binds here as everywhere: **comprehension before intrigue.**
+> *To write:* the values that constrain every decision here. **The family's shared standard is pending the Steward** (see `SPRINT_STATUS.md`). Until it is ruled, the one value carried by the method binds here as everywhere: **comprehension before intrigue.**
 
 ## Part 3: The Organization
 
@@ -25,10 +25,10 @@
 
 ## Part 4: Decision-Making and Governance
 
-**Standing rule, inherited with the method:** agents propose diffs, the C.I.C. reviews, commits happen on approval. **No agent commits without per-change approval.**
+**Standing rule, inherited with the method:** agents propose diffs, the Steward reviews, commits happen on approval. **No agent commits without per-change approval.**
 
 > *To write:* who owns which decisions, and where each escalates.
 
 ## Part 5: What Binds Every Agent
 
-**The operational rules live in `docs/coordination/SPRINT_STATUS.md` under Claim Law. This document and claim law are required to agree, and any disagreement is a defect to repair immediately.**
+**The operational rules live in `docs/foundation/CLAIM_LAW.md`. This document and claim law are required to agree, and any disagreement is a defect to repair immediately.**

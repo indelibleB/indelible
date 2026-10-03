@@ -8,15 +8,18 @@
 
 ## RESUME HERE
 
-**Last held 1 October 2026**, the first session from this repository's own sync. Wound down across three files: this block, the week document's 1 October entry, and `SPRINT_STATUS.md`.
+**Last held 3 October 2026**, by the session's 1E agent at the Steward's direction, for one roll of `SPRINT_STATUS.md` (stamped current) and the week document's 3 October entry.
 
-> **NEXT: support 1E on the event-card page, `indelible.wal.app/#/eventcards/rcon26`**, the hardest deadline here (Priority 1). **The brand kit is done as v3.0**; what it still owes is in Priority 3.
+> **NEXT: the weekly roll at the end of Sunday 4 October**, in every repository with an active week document: `WEEK_OF_SEPTEMBER_28.md` to `archive/weekly/` with a provenance note, and a new week document opened from the template. **Not before the end of that day** (rule 4).
 >
-> *   **Awaiting the C.I.C.:** the Media and Systems colors, later; whether `indelible.Infrastructure`'s untracked `infrastructure-light-background-all-caps-smaller.png` is committed there (a copy is in this kit's `logos/`).
-> *   **Ask before every commit and push; version at the end of the day or at a milestone** (template 1.2).
+> *   ⏰ **Watch the 20 October deadline:** the live site's new files expire at 15:10 UTC that day (2 epochs, a testing choice). The final push must land first; flag it at every sync until it has.
+> *   ⚠ **The live site is built from uncommitted work** (deployed from `buildBreakBuild`'s working tree on 3 October; last commit `37315b5`). The checkpoint is the Steward's, after the review: commit, merge to `main`, so `main` is again what is live. **Template 1.3 and the drafts are also uncommitted in the five siblings.**
+> *   **Awaiting the Steward:** the four guiding-principles drafts (here and in `indelible.Infrastructure`, `indelible.Media`, `indelible.Systems`; **the root draft's values are proposed as the family's shared standard**); the Media and Systems name colors; whether `indelible.Infrastructure`'s untracked `infrastructure-light-background-all-caps-smaller.png` is committed there (a copy is in this kit's `logos/`).
+> *   **The brand kit is v3.3** (3 October): the 3D mark, its 2048 px stills, the 3D story rules, the process illustrations, and a phone-width fix. It owes the Media and Systems colors and, if wanted, a 16 px favicon. **The v3.2 file is not kept beside it** (one kit, never forked); git history holds it once committed.
+> *   **Blocker 5:** drift in `indelible.Imagery`'s foundation (Lemma drawn above the endeavors); **the Steward said they will fix it.**
+> *   **The R-CON presentation series is `indelible.Infrastructure`'s**, built by its own seat (S4, to be opened there). Nothing for it is owed here except the kit.
 > *   **Owed by S0:** if the "endeavors" trial holds, a family-wide sweep from "venture", through the template.
 > *   **`shared/` is frozen** until the extraction (blocker 1). **This repository holds the canonical template, `template/`**: inherited text changes there first and propagates to all six.
-> *   **Weekly roll due at the end of Sunday 4 October**, in every repository with an active week document.
 
 ---
 
@@ -30,7 +33,7 @@
 4. **A week document rolls at the end of its last day.** Never earlier.
 5. **Moving a file: copy, compare byte for byte, commit at the destination, compare again, and only then remove the original.**
 6. **Declare the breadth of a mechanical edit before running it.**
-7. **Back up before revising a file the C.I.C. may also be editing, and check it has not changed immediately before installing.**
+7. **Back up before revising a file the Steward may also be editing, and check it has not changed immediately before installing.**
 8. **Check what is ABSENT, not only what is present.** Every audit that found something real asked what was missing.
 
 ---
@@ -39,25 +42,38 @@
 
 *(Newest first. Each session records what was asked, what was done, and what was deliberately not done.)*
 
+### 3 October 2026: the roll after the site went live (seat held by the 1E agent)
+
+**Asked:** assess priorities and remaining tasks now that the site is live, and clean up the coordination documents; the Steward directed the session's 1E agent to hold S0 for it.
+
+**Done:** backed up the four files with checksums (rule 7) and declared the edit's breadth first (rule 6). **Rewrote `SPRINT_STATUS.md`'s Priorities, Git state and header**, revised in place and stamped current: closed items moved out (the R-CON page's merge and deploy, the stories' local review, the first copy); **two false lines corrected** ("`main` is what is live"; a Priority 2 line overtaken by the Steward's later ruling on Verify and the Guides); the 20 October storage deadline and the release-review list added. **Appended the 3 October entry** to the week document. **Rewrote both resume blocks**, 1E's and this one, to current truths.
+
+**Then, the same session: brand kit v3.3** (see the week document), and a full wind-down at the Steward's direction.
+
+**Deliberately not done:** **no weekly roll** (it is due at the end of Sunday 4 October, never earlier); **nothing for the R-CON series** (it is `indelible.Infrastructure`'s); the "Read this first" table, claim law and blockers left as they were (nothing changed in them); no commit; nothing in the sibling repositories.
+
+
 ### 1 October 2026: first sync, the website rulings, seat 1E, template 1.1
 
 **Asked:** check in as S0 on the website rebuild; then, on approval, open 1E, relax the git rule, commit the family's outstanding work, and wind down.
 
-**Done:** synced in full and audited `website/` and the live site read-only. **Recorded the C.I.C.'s rulings** in `SPRINT_STATUS.md` and the week document. **Opened 1E.** **Propagated template 1.1** (the git rule) to all six repositories, byte-identical and verified, and wrote each repository's own line-ending state into its Git state line. **Mirrored the SSH alias and identity rules into Windows git** (`C:\Users\theil\.gitconfig`, backed up to `.gitconfig.bak-20261001`; `C:\Users\theil\.ssh\config`, new).
+**Done:** synced in full and audited `website/` and the live site read-only. **Recorded the Steward's rulings** in `SPRINT_STATUS.md` and the week document. **Opened 1E.** **Propagated template 1.1** (the git rule) to all six repositories, byte-identical and verified, and wrote each repository's own line-ending state into its Git state line. **Mirrored the SSH alias and identity rules into Windows git** (`C:\Users\theil\.gitconfig`, backed up to `.gitconfig.bak-20261001`; `C:\Users\theil\.ssh\config`, new).
 
 **For commit, per repository:**
 *   `indelible`: `AGENTS.md`, `docs/foundation/AGENT_PLAYBOOKS.md`, `docs/foundation/INHERITANCE.md`, `docs/coordination/SPRINT_STATUS.md`, `docs/coordination/WEEK_OF_SEPTEMBER_28.md`, `docs/coordination/tasks/S0_coordination_hub.md`, `docs/coordination/tasks/1E_website_lead.md` (new), `template/README.md`, `template/root/AGENTS.md`, `template/docs/foundation/AGENT_PLAYBOOKS.md`, `template/docs/coordination/SPRINT_STATUS.md`.
 *   `indelible.Imagery`, `indelible.Infrastructure`, `indelible.Media`, `indelible.Systems`, `lemma`: `AGENTS.md`, `docs/foundation/AGENT_PLAYBOOKS.md`, `docs/foundation/INHERITANCE.md`, `docs/coordination/SPRINT_STATUS.md`, `docs/coordination/WEEK_OF_SEPTEMBER_28.md`.
 
-**Deliberately not done:** no website code changed; no deploy; **the redesign brief was not filed** (C.I.C.); no "venture" sweep; **the two untracked logo files** in `docs/products/brand/logos/` were left for the kit pass. **Found in passing and recorded where it belongs:** `indelible.Imagery` and `indelible.Media` carry only an LFS rule in `.gitattributes`, so neither qualifies for WSL git yet.
+**Deliberately not done:** no website code changed; no deploy; **the redesign brief was not filed** (Steward); no "venture" sweep; **the two untracked logo files** in `docs/products/brand/logos/` were left for the kit pass. **Found in passing and recorded where it belongs:** `indelible.Imagery` and `indelible.Media` carry only an LFS rule in `.gitattributes`, so neither qualifies for WSL git yet.
 
-**Later the same session:** all six repositories committed and pushed at C.I.C. direction (here `eacbd4e`), so the commit list above is closed. **The event-card URL was ruled**, `#/eventcards/rcon26`, and **naming is always explicit.** Corrected two lines of mine that the commits made false, in `indelible.Infrastructure` and `indelible.Systems`. **Lesson worth keeping: a status line that describes uncommitted state goes false the moment the commit lands, so write it to survive the commit or fix it in the same act.**
+**Later the same session:** all six repositories committed and pushed at the Steward's direction (here `eacbd4e`), so the commit list above is closed. **The event-card URL was ruled**, `#/eventcards/rcon26`, and **naming is always explicit.** Corrected two lines of mine that the commits made false, in `indelible.Infrastructure` and `indelible.Systems`. **Lesson worth keeping: a status line that describes uncommitted state goes false the moment the commit lands, so write it to survive the commit or fix it in the same act.**
 
-**Then, at C.I.C. direction: the brand kit, v3.0.** Renamed `indelible_Brand_Kit.html` and rebuilt as the one kit for `indelible.` and every endeavor, from `logos/` only, with text-free symbols cut and the wordmark vectorized into `logos/`. Rendered and checked at desktop and phone widths. **Not carried over:** v2.0's Imagery voice spine, which is that venture's claim material. **Committed and pushed with the wind-down, in `indelible`, `indelible.Imagery`, `indelible.Infrastructure` and `indelible.Systems`.**
+**Then, at the Steward's direction: the brand kit, v3.0.** Renamed `indelible_Brand_Kit.html` and rebuilt as the one kit for `indelible.` and every endeavor, from `logos/` only, with text-free symbols cut and the wordmark vectorized into `logos/`. Rendered and checked at desktop and phone widths. **Not carried over:** v2.0's Imagery voice spine, which is that venture's claim material. **Committed and pushed with the wind-down, in `indelible`, `indelible.Imagery`, `indelible.Infrastructure` and `indelible.Systems`.**
 
-**Then kit v3.1:** the C.I.C.'s stacked and compact lockups and the Infrastructure and Imagery colors. **In `indelible.Imagery`, the four held deletions were resolved:** three committed at the C.I.C.'s word, and **`mobile/assets/emoji_size_blob_icon.png` restored instead**, because `OnboardingOverlay.tsx:654` requires it and its deletion is what blocker 3c records as a build failure.
+**Then kit v3.1:** the Steward's stacked and compact lockups and the Infrastructure and Imagery colors. **In `indelible.Imagery`, the four held deletions were resolved:** three committed at the Steward's word, and **`mobile/assets/emoji_size_blob_icon.png` restored instead**, because `OnboardingOverlay.tsx:654` requires it and its deletion is what blocker 3c records as a build failure.
 
-**Then kit v3.2**, every endeavor shade measured from the masters. **The C.I.C. set the commit cadence after S0 committed v3.1 without a fresh ask. Lesson: an approval covers the commit it was given for, never the rest of the session.**
+**Then kit v3.2**, every endeavor shade measured from the masters. **The Steward set the commit cadence after S0 committed v3.1 without a fresh ask. Lesson: an approval covers the commit it was given for, never the rest of the session.**
 
 **Closed the session with template 1.2** (the commit cadence and the ignore fix, blocker 4 closed) and one approved end-of-day commit per repository.
+
+**Then template 1.3, at the Steward's direction:** the term "Steward" and the move of claim law to `docs/foundation/CLAIM_LAW.md`, in two passes (the template and this repository, then the five siblings), each verified before the next. **Caught and fixed in passing:** the note recording the old name was itself renamed by the first pass, and today's date was first written from the UTC clock as 2 October; both corrected.
 

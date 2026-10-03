@@ -1,10 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ChevronRight, CheckCircle2, ChevronLeft, Send, Sparkles, Globe, Lock } from 'lucide-react';
-import { useWallet } from '@solana/wallet-adapter-react';
-import { useCurrentAccount } from '@mysten/dapp-kit';
-import Navigation from '../components/Navigation';
-import { SealService } from '../services/SealService';
+import { taggedBookingUrl } from '../data/links';
+import { ChevronRight, CheckCircle2, ChevronLeft, Send, Sparkles } from 'lucide-react';
 
 type Industry = 'Journalism' | 'Insurance' | 'Legal' | 'Photography' | 'VFX' | 'Construction' | 'Enterprise' | 'Content Creators' | 'Government' | 'Educators' | 'Real Estate' | 'Music' | 'Open Forum';
 
@@ -141,10 +138,7 @@ export default function Survey() {
     const [step, setStep] = useState(0);
     const [responses, setResponses] = useState<Record<string, string>>({});
     const [email, setEmail] = useState('');
-    const { connected: solanaConnected } = useWallet();
-    const currentAccount = useCurrentAccount();
-    const connected = solanaConnected || !!currentAccount;
-    const [submissionMode, setSubmissionMode] = useState<'public' | 'private' | null>(null);
+    const [submissionMode] = useState<'public' | 'private' | null>('public');
     const [submitted, setSubmitted] = useState(false);
 
     const industries: Industry[] = ['Journalism', 'Insurance', 'Legal', 'Photography', 'VFX', 'Construction', 'Enterprise', 'Content Creators', 'Government', 'Educators', 'Real Estate', 'Music', 'Open Forum'];
@@ -173,39 +167,15 @@ export default function Survey() {
         e.preventDefault();
 
         // DUAL RAIL STRATEGY
-        if (submissionMode === 'private') {
-            if (!connected) {
-                alert("Please connect your wallet (Top Right) to use Sovereign Mode.");
-                return;
-            }
-
-            try {
-                console.log("Initiating Sovereign Seal Encryption...");
-                const sealService = SealService.getInstance();
-
-                // We encrypt the survey data using the email or wallet as the authorized identity
-                const surveyData = JSON.stringify({
-                    industry,
-                    responses,
-                    email,
-                    timestamp: new Date().toISOString()
-                });
-
-                // Use email as identity for the demo, or wallet.toString()
-                await sealService.encrypt(surveyData, email);
-
-                setSubmitted(true);
-            } catch (error) {
-                console.error("Sovereign submission failed:", error);
-                alert("Encryption Layer encountered an error. Please try again.");
-            }
-            return;
-        }
+        // The live survey sends through Formspree only. The Sovereign Mode path, never
+        // selectable here, is kept in media/legacy/pages/Survey.tsx for the in-house
+        // Walrus survey that will replace Formspree.
+        if (submissionMode !== 'public') return;
 
         // Public / Formspree Path
         try {
             // Formspree drops nested objects on free tiers; we must flatten the payload
-            const flattenedPayload: Record<string, any> = {
+            const flattenedPayload: Record<string, unknown> = {
                 email,
                 industry,
                 consent: hasConsented
@@ -238,7 +208,6 @@ export default function Survey() {
 
     return (
         <div className="min-h-screen bg-black text-white relative flex flex-col">
-            <Navigation />
 
             {/* Background patterns */}
             <div className="fixed inset-0 pointer-events-none opacity-20">
@@ -255,10 +224,10 @@ export default function Survey() {
                             className="bg-zinc-900/50 border border-zinc-800 rounded-2xl p-8 md:p-12 backdrop-blur-xl"
                         >
                             <h1 className="text-3xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-emerald-400 via-cyan-400 to-purple-400 bg-clip-text text-transparent">
-                                Join the Truth Engine
+                                Help shape what we build
                             </h1>
                             <p className="text-lg text-gray-400 mb-10">
-                                To build the future of verification, we need to understand your industry's specific challenges. Choose your sector to begin.
+                                Choose your industry to begin. A few short questions, answered in your own words.
                             </p>
 
                             <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
@@ -276,64 +245,6 @@ export default function Survey() {
                                 ))}
                             </div>
                         </motion.div>
-                    ) : !submissionMode ? (
-                        <motion.div
-                            initial={{ opacity: 0, scale: 0.95 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            className="bg-zinc-900 border border-zinc-800 rounded-2xl p-8 md:p-12"
-                        >
-                            <h2 className="text-3xl font-bold mb-6 text-center">Choose your Verification Path</h2>
-                            <p className="text-gray-400 text-center mb-10 max-w-lg mx-auto">
-                                How would you like to authenticate your contribution to the Truth Engine?
-                            </p>
-
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                <button
-                                    onClick={() => setSubmissionMode('public')}
-                                    className="p-8 rounded-2xl border border-zinc-700 bg-zinc-800/50 hover:bg-emerald-500/10 hover:border-emerald-500/50 transition-all group text-left"
-                                >
-                                    <div className="w-12 h-12 rounded-full bg-cyan-500/20 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-                                        <Globe className="w-6 h-6 text-cyan-400" />
-                                    </div>
-                                    <h3 className="text-xl font-bold text-white mb-2">Web 2.0 Identity</h3>
-                                    <p className="text-gray-400 text-sm leading-relaxed">
-                                        Verify using your email address. Standard encryption. Fast and simple.
-                                    </p>
-                                </button>
-
-                                <div className="relative overflow-hidden rounded-2xl">
-                                    {/* Diagonal "Under Development" overlay banner */}
-                                    <div className="absolute inset-0 z-10 pointer-events-none">
-                                        <div className="absolute top-6 -right-10 bg-amber-500/90 text-black text-xs font-black py-1 px-12 rotate-[25deg] shadow-lg tracking-wider">
-                                            UNDER DEVELOPMENT
-                                        </div>
-                                    </div>
-
-                                    <button
-                                        disabled
-                                        className="w-full h-full p-8 rounded-2xl border border-emerald-500/30 bg-zinc-800/30 text-left opacity-60 cursor-not-allowed"
-                                    >
-                                        <div className="w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center mb-6">
-                                            <Lock className="w-6 h-6 text-emerald-400" />
-                                        </div>
-                                        <h3 className="text-xl font-bold text-white mb-2">Sovereign Mode</h3>
-                                        <p className="text-gray-400 text-sm leading-relaxed">
-                                            Seal-encrypted, wallet-verified. Your data, your rules.
-                                        </p>
-                                        <div className="mt-4 px-3 py-1 bg-purple-500/20 text-purple-300 text-xs font-bold rounded-full inline-block">
-                                            Seal Encrypted — Coming Soon
-                                        </div>
-                                    </button>
-                                </div>
-                            </div>
-
-                            <button
-                                onClick={() => setIndustry(null)}
-                                className="mt-12 mx-auto flex items-center gap-2 text-gray-500 hover:text-white transition-colors"
-                            >
-                                <ChevronLeft className="w-4 h-4" /> Go Back
-                            </button>
-                        </motion.div>
                     ) : !hasConsented ? (
                         <motion.div
                             initial={{ opacity: 0, scale: 0.95 }}
@@ -341,13 +252,13 @@ export default function Survey() {
                             className="bg-zinc-900 border border-emerald-500/30 rounded-2xl p-8 md:p-12 shadow-2xl shadow-emerald-500/10"
                         >
                             <h2 className="text-2xl font-bold mb-6">
-                                {submissionMode === 'public' ? 'Email Verification' : 'Data Sovereignty & Privacy'}
+                                Before you begin
                             </h2>
 
                             {submissionMode === 'public' ? (
                                 <div className="space-y-6">
                                     <p className="text-gray-400">
-                                        To maintain the integrity of our dataset, we require email verification for public submissions.
+                                        Your email lets us follow up with you about your answers.
                                     </p>
                                     <div>
                                         <label className="block text-sm font-bold text-gray-300 mb-2">Email Address</label>
@@ -357,7 +268,7 @@ export default function Survey() {
                                             required
                                             value={email}
                                             onChange={(e) => setEmail(e.target.value)}
-                                            placeholder="researcher@institute.edu"
+                                            placeholder="you@example.com"
                                             className="w-full bg-zinc-800/50 border border-zinc-700 rounded-xl p-4 text-white focus:outline-none focus:border-cyan-400 transition-all"
                                         />
                                     </div>
@@ -366,33 +277,11 @@ export default function Survey() {
                                             {consentChecked && <CheckCircle2 className="w-4 h-4 text-black" />}
                                         </div>
                                         <span className="text-sm text-gray-300 leading-snug">
-                                            I consent to my responses being processed via Formspree and stored in the indelible.Blob public dataset.
+                                            I agree that my answers and email are sent through Formspree, a form service, and kept by indelible. to inform what we build.
                                         </span>
                                     </div>
                                 </div>
-                            ) : (
-                                <>
-                                    <div className="space-y-4 text-gray-400 text-sm md:text-base mb-8">
-                                        <p>
-                                            At indelible.Blob, we believe truth is a human right. To uphold this, we handle your data with the same integrity we apply to our infrastructure:
-                                        </p>
-                                        <ul className="list-disc pl-5 space-y-2">
-                                            <li><strong className="text-white">Sovereign Storage:</strong> Your survey responses are stored as <strong className="text-emerald-400">immutable blobs</strong> on the Walrus Protocol.</li>
-                                            <li><strong className="text-white">Identity Protection:</strong> Your wallet signature is your only credential.</li>
-                                            <li><strong className="text-white">Zero-Party Data:</strong> No emails, no tracking pixels. Pure cryptographic truth.</li>
-                                        </ul>
-                                    </div>
-
-                                    <div className="flex items-start gap-3 p-4 bg-zinc-800/50 rounded-xl border border-zinc-700 mb-8 cursor-pointer group" onClick={() => setConsentChecked(!consentChecked)}>
-                                        <div className={`mt-1 w-5 h-5 rounded border-2 flex items-center justify-center transition-all ${consentChecked ? 'bg-emerald-500 border-emerald-500' : 'border-zinc-500 group-hover:border-emerald-500'}`}>
-                                            {consentChecked && <CheckCircle2 className="w-4 h-4 text-black" />}
-                                        </div>
-                                        <span className="text-sm text-gray-300 leading-snug">
-                                            I consent to my responses being stored as an indelible.Blob and used to improve the Truth Engine for the **{industry}** sector.
-                                        </span>
-                                    </div>
-                                </>
-                            )}
+                            ) : null}
 
                             {/* Verification Method Selection - Moved to previous step */}
 
@@ -405,7 +294,7 @@ export default function Survey() {
                                     Proceed to Survey
                                 </button>
                                 <button
-                                    onClick={() => setSubmissionMode(null)}
+                                    onClick={() => setIndustry(null)}
                                     className="px-8 py-4 bg-zinc-800 text-white font-bold rounded-xl hover:bg-zinc-700 transition-all"
                                 >
                                     Cancel
@@ -475,7 +364,7 @@ export default function Survey() {
                                             <span className="text-emerald-400 font-mono text-xs uppercase tracking-widest mb-2 block">
                                                 Final Step
                                             </span>
-                                            <h2 className="text-3xl font-bold">Where should we send your early access invitation?</h2>
+                                            <h2 className="text-3xl font-bold">Confirm your email</h2>
                                         </div>
 
                                         <input
@@ -493,7 +382,7 @@ export default function Survey() {
                                             type="submit"
                                             className="w-full md:w-auto px-10 py-4 bg-emerald-500 text-black font-bold rounded-xl flex items-center justify-center gap-2 hover:bg-emerald-400 transition-all shadow-lg shadow-emerald-500/20"
                                         >
-                                            Submit & Join Waitlist
+                                            Send my answers
                                             <Send className="w-5 h-5" />
                                         </button>
                                     </form>
@@ -509,22 +398,22 @@ export default function Survey() {
                             <div className="w-20 h-20 bg-emerald-500/20 rounded-full flex items-center justify-center mx-auto mb-8">
                                 <CheckCircle2 className="w-10 h-10 text-emerald-400" />
                             </div>
-                            <h2 className="text-3xl font-bold mb-4">Thank You, Explorer</h2>
+                            <h2 className="text-3xl font-bold mb-4">Thank you.</h2>
                             <p className="text-gray-400 mb-8 max-w-md mx-auto">
-                                Your industry insights are the bedrock of the Truth Engine. We've reserved your spot in the early access program.
+                                Your answers have been sent. Thank you for your time.
                             </p>
                             <div className="flex flex-col md:flex-row gap-4 justify-center">
                                 <button
                                     onClick={() => window.location.href = '/'}
                                     className="px-8 py-3 bg-zinc-800 text-white rounded-lg hover:bg-zinc-700 transition-colors font-semibold"
                                 >
-                                    Return to Portal
+                                    Back to the home page
                                 </button>
                                 <button
-                                    onClick={() => window.open('https://calendly.com/indelible-blob-proton/30min', '_blank')}
+                                    onClick={() => window.open(taggedBookingUrl('website', 'cta', 'survey-done'), '_blank', 'noopener')}
                                     className="px-8 py-3 bg-emerald-500 text-black rounded-lg hover:bg-emerald-400 transition-colors font-bold shadow-lg shadow-emerald-500/10"
                                 >
-                                    Book Discovery Call
+                                    Start a conversation
                                 </button>
                             </div>
                         </motion.div>

@@ -22,7 +22,7 @@
 4. **A week document rolls at the end of its last day.** Never earlier.
 5. **Moving a file: copy, compare byte for byte, commit at the destination, compare again, and only then remove the original.**
 6. **Declare the breadth of a mechanical edit before running it.**
-7. **Back up before revising a file the C.I.C. may also be editing, and check it has not changed immediately before installing.**
+7. **Back up before revising a file the Steward may also be editing, and check it has not changed immediately before installing.**
 8. **Check what is ABSENT, not only what is present.** Every audit that found something real asked what was missing.
 
 ---

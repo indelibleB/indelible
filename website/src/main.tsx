@@ -1,10 +1,3 @@
-import { Buffer } from 'buffer';
-
-// Polyfill Buffer for browser environment (required for Sui/Solana SDKs)
-if (typeof window !== 'undefined') {
-  (window as any).Buffer = Buffer;
-}
-
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { HashRouter } from 'react-router-dom'

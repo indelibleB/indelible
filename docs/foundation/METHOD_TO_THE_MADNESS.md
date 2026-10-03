@@ -10,7 +10,7 @@ It is designed to be easily adoptable by other developer teams or solo founders 
 
 The foundational principle of this organizational design is moving away from treating AI as a "general chat interface" and instead treating it as an **organization of specialized employees**. 
 
-*   **The Founder (Human):** Does not write everyday code or manage micrologistics. The Founder acts as the *Steward of the Mission*. They set the vision, define the constraints (via Guiding Principles), make high-level strategic pivots, and approve agent proposals.
+*   **The Founder (Human):** Does not write everyday code or manage micrologistics. The Founder acts as the *Steward of the Mission*, **and these documents call the role the Steward**: the human who sets the mission, rules on agent proposals, and approves every commit and deploy. *(Called the "C.I.C." until 1 October 2026; records written before then keep that name.)* They set the vision, define the constraints (via Guiding Principles), make high-level strategic pivots, and approve agent proposals.
 *   **The Agents (AI):** Are *Force Multipliers*. They are highly constrained, role-specific "sub-agents" that execute with excellence within their domain (e.g., Mobile Lead, Security Lead, Blockchain Lead).
 
 To make this work, the system cannot rely on the AI's short-term context window. It must rely on a **File-System-Based Memory and Coordination Protocol.**
@@ -49,6 +49,7 @@ Files that rarely change. They define the rules of the game.
 *   `GUIDING_PRINCIPLES.md`: The mission, the target market, the non-negotiable values (e.g., "Truth Above All," "No single point of failure").
 *   `AGENT_PLAYBOOKS.md`: The operational entry point mapping out the exact responsibilities of every agent.
 *   `METHOD_TO_THE_MADNESS.md`: This document describing the organizational structure.
+*   `CLAIM_LAW.md`: What may be said about the entity in any artifact, and what may not. **Always current, and binding on every agent.** *(Moved here from `SPRINT_STATUS.md` on 1 October 2026: a standing rule does not belong in the active workspace.)*
 
 ### Tier 2: Coordination (The *Active Brain*)
 Files that change daily/weekly. This is the shared working memory.
@@ -95,7 +96,7 @@ This ensures newcomers or deep divers can explore the project's history with an 
 
 ### 4b. The Foundation and Canon Review (mandatory, at every month-end consolidation)
 
-*Adopted 5 September 2026, on S0's recommendation, at C.I.C. direction. Extended the same day to cover technical canon.*
+*Adopted 5 September 2026, on S0's recommendation, at the Steward's direction. Extended the same day to cover technical canon.*
 
 **Coordination ages out on a cadence. Archival has a cadence. Foundation had none, and that asymmetry is a structural defect.** It allowed the Constitution to sit six months out of date, contradicting binding claim law, while every document downstream of it was diligently maintained. **An agent syncing correctly was being taught the wrong rules by the document it was told to align to.**
 
@@ -103,7 +104,7 @@ This ensures newcomers or deep divers can explore the project's history with an 
 
 The review checks the Tier 1 documents (`GUIDING_PRINCIPLES.md`, `METHOD_TO_THE_MADNESS.md`, and all `AGENT_PLAYBOOKS*.md`) **plus the repository-root surfaces, `AGENTS.md`, `CLAUDE.md` and `README.md`**, against current state, for:
 
-1. **Claim-law agreement.** Foundation and claim law must state the same rules. **Any disagreement is a defect to repair on the spot**, escalated to the C.I.C. It is not a precedence question and is never worked around silently.
+1. **Claim-law agreement.** Foundation and claim law must state the same rules. **Any disagreement is a defect to repair on the spot**, escalated to the Steward. It is not a precedence question and is never worked around silently.
 2. **Retired names and retired phrases.** Venture names, mark names, and any phrase pairing a hardware word with a truth word.
 3. **Capability claims stated in the present tense** that describe undeployed work.
 4. **Operational instructions that would misdirect an agent**: branch names, file paths, escalation chains, role rosters.
@@ -116,7 +117,7 @@ The review checks the Tier 1 documents (`GUIDING_PRINCIPLES.md`, `METHOD_TO_THE_
 
 **Technical canon is reviewed in the same pass**, against the same five checks, because it drifts for exactly the same reason: it is always-current by declaration and therefore silently wrong the moment it stops being maintained. **S0 runs it; 1D or the Executive Engineer is consulted on the technical half**, since accuracy there requires someone close to the code.
 
-**Findings go into S0's task file and the month's archive.** Corrections that are purely mechanical (names, paths, rosters) S0 makes directly. **Anything touching mission, values, scope or governance is proposed to the C.I.C. and never changed on agent authority**, per the Constitutional Amendments row of the governance table.
+**Findings go into S0's task file and the month's archive.** Corrections that are purely mechanical (names, paths, rosters) S0 makes directly. **Anything touching mission, values, scope or governance is proposed to the Steward and never changed on agent authority**, per the Constitutional Amendments row of the governance table.
 
 **One check that exists because it was learned the hard way.** When any document moves, **verify that `.gitignore` patterns still match.** On 5 September 2026 the technical reorganization moved two security audit files out from under a path-specific ignore rule, silently exposing live vulnerability findings in a repository with an external teammate remote. **Ignore rules are now directory-level rather than path-specific**, and a move is not complete until `git check-ignore` has confirmed the protection survived it.
 
@@ -128,12 +129,12 @@ To prevent AI agents from going off the rails and rewriting half the codebase ba
 
 Before *any* agent is allowed to execute file edits, they must execute the following sequence:
 
-1.  **Read Foundation:** Read the foundation tier in full: `GUIDING_PRINCIPLES.md` (the Constitution), this document, and `docs/technical/README.md` (the document-class registry). **Added 7 September 2026.** An agent that reads only its role and the sprint brief knows its job and the week, and does not know what the organization is or why it is built this way. **That agent produces work that is locally correct and organizationally wrong.** The tier is deliberately small so that reading all of it is cheap.
+1.  **Read Foundation:** Read the foundation tier in full: `GUIDING_PRINCIPLES.md` (the Constitution), this document, `CLAIM_LAW.md` (what may be said), and `docs/technical/README.md` (the document-class registry). **Added 7 September 2026.** An agent that reads only its role and the sprint brief knows its job and the week, and does not know what the organization is or why it is built this way. **That agent produces work that is locally correct and organizationally wrong.** The tier is deliberately small so that reading all of it is cheap.
 2.  **Read Role:** Check `AGENT_PLAYBOOKS.md` for their specific domain.
 3.  **Read State:** Read `SPRINT_STATUS.md`, the active week-of doc (`docs/coordination/WEEK_OF_*.md`), and their personal task file (`coordination/tasks/1X_liaison.md`).
-4.  **Propose:** Summarize their understanding to the Founder via a notification/message, state exactly what they plan to execute, and wait.
-5.  **Wait for C.I.C Approval:** The Founder (Collaborator, Innovator, Creator) must explicitly approve the proposal before the agent writes a single line of code.
-6.  **Wind Down, and it covers THREE files rather than one.** *(Extended 17 September 2026 by S0. The C.I.C. accepted the three-file version on 9 September and the rollup never happened, so this step described one file while practice used three for eight days. Flagged by 1G at Step 1 in two consecutive sessions.)*
+4.  **Propose:** Summarize their understanding to the Steward via a notification/message, state exactly what they plan to execute, and wait.
+5.  **Wait for the Steward's Approval:** The Steward must explicitly approve the proposal before the agent writes a single line of code.
+6.  **Wind Down, and it covers THREE files rather than one.** *(Extended 17 September 2026 by S0. The Steward accepted the three-file version on 9 September and the rollup never happened, so this step described one file while practice used three for eight days. Flagged by 1G at Step 1 in two consecutive sessions.)*
 
     Before closing a session, the agent:
 
@@ -218,7 +219,7 @@ By treating the file system as an external, multi-agent brain, you transform an 
 
 ## 7. Inheritance Across a Family of Repositories
 
-*Adopted 30 September 2026, at C.I.C. direction, the day after one repository became six.*
+*Adopted 30 September 2026, at the Steward's direction, the day after one repository became six.*
 
 **When one organization becomes several entities, each gets its own repository and its own agent organization, and every one of them runs this method.** The entities do not share context. **They share structure**, so that each can go in its own direction without having to reinvent how to work, and so that an agent moving between them already knows where everything is.
 
@@ -237,7 +238,7 @@ By treating the file system as an external, multi-agent brain, you transform an 
 
 **The canonical template lives in the root organization's repository, at `template/`**, because the root organization is defined as the shared standard of business and technology that every venture upholds. **Its own `README.md` says how to open a new repository from it and how to take an update.** The family is cloned side by side in one parent folder, so every repository reaches the others by a sibling path such as `../indelible/template/`.
 
-**Lemma takes the template as well**, by C.I.C. decision of 30 September 2026, although it is a separate legal entity and not a venture of the root organization. **It takes the method.** Whether the root organization's shared standard binds Lemma is a separate question, awaiting the C.I.C.
+**Lemma takes the template as well**, by Steward decision of 30 September 2026, although it is a separate legal entity and not a venture of the root organization. **It takes the method.** Whether the root organization's shared standard binds Lemma is a separate question, awaiting the Steward.
 
 ### Updating the method
 
@@ -249,7 +250,7 @@ By treating the file system as an external, multi-agent brain, you transform an 
 
 ### Opening a seat
 
-**A new repository starts with one seat, S0**, because someone has to hold the coordination tier from the first session. **Every other seat is opened when the work needs it, on C.I.C. direction, and not before.** A roster of empty seats is a roster of memos with no reader, which this organization has already paid for.
+**A new repository starts with one seat, S0**, because someone has to hold the coordination tier from the first session. **Every other seat is opened when the work needs it, on the Steward's direction, and not before.** A roster of empty seats is a roster of memos with no reader, which this organization has already paid for.
 
 To open a seat, S0:
 

@@ -4,7 +4,7 @@
 >
 > **This file is always current, like `technical/canon/`: it says what is happening, what is blocked and what is next, and it is revised in place.** The week documents are the append-only record of what happened. **History does not accumulate here.** A closed item leaves this file and is recorded in the week document of the day it closed.
 
-**Last updated:** 1 October 2026 by **S0 CoordinationHub**, at the close of its first session: the website rulings, seat 1E, template 1.1, the event-card URL. ✅ **STAMPED CURRENT.**
+**Last updated:** 3 October 2026, by **S0 CoordinationHub** (the seat held by the session's 1E agent at the Steward's direction), after the Steward put the rebuilt website live on Walrus from `buildBreakBuild`, and at the session's close, after brand kit v3.3. ✅ **STAMPED CURRENT.**
 
 **Active week:** [`WEEK_OF_SEPTEMBER_28.md`](WEEK_OF_SEPTEMBER_28.md).
 
@@ -23,47 +23,51 @@
 
 ---
 
-## Claim law, binding on every agent
+## Claim law
 
-**This repository has no claim law of its own yet, and the shared standard is awaiting the C.I.C.** (proposed in `indelible.Imagery`'s `SPRINT_STATUS.md`, "Awaiting the C.I.C."). Until it is ruled:
+**Claim law lives in [`../foundation/CLAIM_LAW.md`](../foundation/CLAIM_LAW.md)**, moved there on 1 October 2026. Read it in full at step 1 of every sync. **Proposed rules awaiting the Steward are listed here until ruled**, then move there.
 
-*   **Every public line about a venture obeys that venture's claim law.** Today that is `indelible.Imagery`'s, under Claim Law in `../indelible.Imagery/docs/coordination/SPRINT_STATUS.md`. **Read it in full before writing a word of website copy.** The one line to carry: **origin and integrity are the two things `indelible.Imagery` proves; everything else is roadmap or someone else's claim. Never pair a hardware word with a truth word.**
-*   **Nothing on the site may cite an entry that is not `ratified`** in `../lemma/docs/technical/corpus/CITATIONS.md`.
-*   **The brand kit in `docs/products/brand/` is the master.** No artifact departs from it, and a brand change happens there first.
-*   **"Endeavors," on trial** (C.I.C., 1 October 2026). Public copy calls `indelible.Imagery`, `indelible.Infrastructure` and the rest **endeavors**, because "venture" does not sit with the values of `indelible.`. **Never "subsidiary," "parent" or "umbrella"**: each is its own legal entity, and ownership is undecided (Constitution Part 3). The records still say "venture"; a family-wide sweep waits on the trial.
-*   **Lemma and `veracity` never appear on the site** (C.I.C., 1 October 2026).
-*   **House style:** no em dashes, American English, APA 7th citations. Plain speech.
+*None proposed.*
 
 ---
 
 ## Priorities
 
-1.  **The R-CON connection page. Deadline: the card print run, ahead of R-CON, 12 to 16 October.** An unlisted page that only the QR code on the event's business cards reaches: one-tap contact save, the Calendly booking link tagged by event, and nothing else. **The URL is ruled: `indelible.wal.app/#/eventcards/rcon26`**, and per team member `#/eventcards/rcon26/<member>` (C.I.C., 1 October 2026). **Naming is always explicit.** The scheme lets each event's cards, and each member's, be counted by the follow-ups they produce as events move from active to archive. It rests on `HashRouter`, the same mechanism that serves `/#/verify` today. **Seat 1E.**
-2.  **The website rebuild** (C.I.C., 1 October 2026). **`indelible.wal.app` is the root and the final address**; `indelibleblob.wal.app` serves the same Blob build and is transitional. **The root landing page is a concise overview of vision and values. Main navigation leads to each endeavor's home**, and each grows its own site from there: **`indelible.Infrastructure` first, then `indelible.Imagery`**, each only as far as its own foundation documents support. **An animated, interactive 3D site**, its signature the text-free blob-in-cube mark in 3D, with readable contrast, reduced-motion support and a static fallback. **Seat 1E.**
-    *   **Features keep working wherever they go.** Verify and the Guides go to `indelible.Media`, which already holds a copy of this site; the Survey goes there tentatively. **They leave this site only after Media deploys its own.** **The Admin page is deleted** (C.I.C.: it is a client-side flag over invented figures).
-    *   **The root copy needs Constitution Parts 1 and 2**, which are unwritten.
-3.  **The brand kit is v3.2, [`indelible_Brand_Kit.html`](../products/brand/indelible_Brand_Kit.html)**, the one kit for `indelible.` and every endeavor. **Ruled 1 October:** the endeavor lockup is stacked, with a compact header variant setting the endeavor's word in capitals; **Infrastructure is cyan** (`#00FFFF` dark, `#00BCCD` light), **Imagery lavender** (`#E3D8FF` dark, `#6A4BA8` light), measured from the masters. **Owed to it:** the Media and Systems colors (C.I.C., later), a large text-free symbol master, and the 3D mark once 1E builds it. **Keep it poignant, comprehensive, yet concise**; `logos/` is the current set (C.I.C., 1 October 2026).
-4.  **The shared standard**, awaiting the C.I.C.
+> ⏰ **Deadline: 20 October 2026, 15:10 UTC.** The site went live on 3 October with its new files stored for **2 epochs**, a testing choice (Steward). **When they expire, `indelible.wal.app` stops serving**: the site object points at them, not at the old build. **The final push, with `--epochs max` or `--epochs 46` (the old term, to 11 July 2028), must land before then**, and any test push in between must carry enough epochs to pass R-CON. *The push, from `website/`: `site-builder deploy dist --epochs <n>`, which updates the site object named in `website/public/ws-resources.json`.*
+
+1.  **The website rebuild is live, in testing** (Steward, 3 October). **`indelible.wal.app` is the root and final address**; `indelibleblob.wal.app` points at the same site object and is transitional. The home page (vision and values, the home 3D story, the endeavor cards, the Survey) and both endeavor homes, each with its own 3D story, as far as each endeavor's foundation documents support. **Seat 1E.** **Next, in order:**
+    1.  **The Steward's review on Walrus**, desktop and phone.
+    2.  **The final copy edit.** All copy is draft, in `website/src/site/copy.ts`, with its sources; it waits on the Steward's ruling of the **guiding-principles drafts** (`docs/foundation/GUIDING_PRINCIPLES_DRAFT.md` here and in `indelible.Infrastructure`, `indelible.Media`, `indelible.Systems`; drafted by S0 on 1 October; **the root draft's values are proposed as the family's shared standard**). Nothing is installed until the Steward rules.
+    3.  **The release review**, before the final push: the Survey still wears the old black and emerald; `public/branding/` ships 5.3 MB of old images; the PWA manifest ships beside the self-removing worker; cyan fills several buttons per view against the kit's rationing rule; the camera model (5 MB) wants a trim for phones; `Pending.tsx` has no users; `website/package.json` still carries the retired name `indelible-blob-website` (internal only, never served).
+    4.  **The git checkpoint**, then **the final push** (see the deadline above).
+    *   **Standing rulings for the site** (Steward, 1 to 3 October): the home page and the vision-and-values page are one page. **The Survey stays live on Formspree** until an in-house, Walrus-backed replacement exists. **Verify, Guides, Research and Transparency are out of the live build**, kept intact as a dev-only `indelible.Media` skeleton in `website/src/media/`, for Media to take. **The main call to action is "Start a conversation"**, to `https://calendly.com/indelible_collective/30min`. **The 3D visuals are explanation, not claims.** **Every link to `indelibleblob.wal.app` dies.** In-house replacements (survey, GitHub) are the long-term aim.
+    *   **Rules the 3D stories now keep** (1E, 2 October): every scene's focus is framed clear of the captions (`StoryCanvas.tsx`); captions sit on a Panel-navy plate; **verdict colors only report results**: anchor green for an exact match, the refusal color for a failed check, bone and slate for everything else (`story/kit.ts`). Masters and prep scripts are in `docs/products/brand/3d/` (Git LFS, about 420 MB of the 1 GB allowance).
+2.  **R-CON, 12 to 16 October.** The connection page is live at **`indelible.wal.app/#/eventcards/rcon26`** (ruled 1 October; per member `#/eventcards/rcon26/<member>`; naming is always explicit), reached only by the cards' QR code: the `indelible.Infrastructure` lockup, the tagged `indelible_collective` booking link, copy-to-clipboard emails, a contact file per person (Jeremy Jeffay, Joe Alexander). **Still to do:** open the printed URL on a phone, and retest the contact photo on a phone (`ENCODING=BASE64`, changed 1 October after the Windows contacts app did not show it). **Seat 1E.**
+3.  **The brand kit is v3.3, [`indelible_Brand_Kit.html`](../products/brand/indelible_Brand_Kit.html)** (3 October), the one kit for `indelible.` and every endeavor (Infrastructure cyan `#00FFFF` / `#00BCCD`, Imagery lavender `#E3D8FF` / `#6A4BA8`). **v3.3 adds** the mark in 3D as built, its two 2048 px stills, the rules a 3D story keeps (captions clear and on a Panel plate; verdict colors only for results), and the process illustrations; it also fits on a phone with no sideways scroll, a defect that predated it. **Owed to it:** the Media and Systems colors (Steward, later), and a 16 px favicon draw if that size matters. **Keep it poignant, comprehensive, yet concise.** **The R-CON presentation series is built on it, in `indelible.Infrastructure`** (see that repository's sprint file).
+4.  **The shared standard**, awaiting the Steward (see the guiding-principles drafts above).
 
 ---
 
 ## Live blockers
 
-> **Only what is live.** Numbers are permanent identifiers and are never reissued; a gap means the item closed and is recorded in a week document. **New items continue from 5.**
+> **Only what is live.** Numbers are permanent identifiers and are never reissued; a gap means the item closed and is recorded in a week document. **New items continue from 6.**
 
 **1. `shared/` is one of three identical copies of the security-critical library** (`indelible.Imagery` blocker 78). ⛔ **No edit to any copy before it is extracted into one package.** The website builds against this copy.
 
-**3. `LICENSE` is not yet written.** Every repository is private and keeps all rights by default. **Who holds the copyright is the C.I.C.'s decision with L1 and L2** (`indelible.Imagery` blocker 79). The text is ready in `template/root/LICENSE`.
+**3. `LICENSE` is not yet written.** Every repository is private and keeps all rights by default. **Who holds the copyright is the Steward's decision with L1 and L2** (`indelible.Imagery` blocker 79). The text is ready in `template/root/LICENSE`.
+
+**5. Drift in `indelible.Imagery`'s foundation, for its S0.** Its Constitution Part 3 diagram and the Translation Lexicon's "two names" section still place Lemma above the endeavors, with ventures spinning out of it. **That predates the 24 September ruling** that `indelible.` is the root organization and Lemma a separate entity. Flagged by S0 of `indelible.` while drafting; not edited here, because Imagery's foundation is Imagery's.
 
 ---
 
 ## Git state
 
-*   **Remote:** indelibleB/indelible, private. **Branch:** `main`.
-*   **Standing rule:** agents propose diffs, the C.I.C. reviews, commits happen on approval.
-*   **Cadence (C.I.C., 1 October 2026): ask before every commit and push, and version only at the end of the day or at a major operational milestone.** Inherited family-wide in template 1.2.
-*   **1 October closed with all six repositories committed and pushed**, on template 1.2.
-*   ⚠ **Git runs from Windows or WSL** (C.I.C., 1 October 2026). `.gitattributes` is committed and no text is stored with CRLF, so both sides agree. The commit identity and the `github-indelibleB` host alias are set on both.
+*   **Remote:** indelibleB/indelible, private. **Branches:** `main` holds the last approved commit; **`buildBreakBuild` is where web work happens** (Steward, 1 October 2026).
+*   ⚠ **What is live is not yet committed anywhere.** The Steward deployed from `buildBreakBuild`'s working tree on 3 October, choosing to test on Walrus before the checkpoint. **The last commit is `37315b5` (1 October).** About 70 paths are uncommitted here: the rebuild, the stories, the copy, the 3D masters and prep scripts, the drafts and template 1.3. **Until the checkpoint, this working tree is the only copy of the live site's source.**
+*   **The checkpoint (Steward, 2 October): commit once the site is reviewed and approved for production, then merge to `main`**, so that `main` is again what is live. **Also pending:** template 1.3 and the drafts in the five sibling repositories.
+*   **The website flow (Steward, 1 October 2026): an agent builds and tests on `buildBreakBuild`, the Steward tests, the work merges to `main`, and the Steward deploys.** ⛔ **No agent deploys anything, ever.** Deploying is the Steward's act alone (held on 3 October: the agent prepared the build and the command, and the Steward pushed).
+*   **Standing rule:** agents propose diffs, the Steward reviews, commits happen on approval. **Cadence (Steward, 1 October 2026):** ask before every commit and push; version only at the end of the day or at a major operational milestone.
+*   ⚠ **Git runs from Windows or WSL** (Steward, 1 October 2026). `.gitattributes` is committed and no text is stored with CRLF, so both sides agree. The commit identity and the `github-indelibleB` host alias are set on both.
 
 ---
 
