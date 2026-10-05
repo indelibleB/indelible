@@ -8,14 +8,16 @@
 
 ## RESUME HERE
 
-**Last held 3 October 2026**, by the session's 1E agent at the Steward's direction, for one roll of `SPRINT_STATUS.md` (stamped current) and the week document's 3 October entry.
+**Last held 5 October 2026**, by the session's 1E agent at the Steward's direction, for the first weekly roll (one day late), after holding it on 3 and 4 October for a roll of `SPRINT_STATUS.md` and brand kit v3.3 and v3.4.
 
-> **NEXT: the weekly roll at the end of Sunday 4 October**, in every repository with an active week document: `WEEK_OF_SEPTEMBER_28.md` to `archive/weekly/` with a provenance note, and a new week document opened from the template. **Not before the end of that day** (rule 4).
+> **NEXT: the weekly roll at the end of Sunday 11 October**, here only: `WEEK_OF_OCTOBER_5.md` to `archive/weekly/`, `WEEK_OF_OCTOBER_12.md` opened. **Then October's consolidation at the end of 31 October**, with the first §4b review. **The siblings' weeks are rolled by their own S0s**, not by this seat.
+>
+> *   **Finish this roll first:** `docs/coordination/WEEK_OF_SEPTEMBER_28.md` still exists beside its archived copy, by rule 5. **Once the copy is committed, compare again and remove the original.**
 >
 > *   ⏰ **Watch the 20 October deadline:** the live site's new files expire at 15:10 UTC that day (2 epochs, a testing choice). The final push must land first; flag it at every sync until it has.
 > *   **The live site's source is committed** on `buildBreakBuild` as `e318f07` and pushed (3 October); **`main` is still `37315b5`.** The merge to `main` is the Steward's, after the reviewers' reports. **The five siblings are committed and pushed** (3 October): Imagery and Media with Windows git, which they still need until each takes the line-ending rule (WSL git shows phantom changes there).
 > *   **Awaiting the Steward:** the four guiding-principles drafts (here and in `indelible.Infrastructure`, `indelible.Media`, `indelible.Systems`; **the root draft's values are proposed as the family's shared standard**); the Media and Systems name colors.
-> *   **The brand kit is v3.3** (3 October): the 3D mark, its 2048 px stills, the 3D story rules, the process illustrations, and a phone-width fix. It owes the Media and Systems colors and, if wanted, a 16 px favicon. **The v3.2 file is not kept beside it** (one kit, never forked); git history holds it once committed.
+> *   **The brand kit is v3.4** (4 October): v3.3's 3D mark, stills and story rules, plus the approved endeavor lockups in capitals. Paths follow the Steward's 5 October reorganization (`logos/LiveLogoVersions/`, `logos/BrandLogos&Elements/`); the light-ground cyan is ruled `#00BCCD` and the files match. **Owed:** the Media and Systems colors, and the wordmark SVGs the kit names but the reorganization removed. **The wordmark SVGs are restored** to `LiveLogoVersions/` (Steward, 5 October). **The v3.2 file is not kept beside it** (one kit, never forked); git history holds it once committed.
 > *   **Blocker 5:** drift in `indelible.Imagery`'s foundation (Lemma drawn above the endeavors); **the Steward said they will fix it.**
 > *   **The R-CON presentation series is `indelible.Infrastructure`'s**, built by its own seat (S4, to be opened there). Nothing for it is owed here except the kit.
 > *   **Owed by S0:** if the "endeavors" trial holds, a family-wide sweep from "venture", through the template.
@@ -41,6 +43,15 @@
 ## Sessions
 
 *(Newest first. Each session records what was asked, what was done, and what was deliberately not done.)*
+
+### 5 October 2026: the first weekly roll, one day late (seat held by the 1E agent)
+
+**Asked:** pick up S0 and wrap up last week through the sync system; before that, recolor Infrastructure's light-ground cyan to the kit's `#00BCCD` and follow the Steward's reorganization of `logos/`.
+
+**Done:** followed `indelible.Imagery`'s rolled weeks as the worked example. **Stamped `WEEK_OF_SEPTEMBER_28.md` closed**, stating the one-day lateness and adopting its unstamped entries unchanged; **copied it to `archive/weekly/` and compared byte for byte** (identical, SHA-256 `1d774c16…`). **Opened `WEEK_OF_OCTOBER_5.md`** from the template, with the day's entry. **Restamped `SPRINT_STATUS.md`**: the active week, the archival state, and the next dates (11 October; 31 October with the first §4b review). **Corrected this file's resume**, which had this seat rolling every repository's week.
+
+**Deliberately not done:** **the original week document is not removed** until its archived copy is committed (rule 5); **no commit** without the Steward's word; **no sibling rolls**; the wordmark left with the Steward.
+
 
 ### 3 October 2026: the roll after the site went live (seat held by the 1E agent)
 

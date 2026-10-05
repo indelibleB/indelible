@@ -4,9 +4,9 @@
 >
 > **This file is always current, like `technical/canon/`: it says what is happening, what is blocked and what is next, and it is revised in place.** The week documents are the append-only record of what happened. **History does not accumulate here.** A closed item leaves this file and is recorded in the week document of the day it closed.
 
-**Last updated:** 3 October 2026, by **S0 CoordinationHub** (the seat held by the session's 1E agent at the Steward's direction), after the Steward put the rebuilt website live on Walrus from `buildBreakBuild`, and at the session's close, after brand kit v3.3. ✅ **STAMPED CURRENT.**
+**Last updated:** 5 October 2026, by **S0 CoordinationHub** (the seat held by the session's 1E agent at the Steward's direction), at the weekly roll, one day late. ✅ **STAMPED CURRENT.**
 
-**Active week:** [`WEEK_OF_SEPTEMBER_28.md`](WEEK_OF_SEPTEMBER_28.md).
+**Active week:** [`WEEK_OF_OCTOBER_5.md`](WEEK_OF_OCTOBER_5.md). The week of 28 September is in [`../archive/weekly/`](../archive/weekly/WEEK_OF_SEPTEMBER_28.md).
 
 ---
 
@@ -43,7 +43,7 @@
     *   **Standing rulings for the site** (Steward, 1 to 3 October): the home page and the vision-and-values page are one page. **The Survey stays live on Formspree** until an in-house, Walrus-backed replacement exists. **Verify, Guides, Research and Transparency are out of the live build**, kept intact as a dev-only `indelible.Media` skeleton in `website/src/media/`, for Media to take. **The main call to action is "Start a conversation"**, to `https://calendly.com/indelible_collective/30min`. **The 3D visuals are explanation, not claims.** **Every link to `indelibleblob.wal.app` dies.** In-house replacements (survey, GitHub) are the long-term aim.
     *   **Rules the 3D stories now keep** (1E, 2 October): every scene's focus is framed clear of the captions (`StoryCanvas.tsx`); captions sit on a Panel-navy plate; **verdict colors only report results**: anchor green for an exact match, the refusal color for a failed check, bone and slate for everything else (`story/kit.ts`). Masters and prep scripts are in `docs/products/brand/3d/` (Git LFS, about 420 MB of the 1 GB allowance).
 2.  **R-CON, 12 to 16 October.** The connection page is live at **`indelible.wal.app/#/eventcards/rcon26`** (ruled 1 October; per member `#/eventcards/rcon26/<member>`; naming is always explicit), reached only by the cards' QR code: the `indelible.Infrastructure` lockup, the tagged `indelible_collective` booking link, copy-to-clipboard emails, a contact file per person (Jeremy Jeffay, Joe Alexander). **Still to do:** open the printed URL on a phone, and retest the contact photo on a phone (`ENCODING=BASE64`, changed 1 October after the Windows contacts app did not show it). **Seat 1E.**
-3.  **The brand kit is v3.3, [`indelible_Brand_Kit.html`](../products/brand/indelible_Brand_Kit.html)** (3 October), the one kit for `indelible.` and every endeavor (Infrastructure cyan `#00FFFF` / `#00BCCD`, Imagery lavender `#E3D8FF` / `#6A4BA8`). **v3.3 adds** the mark in 3D as built, its two 2048 px stills, the rules a 3D story keeps (captions clear and on a Panel plate; verdict colors only for results), and the process illustrations; it also fits on a phone with no sideways scroll, a defect that predated it. **Owed to it:** the Media and Systems colors (Steward, later), and a 16 px favicon draw if that size matters. **Keep it poignant, comprehensive, yet concise.** **The R-CON presentation series is built on it, in `indelible.Infrastructure`** (see that repository's sprint file).
+3.  **The brand kit is v3.4, [`indelible_Brand_Kit.html`](../products/brand/indelible_Brand_Kit.html)** (4 October: the Steward's approved endeavor lockups, the endeavor's word in capitals, replacing the title-case stacked lockup and the compact header; running text keeps one capital, `indelible.Imagery`), the one kit for `indelible.` and every endeavor (Infrastructure cyan `#00FFFF` / `#00BCCD`, Imagery lavender `#E3D8FF` / `#6A4BA8`). **v3.3 adds** the mark in 3D as built, its two 2048 px stills, the rules a 3D story keeps (captions clear and on a Panel plate; verdict colors only for results), and the process illustrations; it also fits on a phone with no sideways scroll, a defect that predated it. **The Steward reorganized `logos/` on 5 October:** `LiveLogoVersions/` holds every file in current use, `BrandLogos&Elements/` the retired ones; the kit's paths follow. **Infrastructure's light-ground cyan is the kit's `#00BCCD`** (Steward, 5 October); the approved light and transparent files were recolored from `#01B3C9` to match. **The two wordmark SVGs are restored to `LiveLogoVersions/`** from git, unchanged (Steward, 5 October), beside the dark-ground `indelible-dark-backgroundWordOnly.png`. **Owed to it:** the Media and Systems colors (Steward, later), and a 16 px favicon draw if that size matters. **Keep it poignant, comprehensive, yet concise.** **The R-CON presentation series is built on it, in `indelible.Infrastructure`** (see that repository's sprint file).
 4.  **The shared standard**, awaiting the Steward (see the guiding-principles drafts above).
 
 ---
@@ -73,9 +73,9 @@
 
 ## Archival state and cadence
 
-*   `archive/` is empty. The first weekly rolls at the end of the active week's last day.
+*   **`archive/weekly/` holds one week**, `WEEK_OF_SEPTEMBER_28.md`, rolled 5 October, one day late. It counts toward **October** (four of its seven days). **September needs no consolidation here**: this repository's first week belongs to October, so there is no September monthly and no September §4b review to run.
 
 | Due | What |
 |---|---|
-| **End of Sunday 4 October 2026** | Weekly roll of `WEEK_OF_SEPTEMBER_28.md` to `archive/weekly/`; open the next week document |
-| **End of each month** | Month-end consolidation and the §4b review |
+| **End of Sunday 11 October 2026** | Weekly roll of `WEEK_OF_OCTOBER_5.md` to `archive/weekly/`; open `WEEK_OF_OCTOBER_12.md` |
+| **End of Saturday 31 October 2026** | October's consolidation: `MONTH_OF_OCTOBER_2026.md`, the month's weeklies filed into `archive/weekly/2026-10/` with a provenance README, and **the first §4b foundation and canon review** |

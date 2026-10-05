@@ -1,6 +1,8 @@
 # Coordination Hub, Week of September 28 to October 4, 2026
 
-**ACTIVE WEEK.** Opened 30 September 2026. **Opened in `indelible` from template 1.0** by S0 of `indelible.Imagery`, holding the seat at the C.I.C.'s direction for the family's reorganization. **No agent of this repository's own has held the seat yet.**
+**CLOSED. Stamped by S0, 5 October 2026.** Opened 30 September 2026. **Opened in `indelible` from template 1.0** by S0 of `indelible.Imagery`, holding the seat at the C.I.C.'s direction for the family's reorganization.
+
+> **The roll was one day late.** The week ended at the end of Sunday 4 October; it was rolled on Monday 5 October by S0, the seat held by the session's 1E agent at the Steward's direction. **All unstamped content is reviewed and adopted unchanged:** 1E's entries of 1 to 4 October and S0's of 1, 3 and 4 October. **Nothing of 5 October is recorded here.** The week has three September days and four October days, so it counts toward October (METHOD §4). Continues in `WEEK_OF_OCTOBER_5.md`.
 
 > **This document is append-only, like `ledger/`. `SPRINT_STATUS.md` is always current, like `canon/`.** Work is recorded here in the day it happened, by whichever agent did it. **No agent stamps; declaring a file current is S0's roll act alone.**
 
@@ -112,6 +114,11 @@ The repository took the family template, and the canonical template itself was b
 *   **The session wound down** at the Steward's direction.
 *   **Then, at the Steward's word: committed and pushed to `buildBreakBuild` as `e318f07`, "website version - phase 1 public testing"**: 138 files, 24 masters in LFS (668 MB). The first push uploaded the LFS objects and then lost its connection before the commit landed; the retry landed it, and the remote was checked to match. **`main` stays at `37315b5` until the merge after the reviewers' reports.** The four coordination files that described the work as uncommitted were corrected after it, and committed and pushed as a follow-up at the Steward's word (`96d46e6`).
 *   **Then the five siblings, at the Steward's word:** template 1.3, claim law and the guiding-principles drafts. `indelible.Imagery` (`c02d2ce`) and `indelible.Media` (`91a175e`) were committed with **Windows git**, because neither carries the line-ending rule: WSL git showed 87 and 575 changed files there, of which 30 and 21 were real, and Windows git saw exactly those. `indelible.Infrastructure` (`7bca001`, with its two all-caps lockups, which settles the open question on the first), `indelible.Systems` (`310fc06`) and `lemma` (`8f24c04`, its own identity) with WSL git. Every push was checked against the remote.
+
+### Sunday 4 October: the endeavor lockups
+
+*   **Brand kit v3.4, at the Steward's direction:** the Steward's approved endeavor lockups (`logos/final-endeavors-pngs/final-subsidiary-pngs/`, with its own README) replace the title-case stacked lockups and the compact header. **The rule changed with them:** in the lockup the endeavor's word is set in capitals; in running text it keeps one capital, `indelible.Imagery`. Sections 01, 03 and 09 and the live-type lockups follow; rendered at desktop and phone width with no sideways scroll. **Left for the Steward** (kit section 10): retiring the superseded files, the folder name, and one shade (`#01B3C9` sampled against the kit's `#00BCCD`). **The website's live-type lockups still set title case;** following the kit there is 1E's, after the reviewers' reports. **Nothing committed.**
+*   **The weekly roll is due at the end of today.**
 
 ---
 
