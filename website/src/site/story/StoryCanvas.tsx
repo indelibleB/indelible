@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from 'react'
+import { Suspense, useEffect, type ReactNode } from 'react'
 import { Canvas, useThree } from '@react-three/fiber'
 import { Environment, Lightformer } from '@react-three/drei'
 import type * as THREE from 'three'
@@ -20,13 +20,33 @@ function Framing({ compact }: { compact: boolean }) {
   return null
 }
 
+/** Compiles every material in the scene as soon as its models have loaded, while it is still off
+ *  screen, so the first frame drawn on arrival does not stall on shader compilation. Parts the story
+ *  shows later start hidden, so for the moment of compiling everything is made visible, then restored.
+ *  Measured lossless: it changes when shaders compile, not what they draw. */
+function Precompile() {
+  const { gl, scene, camera } = useThree()
+  useEffect(() => {
+    // Only where the GPU compiles in parallel; elsewhere compiling ahead would stall the page just the same.
+    if (!gl.extensions.has('KHR_parallel_shader_compile')) return
+    const hidden: THREE.Object3D[] = []
+    scene.traverse((o) => { if (!o.visible) { hidden.push(o); o.visible = true } })
+    const done = gl.compileAsync(scene, camera)
+    hidden.forEach((o) => { o.visible = false })
+    done.catch(() => {})
+  }, [gl, scene, camera])
+  return null
+}
+
 // The canvas every 3D story draws in. Lighting is built from Lightformers, so nothing is fetched
 // from a third party; models load with meshopt decoded locally and Draco off, for the same reason.
 export default function StoryCanvas({ active, compact, far = 80, children }: { active: boolean; compact: boolean; far?: number; children: ReactNode }) {
   return (
     <Canvas
       frameloop={active ? 'always' : 'never'}
-      dpr={[1, compact ? 1.5 : 2]}
+      // Capped at 1.5 everywhere: at 2, a large desktop screen draws nearly twice the pixels, and
+      // the reviewers' desktops lost the scene where phones held it (6 October 2026).
+      dpr={[1, 1.5]}
       camera={{ fov: 40, near: 0.05, far, position: [0, 0, 10] }}
       gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
     >
@@ -41,7 +61,11 @@ export default function StoryCanvas({ active, compact, far = 80, children }: { a
         <Lightformer form="rect" intensity={1.5} color="#FFFFFF" position={[0, -5, -6]} rotation-x={-Math.PI / 2} scale={[10, 10, 1]} />
       </Environment>
       <Framing compact={compact} />
-      {children}
+      {/* Precompile mounts only once every model above it has loaded. */}
+      <Suspense fallback={null}>
+        {children}
+        <Precompile />
+      </Suspense>
     </Canvas>
   )
 }

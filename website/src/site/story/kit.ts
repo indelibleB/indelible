@@ -148,3 +148,33 @@ export function blobWidth(blob: THREE.Mesh) {
   blob.geometry.computeBoundingBox()
   return blob.geometry.boundingBox!.getSize(new THREE.Vector3()).x * restScale(blob).x
 }
+
+// Shared by the check scenes (check.tsx) and the use-case stories.
+
+/** Fades every material under an object. Materials are the scene's own, so this is safe to do. */
+export function fade(o: THREE.Object3D, opacity: number) {
+  o.visible = opacity > 0.01
+  o.traverse((c) => {
+    const mat = (c as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined
+    if (!mat) return
+    for (const m of Array.isArray(mat) ? mat : [mat]) {
+      m.transparent = opacity < 0.999
+      m.opacity = opacity
+    }
+  })
+}
+
+/** A flat plate from an outline, with a slight bevel, its face at z 0. */
+export function plate(s: THREE.Shape, depth = 0.05) {
+  const g = new THREE.ExtrudeGeometry(s, { depth, bevelEnabled: true, bevelThickness: 0.006, bevelSize: 0.006, bevelSegments: 2, curveSegments: 10 })
+  g.translate(0, 0, -depth - 0.006)
+  return g
+}
+export function roundedRect(w: number, h: number, r: number, cut = 0) {
+  // Centered; cut takes a corner off at top right, for a page with its corner folded.
+  const s = new THREE.Shape(), x = -w / 2, y = -h / 2
+  s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r)
+  if (cut) { s.lineTo(x + w, y + h - cut); s.lineTo(x + w - cut, y + h) } else { s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h) }
+  s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y)
+  return s
+}

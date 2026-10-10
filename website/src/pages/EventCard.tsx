@@ -171,7 +171,7 @@ export default function EventCard() {
       <div className="ec-inner">
         <Lockup endeavor={entry?.endeavor} />
 
-        <h1>{entry ? <>It was Lovely to meet you at <span className="ec-nowrap">{entry.eventName}.</span></> : 'It was Lovely to meet you.'}</h1>
+        <h1>{entry ? <>It was lovely to meet you at <span className="ec-nowrap">{entry.eventName}.</span></> : 'It was lovely to meet you.'}</h1>
         <p className="ec-lead">{entry ? 'Book a time to talk, or keep our details for later.' : 'Book a time to talk.'}</p>
 
         <a

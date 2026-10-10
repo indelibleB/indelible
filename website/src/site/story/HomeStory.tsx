@@ -5,17 +5,17 @@ const StoryScene = lazy(() => import('./StoryScene'))
 
 // The home page's general story, version 2 (Steward, 1 October 2026): into a
 // camera, down to the sensor where light becomes data (the blob is the photon),
-// then a moment kept. Copy is a draft for the Steward's review.
+// then a moment kept. Captions as settled in the review of 6 October 2026
+// (docs/products/brand/transcriptions/): one size, no subheadings, plain speech.
 const BEATS: Beat[] = [
-  { at: 0.0, title: 'Every photograph begins as light.', line: 'Follow it in.' },
-  { at: 0.09, title: 'Through the lens,', line: 'into the camera.' },
-  { at: 0.2, title: 'At the sensor,', line: 'light becomes data.' },
-  { at: 0.33, title: 'Something happens once.', line: 'This is the record of it.' },
-  { at: 0.45, title: 'Then it is copied, changed and retold.' },
-  { at: 0.54, title: 'Until nobody can say which came first.' },
-  { at: 0.63, title: 'So make the record where it happens,', line: 'and hold it in a structure everyone can see.' },
-  { at: 0.82, title: 'Anyone can look inside.', line: 'Nothing changes without it showing.' },
-  { at: 0.9, title: 'That is indelible.', line: 'Two endeavors build on it.' },
+  { at: 0.0, title: 'Every photograph begins as light passing through the lens.' },
+  { at: 0.2, title: 'At the sensor, light becomes data.' },
+  { at: 0.33, title: 'Capture. This is the record of it.' },
+  { at: 0.45, title: 'Then it is copied, edited and shared,' },
+  { at: 0.54, title: 'until the original is lost among the copies.' },
+  { at: 0.63, title: 'indelible.\'s answer: make the record where and when it happens.' },
+  { at: 0.8, title: 'Create verifiable data structures, permanently comparable against copies.' },
+  { at: 0.9, title: 'This is indelible.' },
 ]
 
 export default function HomeStory() {

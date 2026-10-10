@@ -39,17 +39,18 @@
 
 /* Header */
 .hdr { position: sticky; top: 0; z-index: 50; background: rgba(10, 14, 39, 0.82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--rule); }
-.hdr-bar { max-width: var(--measure); margin: 0 auto; padding: 0 var(--gutter); height: 68px; display: flex; align-items: center; gap: 28px; }
-.hdr-home { display: inline-flex; align-items: center; gap: 10px; color: var(--bone); text-decoration: none; font-weight: 600; font-size: 20px; letter-spacing: -0.02em; }
-.hdr-home img { width: 30px; height: 30px; }
+/* Everything in the header bar 10% larger (review of 6 October 2026). */
+.hdr-bar { max-width: var(--measure); margin: 0 auto; padding: 0 var(--gutter); height: 75px; display: flex; align-items: center; gap: 28px; }
+.hdr-home { display: inline-flex; align-items: center; gap: 11px; color: var(--bone); text-decoration: none; font-weight: 600; font-size: 22px; letter-spacing: -0.02em; }
+.hdr-home img { width: 33px; height: 33px; }
 .hdr-nav { display: flex; gap: 6px; margin-left: auto; }
-.hdr-link { padding: 8px 12px; border-radius: 10px; color: var(--slate); text-decoration: none; font-weight: 600; font-size: 16px; transition: color 160ms ease, background-color 160ms ease; }
+.hdr-link { padding: 9px 13px; border-radius: 11px; color: var(--slate); text-decoration: none; font-weight: 600; font-size: 17.5px; transition: color 160ms ease, background-color 160ms ease; }
 .hdr-link:hover { color: var(--bone); background: rgba(30, 39, 85, 0.5); }
 .hdr-link.active.tone-cyan { color: var(--cyan); }
 .hdr-link.active.tone-imagery { color: var(--imagery); }
 .hdr-link.active.tone-plain { color: var(--bone); }
-.hdr-cta { min-height: 42px; font-size: 15px; padding: 0 16px; }
-.hdr-toggle { display: none; margin-left: auto; width: 44px; height: 44px; align-items: center; justify-content: center; background: transparent; border: 1px solid var(--rule); border-radius: 12px; color: var(--bone); cursor: pointer; }
+.hdr-cta { min-height: 46px; font-size: 16.5px; padding: 0 18px; }
+.hdr-toggle { display: none; margin-left: auto; width: 48px; height: 48px; align-items: center; justify-content: center; background: transparent; border: 1px solid var(--rule); border-radius: 12px; color: var(--bone); cursor: pointer; }
 .hdr-panel { padding: 8px var(--gutter) 20px; display: flex; flex-direction: column; gap: 4px; border-top: 1px solid var(--rule); }
 .hdr-panel[hidden] { display: none; }
 .hdr-panel-link { padding: 14px 4px; font-size: 19px; font-weight: 600; color: var(--bone); text-decoration: none; border-bottom: 1px solid var(--rule); }
@@ -65,7 +66,7 @@
 .hero-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: center; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .hero-mark { display: flex; justify-content: center; }
-.hero-mark img { width: min(320px, 70vw); height: auto; filter: drop-shadow(0 24px 60px rgba(0, 255, 255, 0.14)); }
+.hero-mark img { width: min(360px, 70vw); height: auto; filter: drop-shadow(0 24px 60px rgba(0, 255, 255, 0.14)); }
 @media (max-width: 820px) {
   .hero-grid { grid-template-columns: 1fr; }
   .hero-mark { order: -1; }
@@ -76,6 +77,8 @@
 /* Lockups: the symbol beside the stacked name, live type */
 .lockup-stack { display: inline-flex; align-items: center; gap: 16px; margin: 0; }
 .lockup-name { display: flex; flex-direction: column; font-weight: 600; letter-spacing: -0.03em; line-height: 0.95; font-size: 30px; color: var(--bone); }
+/* The endeavor's word in capitals under indelible., smaller, left-aligned under the i (kit v3.4, section 03). */
+.lockup-word { text-transform: uppercase; font-size: 0.65em; letter-spacing: 0; margin-top: 0.1em; }
 .lockup-xl img { width: clamp(88px, 14vw, 128px); height: auto; }
 .lockup-xl .lockup-name { font-size: clamp(42px, 8vw, 76px); }
 
@@ -100,7 +103,9 @@
 
 /* Copy */
 .hero-title { font-size: clamp(38px, 6vw, 68px); font-weight: 600; letter-spacing: -0.035em; line-height: 1.02; margin: 0 0 20px; text-wrap: balance; }
-.hero-lead { color: var(--bone); opacity: 0.86; }
+.hero-lead { color: var(--bone); opacity: 0.86; margin-bottom: 16px; }
+/* The name in live type, as the kit writes it: lowercase, the period in cyan. Never in capitals. */
+.hero-name { font-size: clamp(30px, 4vw, 44px); font-weight: 600; letter-spacing: -0.03em; line-height: 1; margin: 0 0 22px; color: var(--bone); }
 .values { margin: 8px 0 0; padding: 0; list-style: none; counter-reset: v; display: grid; gap: 14px; }
 .values li { counter-increment: v; position: relative; padding: 16px 18px 16px 58px; border: 1px solid var(--rule); border-radius: 16px; background: var(--panel); font-size: 17px; line-height: 1.55; color: var(--slate); }
 .values li::before { content: counter(v, decimal-leading-zero); position: absolute; left: 18px; top: 17px; font-family: var(--mono); font-size: 13px; color: var(--cyan-t); }
@@ -114,7 +119,12 @@
 .tag { display: inline-block; font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 8px; border-radius: 6px; margin-right: 8px; vertical-align: 2px; }
 .tag-roadmap { color: var(--reach-t); border: 1px solid rgba(232, 195, 74, 0.5); }
 .tag-now { color: var(--cyan-t); border: 1px solid rgba(77, 217, 230, 0.5); }
-.limit { font-size: 16px; line-height: 1.55; color: var(--slate); border-left: 3px solid var(--rule); padding-left: 14px; margin: 0; }
+/* Infrastructure's use case: always labeled an illustration, never a real case. */
+.usecase-head .h2 { margin-top: 14px; }
+.tag-plain { color: var(--slate); border: 1px solid var(--rule); }
+.limits { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.limits li { font-size: 17px; line-height: 1.55; color: var(--slate); border-left: 3px solid var(--rule); padding-left: 14px; }
+.limits strong { color: var(--bone); }
 /* How it works, after the Startup World Cup solution slide: a two-tone headline, then three
    light cards holding the poster illustrations, joined by cyan arrows (down, on a phone). */
 .how-title { display: flex; flex-direction: column; margin-bottom: clamp(32px, 5vw, 56px); }
@@ -153,9 +163,12 @@
 .ftr { border-top: 1px solid var(--rule); padding: 56px 0 28px; background: var(--ground); }
 .ftr-grid { display: grid; grid-template-columns: 1fr auto 1.2fr; gap: 40px; align-items: start; }
 @media (max-width: 820px) { .ftr-grid { grid-template-columns: 1fr; } }
-.ftr-line { color: var(--slate); margin: 12px 0 0; font-size: 15px; }
-.ftr-links { display: flex; flex-direction: column; gap: 10px; }
-.ftr-links a { color: var(--bone); text-decoration: none; font-weight: 600; }
+/* The footer's name, links and line 20% larger (review of 6 October 2026). */
+.ftr .hdr-home { font-size: 24px; gap: 12px; }
+.ftr .hdr-home img { width: 36px; height: 36px; }
+.ftr-line { color: var(--slate); margin: 14px 0 0; font-size: 18px; }
+.ftr-links { display: flex; flex-direction: column; gap: 12px; }
+.ftr-links a { color: var(--bone); text-decoration: none; font-weight: 600; font-size: 19px; }
 .ftr-links a:hover { color: var(--cyan-t); }
 .ftr-news-label { display: block; font-weight: 600; margin-bottom: 10px; }
 .ftr-news-row { display: flex; gap: 10px; }
@@ -164,7 +177,7 @@
 .ftr-news-status { min-height: 22px; margin: 8px 0 0; font-size: 15px; }
 .ftr-news-status.is-done { color: var(--cyan-t); }
 .ftr-news-status.is-error { color: var(--bone); }
-.ftr-legal { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--rule); color: var(--slate); font-size: 14px; }
+.ftr-legal { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--rule); color: var(--slate); font-size: 15px; }
 
 @media (prefers-reduced-motion: reduce) {
   .site *, .site *::before, .site *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }

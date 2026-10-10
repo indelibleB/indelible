@@ -8,9 +8,12 @@
 // before anyone asks, never pair a hardware word with a truth word. House style: no em dashes.
 
 export const HOME = {
+  // Boiled down from the Steward's own description of the company (review of 6 October 2026,
+  // docs/products/brand/transcriptions/): who we are before what we hold ourselves to.
   hero: {
-    title: 'Trustworthy ground, factual and literal.',
-    lead: 'Records of your work, your land and your life that you can make, keep and check for yourself. indelible. holds the standard its endeavors build to.',
+    title: 'Building alternative structures to improve how technology treats people.',
+    lead: 'Records of our work, our land and our lives that we can make, keep and check for ourselves, with no single company in control, and the value flowing back to the people who create them.',
+    start: 'We start where a digital record is first made, so that the decisions that rest on it later are grounded in what actually happened.',
   },
   values: {
     title: 'What we hold ourselves to',
@@ -26,40 +29,71 @@ export const HOME = {
   },
   endeavors: {
     title: 'The endeavors',
-    Infrastructure: 'Spatial records you can check: what a model of a place was built from, and whether any of it has changed. In development.',
+    Infrastructure: 'Records of places, from drone surveys to 3D models, that anyone can check against the original capture. Before the fire, document the site; after it, anyone can compare. In development.',
     Imagery: 'Deepfake prevention for insurance carriers: proof, made at capture, of where a photo came from and that it has not changed since.',
   },
 }
 
 export const INFRASTRUCTURE = {
-  lead: 'A model of a place should be as checkable as a photograph of it.',
+  // From the R-CON 2026 deck and white paper (indelible.Infrastructure, docs/products/rcon/, 8 October
+  // 2026) and the team's answers of 6 October. The lead is the team's one sentence; "for whom first"
+  // is the Steward's to settle. Words: no "splat", "blockchain", "hash", "analysis", "tamper-proof",
+  // "digital twin"; nothing "protects" what only makes change visible; general technology terms, never
+  // a network's name. Claim law: no production system, a prototype nearing beta testing, everything
+  // else roadmap; no method described (R-CON rule 2); insurance is Imagery's. No case is cited: none
+  // of the deck's cases (the Camp Fire, the LA fires, the Maryland crash model) is ratified yet.
+  lead: 'Records of places that anyone can check against the original capture, starting with the records utilities and fire investigators rely on before and after a wildfire.',
   body: [
-    'Decisions about land, buildings, water and forests are made more and more from spatial data and the models built from it. When the captures behind a model, or the steps between capture and model, can change without anyone seeing, the decision rests on whoever controls the pipeline rather than on the place itself.',
-    'indelible.Infrastructure is building spatial reconstruction and analysis held to indelible.\'s standard, so that anyone can see what a model was built from and whether any of it has changed since. The same capability serves an environmental path: records of land and water that the communities who live there can rely on.',
+    'Wildfire decisions run on records of places, and every one is a comparison: is the corridor clearer than last season, and what did the fire destroy? Both answers depend on the before. Today the before is a file in a folder, and files are easier than ever to edit, re-date or swap, with nothing to show it.',
+    'indelible.Infrastructure is building a record that is more than a file: each capture signed and fingerprinted the moment it is taken, each 3D model pointing back to exactly the captures that built it, and both anchored on a public record no single party controls, so anyone holding a copy can check it without trusting us.',
   ],
+  // The general story, over the hillside (deck slides 2, 3 and 7; the cover's line closes it).
+  story: [
+    { at: 0.0, title: 'Wildfire decisions run on records of places: inspection photos, drone surveys, 3D models.' },
+    { at: 0.1, title: 'A 3D model of a place is built from many captures.' },
+    { at: 0.42, title: 'Every decision is a comparison: this season against the last, after the fire against before it.' },
+    { at: 0.49, title: 'If you cannot check the before, you cannot trust the after.' },
+    { at: 0.56, title: 'And a record of a place can be edited, re-dated or swapped, with nothing in the file to show it.' },
+    { at: 0.76, title: 'indelible.Infrastructure is building records of places that anyone can check, from the moment of capture.' },
+    { at: 0.92, title: 'Before the fire, document the site. After the fire, anyone can compare.' },
+  ],
+  // The use case (the deck's wildfire scenario and its three illustrations; Steward, 9 October 2026).
+  useCase: {
+    tag: 'An illustration, not a real case',
+    title: 'Was the clearance done before the fire?',
+    lead: 'A utility keeps a record that the brush along its power line was cleared before fire season. After a fire, two images of the same stretch of line disagree. This is how the record would settle which one is the original capture, once built.',
+    steps: [
+      { n: '01', name: 'Capture', line: 'A drone surveys the cleared line. Each photo is signed and fingerprinted the moment it is taken.', image: '/infrastructure/how-capture.webp', alt: 'A drone over a power line between trees, the cleared ground beneath it, and the photo it took.' },
+      { n: '02', name: 'Record', line: 'When, where and on which device, set at capture, and kept with every 3D model built from it.', image: '/infrastructure/how-record.webp', alt: 'The photo inside a cube, with a clock, a map pin and a camera around it.' },
+      { n: '03', name: 'Anyone checks', line: 'After a fire, the auditor checks the image they were sent against its record. Equal means it is the original capture, unchanged.', image: '/infrastructure/how-check.webp', alt: 'A browser showing two files with matching images and matching fingerprints, an equals sign between them.' },
+    ],
+    story: [
+      { at: 0.0, title: 'An illustration: a utility clears the brush along a power line before fire season.' },
+      { at: 0.14, title: 'Capture.', line: 'A drone surveys the cleared line. Each photo is signed and fingerprinted the moment it is taken.' },
+      { at: 0.38, title: 'Record.', line: 'When, where and on which device, set at capture, and kept with every 3D model built from it.' },
+      { at: 0.62, title: 'After a fire, anyone checks.', line: 'The auditor checks the image they were sent against its record. Equal means it is the original capture, unchanged.' },
+    ],
+  },
+  // Said before anyone asks (deck slide 7's limit and appendix A2; white paper, "Honest limits").
+  limits: {
+    title: 'What it does not settle',
+    items: [
+      { name: 'What reached the sensor', line: 'A record can show which capture is the original and that it has not changed. It cannot show the scene was real: a camera pointed at a convincing screen, or a position from a forged satellite signal, is recorded faithfully. No record settles that, ours included.' },
+      { name: 'What the image shows', line: 'Whether the brush was cleared stays the investigator\'s call. The record settles which image carries the weight.' },
+      { name: 'Comparisons between unlike captures', line: 'A before and an after compare well only when they were captured comparably, and a baseline loses value as it ages.' },
+    ],
+  },
   status: {
     title: 'Where it stands',
-    first: 'There is no product yet. Everything below is roadmap.',
+    first: 'There is no production system yet. The pieces are built; connecting them is the work.',
     items: [
-      { tag: 'Roadmap', line: 'Spatial reconstruction and analysis with a checkable record of its sources.' },
-      { tag: 'Roadmap', line: 'An environmental remote-sensing path, for records of land and water held by the places they describe.' },
-      { tag: 'Now', line: 'Presenting at the R-CON 2026 hackathon, 12 to 16 October.' },
+      { tag: 'Researched', line: '3D reconstruction from ordinary drone photos and video, developed across two funded research phases.' },
+      { tag: 'Prototype', line: 'The capture record, signed at capture, for photos and video. Nearing beta testing.' },
+      { tag: 'Next', line: 'One pipeline, end to end: capture, 3D model and record.' },
+      { tag: 'Roadmap', line: 'The same record for minerals, construction and carbon.' },
+      { tag: 'Now', line: 'Presenting at R-CON 2026, 12 to 16 October, in the wildfire track.' },
     ],
-    limit: 'A reconstruction shows what its sources captured, and nothing more. Provenance for 3D reconstruction is not new, and we do not claim it is.',
   },
-  // The 3D story's captions, at their points in the scroll (2 October 2026). From this endeavor's
-  // draft guiding principles (vision, problem, the limit stated before the claim, "there is no
-  // product") and its claim law. The model is a real capture; the drone is a drawing, and no
-  // caption says the model was made by one. No method is shown or named (R-CON rule 2).
-  story: [
-    { at: 0.0, title: 'A model of a place begins with captures of it.', line: 'Follow one pass.' },
-    { at: 0.1, title: 'Each capture adds to the model.', line: 'This one is a real capture of a real hillside.' },
-    { at: 0.42, title: 'Decisions about land, water and forests', line: 'rest more and more on models like this one.' },
-    { at: 0.56, title: 'But a model can change without anyone seeing.', line: 'So can what it was built from.' },
-    { at: 0.67, title: 'A model shows what its sources captured,', line: 'and nothing more.' },
-    { at: 0.76, title: 'So keep a record of what each model was built from,', line: 'where anyone can check it.' },
-    { at: 0.92, title: 'That is what indelible.Infrastructure is building.', line: 'There is no product yet.' },
-  ],
 }
 
 export const IMAGERY = {
@@ -94,11 +128,11 @@ export const IMAGERY = {
   },
   priorities: {
     title: 'Top Priorities',
-    lead: 'What is built but not yet deployed, and the limits that travel with it.',
+    // Per-capture signing and self-reported details left the band on 9 October 2026 (Steward): both are
+    // to be fixed in the prototypes before any showing or beta test. Imagery's claim law still lists them.
+    lead: 'The limits that travel with it, said before anyone asks.',
     items: [
       { name: 'The analog hole', line: 'A real camera photographing a screen that shows generated imagery passes both checks. No system we or anyone else builds settles that case today.' },
-      { name: 'Per-capture signing', line: 'Signing each capture in the phone\'s secure hardware, and checking those signatures on the public record, is written and tested, not deployed.' },
-      { name: 'Self-reported details', line: 'Device grade, location and time are reported by the capture app, not independently attested.' },
       { name: 'Checking is not private yet', line: 'A default check reveals the record to one provider and the file to another.' },
     ],
   },
@@ -113,6 +147,6 @@ export const IMAGERY = {
     { at: 0.54, title: 'Anyone checks.', line: 'Recompute it in any browser. Equal means unchanged.' },
     { at: 0.64, title: 'The generated one was never captured.', line: 'There is no record for it to match.' },
     { at: 0.72, title: 'Change one pixel,', line: 'and the whole fingerprint changes. It no longer matches.' },
-    { at: 0.86, title: 'Where it came from, and that it has not changed since.', line: 'That is what indelible.Imagery proves. Everything else is roadmap, and says so.' },
+    { at: 0.86, title: 'Where it came from, and that it has not changed since.', line: 'That is what indelible.Imagery proves.' },
   ],
 }

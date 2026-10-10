@@ -36,7 +36,7 @@ export interface EventCardEntry {
 }
 
 /** The contact photo, fetched only when someone saves a contact, so the page stays light. */
-export const CONTACT_PHOTO_URL = '/brand/indelible-mark-dark-cube-contact-photo.jpg'
+export const CONTACT_PHOTO_URL = '/brand/indelible-sticker-contact-photo.jpg'
 
 export const EVENT_CARDS: Record<string, EventCardEntry> = {
   rcon26: {
@@ -47,14 +47,14 @@ export const EVENT_CARDS: Record<string, EventCardEntry> = {
         displayName: 'Jeremy',
         givenName: 'Jeremy',
         familyName: 'Jeffay',
-        title: 'Founding Member: Process & Product',
+        title: 'Founding Steward: Process & Product',
         email: 'jeremy.indelible@proton.me',
       },
       {
         displayName: 'Joe',
         givenName: 'Joe',
         familyName: 'Alexander',
-        title: 'Founding Member: People & Process',
+        title: 'Founding Steward: People & Process',
         email: 'joe.indelible@proton.me',
       },
     ],

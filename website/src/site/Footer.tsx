@@ -66,7 +66,9 @@ export default function Footer() {
         </nav>
         <Newsletter />
       </div>
-      <div className="wrap ftr-legal">&copy; {new Date().getFullYear()} indelible.</div>
+      {/* "All rights reserved" (review of 6 October 2026). Naming each endeavor as a holder waits on
+          the Steward with L1 and L2: who holds the copyright is open (blocker 3). */}
+      <div className="wrap ftr-legal">&copy; {new Date().getFullYear()} indelible. All rights reserved.</div>
     </footer>
   )
 }

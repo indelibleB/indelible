@@ -91,7 +91,8 @@ function LensInterior({ progress }: { progress: Progress }) {
       {[-1, -2, -4.5, -6].map((z, i) => (
         <mesh key={z} position={[0, 0, z]} rotation={[Math.PI / 2, 0, 0]}>
           <cylinderGeometry args={[1.25 - i * 0.12, 1.25 - i * 0.12, 0.12, 64, 1, true]} />
-          <meshPhysicalMaterial color="#BFE9FF" transmission={0.9} roughness={0.05} thickness={0.4} ior={1.5} iridescence={0.8} transparent opacity={0.5} side={THREE.DoubleSide} />
+          {/* Tinted, not transmissive: transmission renders the whole scene a second time each frame. */}
+          <meshPhysicalMaterial color="#BFE9FF" roughness={0.05} iridescence={0.8} transparent opacity={0.35} depthWrite={false} side={THREE.DoubleSide} />
         </mesh>
       ))}
       {Array.from({ length: N }, (_, i) => (
@@ -182,6 +183,7 @@ function Mark({ progress, pointer, copies }: { progress: Progress; pointer: Poin
   const { scene } = useGLTF(MARK_URL, false, true)
   const group = useRef<THREE.Group>(null)
   const swirl = useRef<THREE.Group>(null)
+  const drift = useRef(0)
 
   const parts = useMemo(() => {
     coatMark(scene)
@@ -192,6 +194,7 @@ function Mark({ progress, pointer, copies }: { progress: Progress; pointer: Poin
     const m = parts.blob.clone()
     const mat = (parts.blob.material as THREE.MeshStandardMaterial).clone()
     mat.color = new THREE.Color().setHSL(0.5 + (i / copies) * 0.25, 0.6, 0.75)
+    m.userData.hue = mat.color.clone()
     m.material = mat
     m.name = `Blob_Copy_${i}`
     return m
@@ -211,7 +214,7 @@ function Mark({ progress, pointer, copies }: { progress: Progress; pointer: Poin
     const posts = markPosts(g)
 
     // The moment: the blob grows out of the lit photosite.
-    blob.scale.copy(restScale(blob)).multiplyScalar(lerp(0.05, 1, seg(p, 0.33, 0.44)))
+    const grown = lerp(0.05, 1, seg(p, 0.33, 0.44))
 
     // The cube's timing. The base lifts the crowd, each post fends off the copies on its side
     // as it slides in, and the top seals it.
@@ -223,12 +226,26 @@ function Mark({ progress, pointer, copies }: { progress: Progress; pointer: Poin
     const stragglers = seg(p, 0.8, 0.84)
 
     // Copies, retold until the original is lost among them, then driven off by the cube.
+    // "Until the original is lost among the copies" (0.54, review of 6 October 2026): the original
+    // shrinks to the copies' size and takes the empty place in their ring, all of them take one
+    // color, and the ring turns a full circle, so nobody can say which came first. As the base
+    // rises, the original comes back to the center at full size, and the cube forms around it.
     const appear = seg(p, 0.46, 0.53)
     const crowd = seg(p, 0.52, 0.6)
+    const lost = seg(p, 0.54, 0.59) * (1 - seg(p, 0.63, 0.69))
+    const SAME = 0.48
     const sw = swirl.current
-    if (sw) sw.rotation.y += dt * (0.2 + crowd) * (1 - rise * 0.8)
+    drift.current += dt * (0.2 + crowd) * (1 - rise * 0.8)
+    if (sw) sw.rotation.y = drift.current + seg(p, 0.54, 0.63) * Math.PI * 2
+    const ring = lerp(2.4, 1.25, crowd)
+    blob.scale.copy(restScale(blob)).multiplyScalar(lerp(grown, SAME, lost))
+    blob.position.copy(restPos(blob)).add(TMP.set(Math.cos(-(sw?.rotation.y ?? 0)) * ring * lost, 0, Math.sin(-(sw?.rotation.y ?? 0)) * ring * lost))
+    const original = (blob as THREE.Mesh).material as THREE.MeshStandardMaterial
     sw?.children.forEach((child, i) => {
-      const a = (i / copies) * Math.PI * 2, s = 0.4 + (i % 3) * 0.08
+      // Place 0 in the ring is the original's.
+      const a = ((i + 1) / (copies + 1)) * Math.PI * 2, s = lerp(0.4 + (i % 3) * 0.08, SAME, lost)
+      const mat = (child as THREE.Mesh).material as THREE.MeshStandardMaterial
+      mat.color.copy(child.userData.hue as THREE.Color).lerp(original.color, lost)
       // Where this copy sits now, as an angle in the mark's space (the swirl turns about y).
       const angle = a - sw.rotation.y
       let push = rise * 0.25

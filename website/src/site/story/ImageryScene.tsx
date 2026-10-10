@@ -1,4 +1,4 @@
-import { useMemo, useRef } from 'react'
+import { useMemo, useRef, type RefObject } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import { useGLTF } from '@react-three/drei'
 import * as THREE from 'three'
@@ -99,8 +99,11 @@ function Record({ progress }: { progress: Progress }) {
   )
 }
 
-/** Corner brackets, a viewfinder, closing on the real blob as it is taken. */
-function Viewfinder({ progress }: { progress: Progress }) {
+/** Corner brackets, a viewfinder, closing on the real blob as it is taken. Centered on the blob itself,
+ *  not the mark's center (the blob sits off it in the model), and turned to face the camera, so the four
+ *  corners land evenly around it on screen (Steward, 9 October 2026). */
+function Viewfinder({ progress, mark }: { progress: Progress; mark: RefObject<THREE.Group> }) {
+  const { camera } = useThree()
   const group = useRef<THREE.Group>(null)
   const mat = useRef<THREE.LineBasicMaterial>(null)
   const geo = useMemo(() => {
@@ -110,22 +113,33 @@ function Viewfinder({ progress }: { progress: Progress }) {
     }
     return new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(v, 3))
   }, [])
+  const center = useMemo(() => new THREE.Vector3(), [])
+  const size = useMemo(() => new THREE.Vector3(), [])
   useFrame(() => {
     const p = progress.current, g = group.current
-    if (!g || !mat.current) return
+    const blob = mark.current?.getObjectByName('Blob') as THREE.Mesh | undefined
+    if (!g || !mat.current || !blob) return
     const close = seg(p, 0.26, 0.32)
     const gone = seg(p, 0.37, 0.4)
     g.visible = close > 0.01 && gone < 0.99
-    g.scale.setScalar(lerp(2.2, 1.05, close))
+    // The blob's own center, in the world, and half its larger side.
+    const box = blob.geometry.boundingBox ?? (blob.geometry.computeBoundingBox(), blob.geometry.boundingBox!)
+    blob.localToWorld(box.getCenter(center))
+    box.getSize(size).multiply(blob.getWorldScale(P))
+    const half = Math.max(size.x, size.y) / 2
+    g.position.copy(center)
+    g.quaternion.copy(camera.quaternion)
+    g.scale.setScalar(half * lerp(2.1, 1.15, close))
     // The shutter: a bright flash as it is taken.
     const flash = seg(p, 0.32, 0.33) * (1 - seg(p, 0.33, 0.36))
     mat.current.opacity = (close * 0.8 + flash * 0.2) * (1 - gone)
     mat.current.color.copy(BONE).lerp(FLASH, flash)
   })
   return (
-    <group ref={group} position={[-GAP, 0, 0.9]} visible={false}>
-      <lineSegments geometry={geo}>
-        <lineBasicMaterial ref={mat} color={BONE} transparent opacity={0} toneMapped={false} />
+    <group ref={group} visible={false}>
+      {/* Drawn over the blob, never hidden by it. */}
+      <lineSegments geometry={geo} renderOrder={20}>
+        <lineBasicMaterial ref={mat} color={BONE} transparent opacity={0} depthTest={false} toneMapped={false} />
       </lineSegments>
     </group>
   )
@@ -238,7 +252,7 @@ function Story({ progress, pointer, compact }: Omit<SceneProps, 'active'>) {
           <meshBasicMaterial color={BONE} toneMapped={false} />
         </mesh>
       </group>
-      <Viewfinder progress={progress} />
+      <Viewfinder progress={progress} mark={mark} />
       <Record progress={progress} />
       <Bars heights={REAL} progress={progress} drive={real} />
       <Bars heights={REAL} progress={progress} drive={check} />

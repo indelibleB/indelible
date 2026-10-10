@@ -1,10 +1,11 @@
 import { useMemo, useRef } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
-import { useGLTF, useTexture } from '@react-three/drei'
+import { useGLTF } from '@react-three/drei'
 import * as THREE from 'three'
 import StoryCanvas from './StoryCanvas'
-import { ANCHOR, BONE, MARK_URL, SLATE, blobAlone, blobWidth, cloneMark, coatMark, cubeTiming, lerp, placeCube, restPos, restScale, seg, settleMark } from './kit'
+import { BONE, MARK_URL, SLATE, fade, blobAlone, blobWidth, cloneMark, coatMark, cubeTiming, lerp, placeCube, restPos, restScale, seg, settleMark } from './kit'
 import type { SceneProps } from './ScrollStory'
+import { Browser, PANE_BLOB_WIDTH, PANE_PHOTO } from './check'
 
 // indelible.Imagery's How it works, as one claim at one house (Steward, 2 October 2026). The models
 // are the Steward's, made from the Startup World Cup slide's illustrations and prepared by
@@ -20,7 +21,6 @@ import type { SceneProps } from './ScrollStory'
 
 const PHONE_URL = '/3d/howitworks-capture.glb'
 const PRINT_URL = '/3d/howitworks-fingerprint.glb'
-const CHECK_URL = '/3d/howitworks-check.glb'
 
 type Progress = SceneProps['progress']
 const V = new THREE.Vector3()
@@ -32,26 +32,6 @@ const PHONE_AT = new THREE.Vector3(0, -0.25, 0)
 const SCREEN_BLOB = new THREE.Vector3(0, 0.72, 0.2) // the photo, on the phone's screen
 const MARK_AT = new THREE.Vector3(0, 0.85, 0) // the photo, held in the mark
 const MARK_SCALE = 0.75
-const BROWSER_AT = new THREE.Vector3(0, 0.2, 0) // the browser's model stands on its base, 1.36 tall
-const PANE_PHOTO = new THREE.Vector3(-0.455, 0.98, 0.335) // the photo taken, centered on its pane
-const PANE_FILE = new THREE.Vector3(0.435, 0.98, 0.335) // the photo received, centered on its pane
-const STRIP_URL = '/imagery/fingerprint-strip.webp' // the slide's own pattern, the same on both
-const PANE_WHITE = '#F3F5F8'
-const PANE_BLOB_WIDTH = 0.3
-
-/** Fades every material under an object. Materials are the scene's own, so this is safe to do. */
-function fade(o: THREE.Object3D, opacity: number) {
-  o.visible = opacity > 0.01
-  o.traverse((c) => {
-    const mat = (c as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined
-    if (!mat) return
-    for (const m of Array.isArray(mat) ? mat : [mat]) {
-      m.transparent = opacity < 0.999
-      m.opacity = opacity
-    }
-  })
-}
-
 /** The house, in the slide's thin line style, and the damage: a crack through a window and down the wall. */
 function House({ progress }: { progress: Progress }) {
   const house = useRef<THREE.LineSegments>(null)
@@ -125,98 +105,6 @@ function Phone({ progress }: { progress: Progress }) {
       <group ref={body}><primitive object={scene} /></group>
       <mesh geometry={shape} position={[0, 0.95, 0.063]}><meshBasicMaterial ref={screen} color="#EEF2F7" toneMapped={false} /></mesh>
       <pointLight ref={flash} color="#FFFFFF" intensity={0} distance={3} position={[0, 1, 0.8]} />
-    </group>
-  )
-}
-
-/** A flat plate from an outline, with a slight bevel, its face at z 0. */
-function plate(s: THREE.Shape, depth = 0.05) {
-  const g = new THREE.ExtrudeGeometry(s, { depth, bevelEnabled: true, bevelThickness: 0.006, bevelSize: 0.006, bevelSegments: 2, curveSegments: 10 })
-  g.translate(0, 0, -depth - 0.006)
-  return g
-}
-function roundedRect(w: number, h: number, r: number, cut = 0) {
-  // Centered; cut takes a corner off at top right, for a page with its corner folded.
-  const s = new THREE.Shape(), x = -w / 2, y = -h / 2
-  s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r)
-  if (cut) { s.lineTo(x + w, y + h - cut); s.lineTo(x + w - cut, y + h) } else { s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h) }
-  s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y)
-  return s
-}
-
-/** The panes and strips, built cleanly at the generated parts' sizes and places, under their names.
- *  The generator had modeled the blob into the panes and drawn the two strips a little differently;
- *  these panes are blank, and both strips carry the slide's one pattern, so they match exactly. */
-function Panes() {
-  const strip = useTexture(STRIP_URL, (t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8 })
-  const g = useMemo(() => {
-    // Each strip has its own materials, so each fades on its own; the pattern is on the front face (+z).
-    const faces = () => [0, 1, 2, 3, 4, 5].map((i) => new THREE.MeshStandardMaterial(i === 4 ? { map: strip, roughness: 0.6 } : { color: PANE_WHITE, roughness: 0.55 }))
-    const fold = new THREE.Shape([new THREE.Vector2(0, 0), new THREE.Vector2(-0.1, 0), new THREE.Vector2(0, -0.1)])
-    return {
-      phone: plate(roundedRect(0.41, 0.68, 0.05)),
-      notch: plate(roundedRect(0.12, 0.03, 0.012), 0.01),
-      file: plate(roundedRect(0.49, 0.68, 0.03, 0.1)),
-      fold: new THREE.ShapeGeometry(fold),
-      strip: new THREE.BoxGeometry(0.68, 0.19, 0.06),
-      stripPhone: faces(),
-      stripFile: faces(),
-    }
-  }, [strip])
-  return (
-    <>
-      <group name="Phone_Pane" position={[-0.455, 0.78, 0.21]}>
-        <mesh geometry={g.phone}><meshStandardMaterial color={PANE_WHITE} roughness={0.55} /></mesh>
-        <mesh geometry={g.notch} position={[0, 0.3, 0.012]}><meshStandardMaterial color="#C9D0DC" roughness={0.6} /></mesh>
-      </group>
-      <group name="File_Pane" position={[0.435, 0.78, 0.21]}>
-        <mesh geometry={g.file}><meshStandardMaterial color={PANE_WHITE} roughness={0.55} /></mesh>
-        <mesh geometry={g.fold} position={[0.245, 0.34, 0.002]}><meshStandardMaterial color="#D9DEE7" roughness={0.6} side={THREE.DoubleSide} /></mesh>
-      </group>
-      <mesh name="Strip_Phone" geometry={g.strip} material={g.stripPhone} position={[-0.61, 0.245, 0.18]} />
-      <mesh name="Strip_File" geometry={g.strip} material={g.stripFile} position={[0.61, 0.245, 0.18]} />
-    </>
-  )
-}
-
-/** The carrier's browser: the photo taken and the photo received, and their fingerprints, side by side. */
-function Browser({ progress, fileBlob }: { progress: Progress; fileBlob: THREE.Object3D }) {
-  const { scene } = useGLTF(CHECK_URL, false, true)
-  const group = useRef<THREE.Group>(null)
-  const file = useRef<THREE.Group>(null)
-  const join = useRef<THREE.Mesh>(null)
-  useFrame(() => {
-    const p = progress.current, g = group.current
-    if (!g) return
-    const rise = seg(p, 0.6, 0.68)
-    g.position.copy(BROWSER_AT).add(V.set(0, -0.25 * (1 - rise), 0))
-    fade(g.getObjectByName('Browser_Body')!, rise)
-    fade(g.getObjectByName('Browser_Bar')!, rise)
-    fade(g.getObjectByName('Phone_Pane')!, rise)
-    // The photo received arrives from the side, already the same photo.
-    const arrive = seg(p, 0.66, 0.72)
-    const pane = g.getObjectByName('File_Pane')
-    if (pane) { pane.position.copy(restPos(pane)).x += 1.4 * (1 - arrive); fade(pane, arrive) }
-    if (file.current) { file.current.position.copy(PANE_FILE).sub(BROWSER_AT).x += 1.4 * (1 - arrive); file.current.visible = arrive > 0.01 }
-    // Each fingerprint slides up beneath its photo.
-    ;[['Strip_Phone', 0.72], ['Strip_File', 0.745]].forEach(([n, at]) => {
-      const s = g.getObjectByName(n as string), t = seg(p, at as number, (at as number) + 0.035)
-      if (s) { s.position.copy(restPos(s)).y -= 0.25 * (1 - t); fade(s, t) }
-    })
-    // Equal: a line drawn between them, in the kit's anchor green, its color for an exact match
-    // re-derived by the person checking. No glow: the kit adds none, and it washed the browser out.
-    const eq = seg(p, 0.78, 0.82)
-    if (join.current) { join.current.scale.x = Math.max(0.001, eq); join.current.visible = eq > 0.001 }
-  })
-  return (
-    <group ref={group} position={BROWSER_AT}>
-      <primitive object={scene} />
-      <Panes />
-      <group ref={file}><primitive object={fileBlob} /></group>
-      <mesh ref={join} position={[0, 0.245, 0.23]} visible={false}>
-        <boxGeometry args={[0.54, 0.012, 0.012]} />
-        <meshBasicMaterial color={ANCHOR} toneMapped={false} />
-      </mesh>
     </group>
   )
 }
@@ -297,15 +185,13 @@ function Story({ progress, pointer, compact }: Omit<SceneProps, 'active'>) {
       <House progress={progress} />
       <Phone progress={progress} />
       <group ref={group} visible={false}><primitive object={parts.copy} /></group>
-      <Browser progress={progress} fileBlob={parts.fileBlob} />
+      <Browser progress={progress} fileBlob={parts.fileBlob} left="phone" />
     </>
   )
 }
 
 useGLTF.preload(PHONE_URL, false, true)
 useGLTF.preload(PRINT_URL, false, true)
-useGLTF.preload(CHECK_URL, false, true)
-useTexture.preload(STRIP_URL)
 
 export default function HowItWorksScene({ progress, pointer, active, compact }: SceneProps) {
   return (

@@ -9,6 +9,12 @@ import EndeavorLights from '../story/EndeavorLights'
 
 // The root page: indelible. at a glance, its vision and values, the story in 3D,
 // the way into each endeavor, and the survey. One page, by Steward ruling.
+// Review of 6 October 2026: who we are first, then the story and the endeavors, and what we hold
+// ourselves to once the reader knows what we are. "Start a conversation" stays in the header, not
+// the hero.
+
+// The hero's mark, at a size that stays sharp on dense screens (the 256 px copy read grainy).
+const HERO_MARK = '/brand/indelible-mark-opaline-cube-768.webp'
 
 const ENDEAVORS = [
   { to: '/infrastructure', word: 'Infrastructure', tone: 'cyan' },
@@ -24,36 +30,19 @@ export default function Home() {
       <section className="hero">
         <div className="wrap hero-grid">
           <div className="hero-copy">
-            <p className="eyebrow">indelible.</p>
+            <p className="hero-name">indelible<span className="pd">.</span></p>
             <h1 className="hero-title">{HOME.hero.title}</h1>
             <p className="lead hero-lead">{HOME.hero.lead}</p>
+            <p className="lead hero-lead">{HOME.hero.start}</p>
             <div className="hero-actions">
-              <a className="btn btn-primary" href={taggedBookingUrl('website', 'cta', 'home-hero')} target="_blank" rel="noopener noreferrer">
-                <CalendarDays size={20} aria-hidden /> Start a conversation
-              </a>
               <a className="btn btn-ghost" href="#endeavors" onClick={(e) => { e.preventDefault(); document.getElementById('endeavors')?.scrollIntoView({ behavior: 'smooth' }) }}>
                 Explore the endeavors <ArrowRight size={18} aria-hidden />
               </a>
             </div>
           </div>
           <div className="hero-mark" aria-hidden>
-            {/* Phase 2 replaces this still with the 3D mark; the still stays as its fallback. */}
-            <img src={SYMBOL_DARK} alt="" width={256} height={256} />
+            <img src={HERO_MARK} alt="" width={384} height={384} />
           </div>
-        </div>
-      </section>
-
-      <section className="band">
-        <div className="wrap narrow">
-          <div className="center">
-            <h2 className="h2">{HOME.values.title}</h2>
-            <p className="lead">{HOME.values.lead}</p>
-          </div>
-          <ol className="values">
-            {HOME.values.items.map((v) => (
-              <li key={v.name}><strong>{v.name}.</strong> {v.line}</li>
-            ))}
-          </ol>
         </div>
       </section>
 
@@ -73,7 +62,7 @@ export default function Home() {
                   <img src={SYMBOL_DARK} alt="" width={64} height={64} />
                   <span className="lockup-name">
                     <span>indelible<span className="pd">.</span></span>
-                    <span className={`tone-${e.tone}`}>{e.word}</span>
+                    <span className={`lockup-word tone-${e.tone}`}>{e.word}</span>
                   </span>
                 </span>
                 <p className="card-line">{HOME.endeavors[e.word]}</p>
@@ -81,6 +70,20 @@ export default function Home() {
               </Link>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="band">
+        <div className="wrap narrow">
+          <div className="center">
+            <h2 className="h2">{HOME.values.title}</h2>
+            <p className="lead">{HOME.values.lead}</p>
+          </div>
+          <ol className="values">
+            {HOME.values.items.map((v) => (
+              <li key={v.name}><strong>{v.name}.</strong> {v.line}</li>
+            ))}
+          </ol>
         </div>
       </section>
 
