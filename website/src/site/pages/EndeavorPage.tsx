@@ -35,7 +35,7 @@ function Steps({ items }: { items: readonly { n: string; name: string; line: str
 }
 
 function Infrastructure() {
-  const { useCase, limits, status } = INFRASTRUCTURE
+  const { useCase, limits, status, recognition } = INFRASTRUCTURE
   return (
     <>
       <section className="band band-how">
@@ -62,6 +62,14 @@ function Infrastructure() {
             {status.items.map((i) => (
               <li key={i.line}><span className={`tag ${TAGS[i.tag]}`}>{i.tag}</span> {i.line}</li>
             ))}
+          </ul>
+        </div>
+      </section>
+      <section className="band">
+        <div className="wrap narrow">
+          <h2 className="h2">{recognition.title}</h2>
+          <ul className="limits">
+            {recognition.items.map((i) => <li key={i.name}><strong>{i.name}.</strong> {i.line}</li>)}
           </ul>
         </div>
       </section>
@@ -93,6 +101,14 @@ function Imagery() {
               ))}
             </ul>
           </div>
+        </div>
+      </section>
+      <section className="band">
+        <div className="wrap narrow">
+          <h2 className="h2">{IMAGERY.recognition.title}</h2>
+          <ul className="limits">
+            {IMAGERY.recognition.items.map((i) => <li key={i.name}><strong>{i.name}.</strong> {i.line}</li>)}
+          </ul>
         </div>
       </section>
     </>

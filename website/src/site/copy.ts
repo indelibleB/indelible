@@ -29,37 +29,40 @@ export const HOME = {
   },
   endeavors: {
     title: 'The endeavors',
-    Infrastructure: 'Records of places, from drone surveys to 3D models, that anyone can check against the original capture. Before the fire, document the site; after it, anyone can compare. In development.',
-    Imagery: 'Deepfake prevention for insurance carriers: proof, made at capture, of where a photo came from and that it has not changed since.',
+    // Headers and cards speak to the records and the certainty, not to one industry (Steward, 19 October
+    // 2026); the stories below still carry the wildfire and insurance cases. "Building" keeps it roadmap.
+    Infrastructure: 'Building records of places, from drone surveys to 3D models, that anyone can check against the original capture.',
+    Imagery: 'Deepfake prevention: proof, made at capture, of where a photo came from and that it has not changed since.',
   },
 }
 
 export const INFRASTRUCTURE = {
   // From the R-CON 2026 deck and white paper (indelible.Infrastructure, docs/products/rcon/, 8 October
-  // 2026) and the team's answers of 6 October. The lead is the team's one sentence; "for whom first"
-  // is the Steward's to settle. Words: no "splat", "blockchain", "hash", "analysis", "tamper-proof",
+  // 2026) and the team's answers of 6 October. The lead and the opening paragraph speak to the record,
+  // not one industry (Steward, 19 October 2026); the stories carry the wildfire case. Words: no "splat", "blockchain", "hash", "analysis", "tamper-proof",
   // "digital twin"; nothing "protects" what only makes change visible; general technology terms, never
   // a network's name. Claim law: no production system, a prototype nearing beta testing, everything
   // else roadmap; no method described (R-CON rule 2); insurance is Imagery's. No case is cited: none
   // of the deck's cases (the Camp Fire, the LA fires, the Maryland crash model) is ratified yet.
-  lead: 'Records of places that anyone can check against the original capture, starting with the records utilities and fire investigators rely on before and after a wildfire.',
+  lead: 'Records of places that anyone can check against the original capture.',
   body: [
-    'Wildfire decisions run on records of places, and every one is a comparison: is the corridor clearer than last season, and what did the fire destroy? Both answers depend on the before. Today the before is a file in a folder, and files are easier than ever to edit, re-date or swap, with nothing to show it.',
+    'Decisions about land, infrastructure and the environment run on records of places, and every one is a comparison: what is there now, against what was there before. Today the before is a file in a folder, and files are easier than ever to edit, re-date or swap, with nothing to show it.',
     'indelible.Infrastructure is building a record that is more than a file: each capture signed and fingerprinted the moment it is taken, each 3D model pointing back to exactly the captures that built it, and both anchored on a public record no single party controls, so anyone holding a copy can check it without trusting us.',
   ],
-  // The general story, over the hillside (deck slides 2, 3 and 7; the cover's line closes it).
+  // The general story, over the hillside (deck slides 2, 3 and 7), general throughout (Steward, 19 October 2026).
   story: [
-    { at: 0.0, title: 'Wildfire decisions run on records of places: inspection photos, drone surveys, 3D models.' },
+    { at: 0.0, title: 'Decisions about land, infrastructure and the environment run on records of places: inspection photos, drone surveys, 3D models.' },
     { at: 0.1, title: 'A 3D model of a place is built from many captures.' },
-    { at: 0.42, title: 'Every decision is a comparison: this season against the last, after the fire against before it.' },
+    { at: 0.42, title: 'Every decision is a comparison: what is there now, against what was there before.' },
     { at: 0.49, title: 'If you cannot check the before, you cannot trust the after.' },
     { at: 0.56, title: 'And a record of a place can be edited, re-dated or swapped, with nothing in the file to show it.' },
     { at: 0.76, title: 'indelible.Infrastructure is building records of places that anyone can check, from the moment of capture.' },
-    { at: 0.92, title: 'Before the fire, document the site. After the fire, anyone can compare.' },
+    { at: 0.92, title: 'Document the place. Then anyone can compare.' },
   ],
   // The use case (the deck's wildfire scenario and its three illustrations; Steward, 9 October 2026).
   useCase: {
-    tag: 'An illustration, not a real case',
+    // General first, then one example, so a reader can picture their own use (Steward, 19 October 2026).
+    tag: 'An example use case',
     title: 'Was the clearance done before the fire?',
     lead: 'A utility keeps a record that the brush along its power line was cleared before fire season. After a fire, two images of the same stretch of line disagree. This is how the record would settle which one is the original capture, once built.',
     steps: [
@@ -68,7 +71,7 @@ export const INFRASTRUCTURE = {
       { n: '03', name: 'Anyone checks', line: 'After a fire, the auditor checks the image they were sent against its record. Equal means it is the original capture, unchanged.', image: '/infrastructure/how-check.webp', alt: 'A browser showing two files with matching images and matching fingerprints, an equals sign between them.' },
     ],
     story: [
-      { at: 0.0, title: 'An illustration: a utility clears the brush along a power line before fire season.' },
+      { at: 0.0, title: 'For example: a utility clears the brush along a power line before fire season.' },
       { at: 0.14, title: 'Capture.', line: 'A drone surveys the cleared line. Each photo is signed and fingerprinted the moment it is taken.' },
       { at: 0.38, title: 'Record.', line: 'When, where and on which device, set at capture, and kept with every 3D model built from it.' },
       { at: 0.62, title: 'After a fire, anyone checks.', line: 'The auditor checks the image they were sent against its record. Equal means it is the original capture, unchanged.' },
@@ -83,6 +86,13 @@ export const INFRASTRUCTURE = {
       { name: 'Comparisons between unlike captures', line: 'A before and an after compare well only when they were captured comparably, and a baseline loses value as it ages.' },
     ],
   },
+  // Laid out as indelible.Imagery's is (Steward, 19 October 2026); MRV spelled out for a first-time reader.
+  recognition: {
+    title: 'Recognition',
+    items: [
+      { name: 'R-CON 2026 Builders Hackathon, Reality Capture Network', line: 'First place, for wildfire resilience and for measurement, reporting and verification of rare earth minerals.' },
+    ],
+  },
   status: {
     title: 'Where it stands',
     first: 'There is no production system yet. The pieces are built; connecting them is the work.',
@@ -91,13 +101,12 @@ export const INFRASTRUCTURE = {
       { tag: 'Prototype', line: 'The capture record, signed at capture, for photos and video. Nearing beta testing.' },
       { tag: 'Next', line: 'One pipeline, end to end: capture, 3D model and record.' },
       { tag: 'Roadmap', line: 'The same record for minerals, construction and carbon.' },
-      { tag: 'Now', line: 'Presenting at R-CON 2026, 12 to 16 October, in the wildfire track.' },
     ],
   },
 }
 
 export const IMAGERY = {
-  lead: 'Deepfake prevention for insurance carriers.',
+  lead: 'Deepfake prevention, from the moment a photo is taken.',
   body: [
     'Two things break at once when anyone can fabricate a convincing photo for free: fake evidence passes as real, and real evidence is dismissed as fake.',
     'indelible.Imagery proves two things about a photo, made at the moment it is taken: where it came from, and that it has not changed since. Everything else is roadmap, and says so.',
@@ -124,6 +133,15 @@ export const IMAGERY = {
       { at: 0.4, title: 'Fingerprint.', line: 'In that moment, a fingerprint of the exact photo goes on a public record no single party controls.' },
       { at: 0.62, title: 'The carrier checks.', line: 'It recomputes the fingerprint of the photo it received. Equal means it is the photo that was taken.' },
       { at: 0.86, title: 'Where it came from, and that it has not changed since.', line: 'Not what it shows: that is still for the claim to establish.' },
+    ],
+  },
+  // Two results, said once and plainly (Steward, 19 October 2026: not boisterous). Both 2026, both
+  // indelible.Imagery's entries; names as the Steward gave them.
+  recognition: {
+    title: 'Recognition',
+    items: [
+      { name: 'MSU Venture Competition, 2026', line: 'Second place, Social Impact.' },
+      { name: 'UM Startup Challenge, 2026', line: 'Most Innovative.' },
     ],
   },
   priorities: {
