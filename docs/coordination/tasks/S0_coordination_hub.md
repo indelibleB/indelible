@@ -8,19 +8,17 @@
 
 ## RESUME HERE
 
-**Last held 5 October 2026**, by the session's 1E agent at the Steward's direction: the first weekly roll (one day late), brand kit v3.5, and the session's full wind-down, committed and pushed at its close. Earlier holds on 3 and 4 October: a roll of `SPRINT_STATUS.md` and brand kit v3.3 and v3.4.
+**Last held 26 October 2026**, by the session's 1E agent at the Steward's direction, to bring the sync system current after it fell out of sync (the Steward's words). Earlier holds: 3 to 5 October (the first roll, brand kit v3.3 to v3.5).
 
-> **NEXT: the weekly roll at the end of Sunday 11 October**, here only: `WEEK_OF_OCTOBER_5.md` to `archive/weekly/`, `WEEK_OF_OCTOBER_12.md` opened. **Then October's consolidation at the end of 31 October**, with the first §4b review. **The siblings' weeks are rolled by their own S0s**, not by this seat.
+> **NEXT: the end of Sunday 1 November**, here only: roll `WEEK_OF_OCTOBER_26.md`; **then October's consolidation**: `MONTH_OF_OCTOBER_2026.md` written from the three October weeklies (28 September, 5 October, 26 October), the weeklies filed into `archive/weekly/2026-10/` with a provenance README that **names the two weeks never opened (12 and 19 October)** and points at what was recorded of them; **then the first §4b review** (foundation, root files and canon, against the six checks, including inheritance); then open `WEEK_OF_NOVEMBER_2.md`. **The siblings' weeks are rolled by their own S0s.**
 >
-> *   **The week of 28 September is fully rolled:** its archived copy committed in `d7d571d` and compared again (identical), the original removed and the removal committed at the 5 October close.
-> *   ⏰ **Watch the 20 October deadline:** the live site's new files expire at 15:10 UTC that day (2 epochs, a testing choice). The final push must land first; flag it at every sync until it has.
-> *   **The live site's source is committed** on `buildBreakBuild` as `e318f07` and pushed (3 October); **`main` is still `37315b5`.** The merge to `main` is the Steward's, after the reviewers' reports. **The five siblings are committed and pushed** (3 October), **and Imagery and Media took the line-ending rule the same day**, so git runs from WSL or Windows in all six. Imagery's local git ignores executable bits; its `gradlew` is stored non-executable, which is Imagery's to fix.
-> *   **Awaiting the Steward:** the four guiding-principles drafts (here and in `indelible.Infrastructure`, `indelible.Media`, `indelible.Systems`; **the root draft's values are proposed as the family's shared standard**); the Media and Systems name colors; **larger originals of the two 2D marks** (the Steward will return to the generator).
-> *   **The brand kit is v3.5** (5 October): 3D snapshots of both marks as the website draws them, the 2D marks at 2048 px (upscaled), the approved endeavor lockups in capitals, and v3.3's 3D story rules. **Larger 2D originals wait on the Steward's generator.** Paths follow the Steward's 5 October reorganization (`logos/LiveLogoVersions/`, `logos/BrandLogos&Elements/`); the light-ground cyan is ruled `#00BCCD` and the files match. **The wordmark SVGs are restored** to `LiveLogoVersions/` (Steward, 5 October). **Owed:** the Media and Systems colors. One kit, never forked: earlier versions live in git history only.
-> *   **Blocker 5:** drift in `indelible.Imagery`'s foundation (Lemma drawn above the endeavors); **the Steward said they will fix it.**
-> *   **The R-CON presentation series is `indelible.Infrastructure`'s**, built by its own seat (S4, to be opened there). Nothing for it is owed here except the kit.
-> *   **Owed by S0:** if the "endeavors" trial holds, a family-wide sweep from "venture", through the template.
-> *   **`shared/` is frozen** until the extraction (blocker 1). **This repository holds the canonical template, `template/`**: inherited text changes there first and propagates to all six.
+> *   **The 26 October roll is half done by rule 5:** `WEEK_OF_OCTOBER_5.md` is copied to `archive/weekly/` (byte-identical). **Remove the original from `coordination/` only after the copy is committed and compared again.** If this line is still here, check that first.
+> *   ⏰ **Flag at every sync until done: 29 of the live site's 51 files expire on 3 November, 15:10 UTC** (every 3D model, the stylesheets, the fonts). One stored bundle, blob object `0xa3f74f4e846b34aa8c21e623a7f813dd7cc8a1f87dd24c9646f0a1157e09f357`; the Steward extends it with `walrus extend`. **After any push, `site-builder sitemap` shows what expires when; `site-builder` does not extend unchanged files.**
+> *   **The live site is `9aa3e05`'s build** on `buildBreakBuild`; **`main` is still `37315b5`.** The merge to `main` is the Steward's, after approval for production.
+> *   **Awaiting the Steward:** the four guiding-principles drafts (**the root draft's values are proposed as the family's shared standard**); ratification of the deck's cases (all `agent-verified`, ratification only); the Media and Systems name colors; larger originals of the two 2D marks; a home for four new splat masters (about 960 MB, uncommitted; blocker 6, LFS).
+> *   **The brand kit is v3.5.** Logo paths follow the Steward's reorganization: `logos/LiveLogoVersions/` holds files in use, `logos/IterationsThroughBrandLogos&Elements/` the retired ones (renamed 6 October; the kit names neither).
+> *   **Imagery's claim law, for Imagery's S0:** the website's Imagery band dropped per-capture signing and self-reported details (Steward, 9 October); Imagery's claim law still lists both. Blocker 5 (Lemma drawn above the endeavors in Imagery's foundation) stands; the Steward said they would fix it.
+> *   **Owed by S0:** if the "endeavors" trial holds, a family-wide sweep from "venture", through the template. **`shared/` is frozen** (blocker 1). **This repository holds the canonical template, `template/`**: inherited text changes there first and propagates to all six.
 
 ---
 
@@ -42,6 +40,14 @@
 ## Sessions
 
 *(Newest first. Each session records what was asked, what was done, and what was deliberately not done.)*
+
+### 26 October 2026: bringing the sync system current
+
+**Asked:** wrap up the final tasks and clean up the sync system and its active documents, so the next session starts from a fresh place.
+
+**Done:** `WEEK_OF_OCTOBER_5.md` stamped closed fifteen days late, its content (including 1E's late entries for 15 and 19 October) adopted unchanged, and copied to `archive/weekly/` byte-identical; `WEEK_OF_OCTOBER_26.md` opened. **The weeks of 12 and 19 October were never opened, and nothing was reconstructed for them.** `SPRINT_STATUS.md` restamped, with the storage finding, the live build, the git state and the archival table corrected. **Read from the network:** the live site is `9aa3e05`'s build, and 29 of its 51 files expire on 3 November. Both resume blocks reread and corrected.
+
+**Deliberately not done:** no `walrus extend` (the Steward's act); the rolled week's original not yet removed (rule 5: after the copy is committed); October's consolidation left for its proper time, the end of 1 November.
 
 ### 5 October 2026: the first weekly roll, one day late (seat held by the 1E agent)
 
