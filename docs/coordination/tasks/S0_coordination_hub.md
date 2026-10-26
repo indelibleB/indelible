@@ -12,7 +12,6 @@
 
 > **NEXT: the end of Sunday 1 November**, here only: roll `WEEK_OF_OCTOBER_26.md`; **then October's consolidation**: `MONTH_OF_OCTOBER_2026.md` written from the three October weeklies (28 September, 5 October, 26 October), the weeklies filed into `archive/weekly/2026-10/` with a provenance README that **names the two weeks never opened (12 and 19 October)** and points at what was recorded of them; **then the first §4b review** (foundation, root files and canon, against the six checks, including inheritance); then open `WEEK_OF_NOVEMBER_2.md`. **The siblings' weeks are rolled by their own S0s.**
 >
-> *   **The 26 October roll is half done by rule 5:** `WEEK_OF_OCTOBER_5.md` is copied to `archive/weekly/` (byte-identical). **Remove the original from `coordination/` only after the copy is committed and compared again.** If this line is still here, check that first.
 > *   ⏰ **Flag at every sync until done: 29 of the live site's 51 files expire on 3 November, 15:10 UTC** (every 3D model, the stylesheets, the fonts). One stored bundle, blob object `0xa3f74f4e846b34aa8c21e623a7f813dd7cc8a1f87dd24c9646f0a1157e09f357`; the Steward extends it with `walrus extend`. **After any push, `site-builder sitemap` shows what expires when; `site-builder` does not extend unchanged files.**
 > *   **The live site is `9aa3e05`'s build** on `buildBreakBuild`; **`main` is still `37315b5`.** The merge to `main` is the Steward's, after approval for production.
 > *   **Awaiting the Steward:** the four guiding-principles drafts (**the root draft's values are proposed as the family's shared standard**); ratification of the deck's cases (all `agent-verified`, ratification only); the Media and Systems name colors; larger originals of the two 2D marks; a home for four new splat masters (about 960 MB, uncommitted; blocker 6, LFS).
@@ -47,7 +46,9 @@
 
 **Done:** `WEEK_OF_OCTOBER_5.md` stamped closed fifteen days late, its content (including 1E's late entries for 15 and 19 October) adopted unchanged, and copied to `archive/weekly/` byte-identical; `WEEK_OF_OCTOBER_26.md` opened. **The weeks of 12 and 19 October were never opened, and nothing was reconstructed for them.** `SPRINT_STATUS.md` restamped, with the storage finding, the live build, the git state and the archival table corrected. **Read from the network:** the live site is `9aa3e05`'s build, and 29 of its 51 files expire on 3 November. Both resume blocks reread and corrected.
 
-**Deliberately not done:** no `walrus extend` (the Steward's act); the rolled week's original not yet removed (rule 5: after the copy is committed); October's consolidation left for its proper time, the end of 1 November.
+**Then, at the Steward's word:** committed as `4fd9420`, the archived copy compared again (identical), and the original removed in a second commit; both pushed.
+
+**Deliberately not done:** no `walrus extend` (the Steward's act); October's consolidation left for its proper time, the end of 1 November.
 
 ### 5 October 2026: the first weekly roll, one day late (seat held by the 1E agent)
 
