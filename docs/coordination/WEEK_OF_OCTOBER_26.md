@@ -23,6 +23,14 @@
 *   **Committed and pushed at the Steward's word** as `4fd9420`; the archived copy of the 5 October week was compared again against the original (identical) and **the original then removed from `coordination/`** in a second commit, completing the roll under S0's rule 5.
 *   **Also on record, outside the repository:** private panel notes prepared for the Steward on 19 October are kept on the Steward's machine and not in any repository, at the Steward's direction.
 
+
+### Monday 26 October, later: call preparation, by 1E
+
+*   **Asked by the Steward:** thoughts and the most important next steps before a call with a participant who wanted to know what `indelible.` is building and selling, how a customer would put it to use, and what the next build is and what blocks it.
+*   **Given, as advice in the session (no file written):** a 30-second answer to "what are you selling"; a four-step walk-through of the customer flow for Imagery's insurance case (capture, record, submit as usual, check at intake), with each step marked as built in the prototype or roadmap; the next build named as the smallest pilot a carrier could run, measured by one number; the blockers read from `indelible.Imagery`'s own `SPRINT_STATUS.md` (no first pilot partner, the security audit, sovereign mode publishing in clear, per-capture signing not deployed, the LLC, and blocker 18, why anchoring has not sold); what to ask the participant for (one design-partner introduction, a read on integration shape, a read on blocker 18); and watch-outs (what, not how, while the IP is unfiled; the public check is not on the website; Infrastructure is a prototype nearing beta).
+*   **The thread it follows:** the Steward's direction recorded in Imagery's sprint file the same day, *"I need to get to revenue, and not seek contests."* **The first paid pilot is Imagery's, and its record belongs in Imagery's repository**, not here.
+*   **Wound down in full at the Steward's direction.** No website edits since `9aa3e05`.
+
 ---
 
 ## Current state and handoff

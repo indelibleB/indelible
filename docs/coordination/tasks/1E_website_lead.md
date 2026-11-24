@@ -8,7 +8,7 @@
 
 ## RESUME HERE
 
-**Last held 6 to 19 October 2026**, wound down in full at the Steward's direction. **Work on `buildBreakBuild`. Never deploy**: you build and test, the Steward tests, the work merges to `main`, and the Steward deploys (you prepare the build and the command, the Steward pushes). Ask before every commit.
+**Last held 6 to 26 October 2026**, wound down in full at the Steward's direction (on 26 October the seat also held S0 to bring the sync system current, and prepared the Steward for a call; no site edits since `9aa3e05`). **Work on `buildBreakBuild`. Never deploy**: you build and test, the Steward tests, the work merges to `main`, and the Steward deploys (you prepare the build and the command, the Steward pushes). Ask before every commit.
 
 > **NOW: the site is live with the 19 October edits** (`9aa3e05`, pushed by the Steward between 19 and 26 October). ⏰ **29 of its 51 files expire on 3 November, 15:10 UTC** (every 3D model, the stylesheets, the fonts): the 19 October push re-stored only changed files, and **`site-builder` does not extend unchanged ones.** The Steward's fix: `walrus extend --blob-obj-id 0xa3f74f4e846b34aa8c21e623a7f813dd7cc8a1f87dd24c9646f0a1157e09f357 --epochs-extended <n>`. **After every push, run `site-builder sitemap` and check nothing expires early.** **The push, from `website/`:** `npm run release`, then `site-builder deploy dist --epochs <n>`; after a release `dist/` is Walrus-only, so preview with `npm run build && npm run preview`. **The sync system is current again** (S0, 26 October): record into the active week document, `WEEK_OF_OCTOBER_26.md`.
 >
@@ -26,6 +26,14 @@
 ## Sessions
 
 *(Newest first. Each session records what was asked, what was done, and what was deliberately not done.)*
+
+### 26 October 2026: the sync system brought current, and call preparation
+
+**Asked:** hold S0 and bring the sync system current (see S0's task file); then thoughts and next steps for a call with a participant asking what `indelible.` builds and sells, how a customer would implement it, and what the next build is and what blocks it; a full wind-down.
+
+**Done:** the roll and restamp as S0, committed and pushed as `4fd9420` and `d88fe82`. The call preparation given in the session: the customer flow for Imagery's insurance case in four steps, built and roadmap marked; the next build as the smallest measurable carrier pilot; the blockers from Imagery's own sprint file; what to ask the participant for; what not to disclose while the IP is unfiled.
+
+**Deliberately not done:** no call sheet written to file (offered, not taken up); nothing about the pilot recorded as decided, since it is Imagery's and lives in Imagery's repository; no website edits.
 
 ### 15 and 19 October 2026: general headers, recognition, and the BIA Hub canvas
 
