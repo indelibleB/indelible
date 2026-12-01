@@ -8,16 +8,15 @@
 
 ## RESUME HERE
 
-**Last held 26 October 2026**, by the session's 1E agent at the Steward's direction, to bring the sync system current after it fell out of sync (the Steward's words). Earlier holds: 3 to 5 October (the first roll, brand kit v3.3 to v3.5).
+**Last held 1 December 2026**, by the session's 1E agent at the Steward's direction: the week of 26 October rolled thirty days late, October consolidated, November recorded as having no weeklies, the first §4b review, the week of 30 November opened. Earlier holds: 26 October, 3 to 5 October.
 
-> **NEXT: the end of Sunday 1 November**, here only: roll `WEEK_OF_OCTOBER_26.md`; **then October's consolidation**: `MONTH_OF_OCTOBER_2026.md` written from the three October weeklies (28 September, 5 October, 26 October), the weeklies filed into `archive/weekly/2026-10/` with a provenance README that **names the two weeks never opened (12 and 19 October)** and points at what was recorded of them; **then the first §4b review** (foundation, root files and canon, against the six checks, including inheritance); then open `WEEK_OF_NOVEMBER_2.md`. **The siblings' weeks are rolled by their own S0s.**
+> **NEXT: the end of Sunday 6 December**, here only: roll `WEEK_OF_NOVEMBER_30.md` and open `WEEK_OF_DECEMBER_7.md`. **When a session opens after a missed roll, the roll comes first.** December's consolidation and §4b review fall at the end of Sunday 3 January 2027 (the week of 28 December is four days December's). **The siblings' weeks are rolled by their own S0s.**
 >
-> *   ⏰ **Flag at every sync until done: 29 of the live site's 51 files expire on 3 November, 15:10 UTC** (every 3D model, the stylesheets, the fonts). One stored bundle, blob object `0xa3f74f4e846b34aa8c21e623a7f813dd7cc8a1f87dd24c9646f0a1157e09f357`; the Steward extends it with `walrus extend`. **After any push, `site-builder sitemap` shows what expires when; `site-builder` does not extend unchanged files.**
-> *   **The live site is `9aa3e05`'s build** on `buildBreakBuild`; **`main` is still `37315b5`.** The merge to `main` is the Steward's, after approval for production.
-> *   **Awaiting the Steward:** the four guiding-principles drafts (**the root draft's values are proposed as the family's shared standard**); ratification of the deck's cases (all `agent-verified`, ratification only); the Media and Systems name colors; larger originals of the two 2D marks; a home for four new splat masters (about 960 MB, uncommitted; blocker 6, LFS).
-> *   **The brand kit is v3.5.** Logo paths follow the Steward's reorganization: `logos/LiveLogoVersions/` holds files in use, `logos/IterationsThroughBrandLogos&Elements/` the retired ones (renamed 6 October; the kit names neither).
-> *   **Imagery's claim law, for Imagery's S0:** the website's Imagery band dropped per-capture signing and self-reported details (Steward, 9 October); Imagery's claim law still lists both. Blocker 5 (Lemma drawn above the endeavors in Imagery's foundation) stands; the Steward said they would fix it.
-> *   **Owed by S0:** if the "endeavors" trial holds, a family-wide sweep from "venture", through the template. **`shared/` is frozen** (blocker 1). **This repository holds the canonical template, `template/`**: inherited text changes there first and propagates to all six.
+> *   **Awaiting the Steward:** the claim-law proposal (name `POSITIONING_AND_VOICE.md`, record building in public); whether building in public lifts `indelible.Infrastructure`'s "what, never how" and `indelible.Imagery`'s blockers 26 and 35; the guiding-principles drafts (**the root draft's values proposed as the family's shared standard**); the Media and Systems name colors; a home for the four splat masters (blocker 6).
+> *   **Blocker 7, for 1D or the Executive Engineer:** `technical/canon/THREAT_MODEL_GROUNDING.md` links to files that exist only in `indelible.Imagery`.
+> *   **The article series is held** (Steward, 1 December): neither Track A (the partner's) nor Track B (`ARC_PROPOSAL.md`) is edited until the Steward and the partner have met.
+> *   **The brand kit is v3.5.** `shared/` is frozen (blocker 1). **This repository holds the canonical template, `template/`** (1.3): inherited text changes there first and propagates to all six.
+> *   **Owed by S0:** if the "endeavors" trial holds, a family-wide sweep from "venture", through the template.
 
 ---
 
@@ -39,6 +38,14 @@
 ## Sessions
 
 *(Newest first. Each session records what was asked, what was done, and what was deliberately not done.)*
+
+### 1 December 2026: the roll a month late, October and November filed, the first §4b review
+
+**Asked:** bring the sync system current, then wind the session down, for a fresh session after the Steward and the partner meet about the articles.
+
+**Done:** `WEEK_OF_OCTOBER_26.md` stamped closed (thirty days late) and adopted unchanged, including 1E's entries of 23 November to 1 December; October's monthly written and its three weeklies filed in `archive/weekly/2026-10/` with a provenance README; November recorded as having no weeklies (`archive/weekly/2026-11/README.md`, `MONTH_OF_NOVEMBER_2026.md`); `WEEK_OF_NOVEMBER_30.md` opened; `SPRINT_STATUS.md` restamped with the 29 October family rulings and the building-in-public ruling. **The first §4b review:** clean on claim law, retired names, present-tense claims, rosters and inheritance (template 1.3); one finding, blocker 7; one proposal, the claim-law addition. Moved by rule 5, in two commits, at the Steward's direction to wind down.
+
+**Deliberately not done:** nothing reconstructed for the six weeks never opened; no edit to the technical canon (blocker 7 is 1D's); no change to claim law (proposed only); the article proposals untouched (Steward's hold).
 
 ### 26 October 2026: bringing the sync system current
 

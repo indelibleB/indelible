@@ -1,6 +1,8 @@
 # Coordination Hub, Week of October 26 to November 1, 2026
 
-**ACTIVE WEEK.** Opened 26 October 2026 by S0 at the weekly roll, **fifteen days late**, the seat held by the session's 1E agent at the Steward's direction. [`WEEK_OF_OCTOBER_5.md`](../archive/weekly/WEEK_OF_OCTOBER_5.md) was stamped and rolled to `archive/weekly/` in the same act. **The weeks of 12 and 19 October were never opened;** what was recorded of them stays in the rolled week, under "After this week".
+**CLOSED. Stamped by S0, 1 December 2026.** Opened 26 October 2026 by S0 at the weekly roll, **fifteen days late**, the seat held by the session's 1E agent at the Steward's direction. [`WEEK_OF_OCTOBER_5.md`](../archive/weekly/WEEK_OF_OCTOBER_5.md) was stamped and rolled to `archive/weekly/` in the same act. **The weeks of 12 and 19 October were never opened;** what was recorded of them stays in the rolled week, under "After this week".
+
+> **The roll was thirty days late.** The week ended at the end of Sunday 1 November; it was rolled on Tuesday 1 December by S0, the seat held by the session's 1E agent at the Steward's direction. **All unstamped content is reviewed and adopted unchanged:** 1E's entries of 26 October and the section "After this week: 23 November to 1 December". **No weeks were opened for 2, 9, 16 or 23 November**, so that section holds what was recorded of late November and 1 December; it stays here as written, and `archive/weekly/2026-11/README.md` points to it. Six of this week's days are October's, so it counts toward October. Continues in `WEEK_OF_NOVEMBER_30.md`.
 
 > **This document is append-only, like `ledger/`. `SPRINT_STATUS.md` is always current, like `canon/`.** Work is recorded here in the day it happened, by whichever agent did it. **No agent stamps; declaring a file current is S0's roll act alone.**
 

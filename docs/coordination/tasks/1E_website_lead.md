@@ -27,6 +27,14 @@
 
 *(Newest first. Each session records what was asked, what was done, and what was deliberately not done.)*
 
+### 23 November to 1 December 2026: CoBuild's site, Positioning and Voice, the article series, and load time
+
+**Asked:** advice on CoBuild's slow review site and a note to its team on how this site is built; the overdue wind-down; Positioning and Voice (the lexicon renamed and brought current, with the Steward's listening sessions); the article series' Track B; building in public; the site's load time and a placeholder for each story; then a clean commit and a full wind-down.
+
+**Done:** CoBuild's site measured and the note written and filed in the ledger; the lexicon renamed `POSITIONING_AND_VOICE.md` and brought current (settled words, the Steward's own words checked against the transcripts, 41 ratified entries, the family rulings); `ARC_PROPOSAL.md` (13 articles across the whole corpus); Lemma's Blocker 9 removed at the Steward's word; the site's slow loads traced to unanswering Walrus storage nodes and answered simply (compression and caching on every publish, the opening files fetched at once, the still mark until each scene can draw, splats loading as models do, `npm run speed` and `npm run warm`). Committed as `4091f37` and `340de18`; Lemma `5999fab`.
+
+**Deliberately not done:** no publish (the Steward's); storage placement and per-caption stills built, then removed at the Steward's direction as over-complicated; the camera and logo models not slimmed (fidelity is the Steward's call); the partner's Track A and Track B left untouched after the Steward's hold.
+
 ### 26 October 2026: the sync system brought current, and call preparation
 
 **Asked:** hold S0 and bring the sync system current (see S0's task file); then thoughts and next steps for a call with a participant asking what `indelible.` builds and sells, how a customer would implement it, and what the next build is and what blocks it; a full wind-down.
