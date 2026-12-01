@@ -38,7 +38,9 @@
 
 ### `ledger/`
 
-Empty.
+| File | What it is |
+|---|---|
+| `2026-11-24_SITE_ARCHITECTURE_NOTE_TO_COBUILD.md` | **The note sent to the CoBuild website team** on how the indelible. website is built and why, what CoBuild can borrow, and how to approach a spatial story of the CoBuild Center |
 
 ### `method/`
 

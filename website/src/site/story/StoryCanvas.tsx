@@ -38,6 +38,20 @@ function Precompile() {
   return null
 }
 
+/** Tells the story its scene can be drawn: everything above it has loaded, and two frames have
+ *  passed. The story's still placeholder fades out on this (ScrollStory.tsx). */
+function Ready() {
+  const { gl } = useThree()
+  useEffect(() => {
+    let b = 0
+    const a = requestAnimationFrame(() => {
+      b = requestAnimationFrame(() => gl.domElement.dispatchEvent(new Event('story-ready', { bubbles: true })))
+    })
+    return () => { cancelAnimationFrame(a); cancelAnimationFrame(b) }
+  }, [gl])
+  return null
+}
+
 // The canvas every 3D story draws in. Lighting is built from Lightformers, so nothing is fetched
 // from a third party; models load with meshopt decoded locally and Draco off, for the same reason.
 export default function StoryCanvas({ active, compact, far = 80, children }: { active: boolean; compact: boolean; far?: number; children: ReactNode }) {
@@ -61,10 +75,11 @@ export default function StoryCanvas({ active, compact, far = 80, children }: { a
         <Lightformer form="rect" intensity={1.5} color="#FFFFFF" position={[0, -5, -6]} rotation-x={-Math.PI / 2} scale={[10, 10, 1]} />
       </Environment>
       <Framing compact={compact} />
-      {/* Precompile mounts only once every model above it has loaded. */}
+      {/* Precompile and Ready mount only once every model above them has loaded. */}
       <Suspense fallback={null}>
         {children}
         <Precompile />
+        <Ready />
       </Suspense>
     </Canvas>
   )

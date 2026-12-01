@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useRef, useState, type MutableRefObject } from 'react'
+import { useEffect, useMemo, useRef, type MutableRefObject } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
-import { COV_SCALE, TEX_WIDTH, loadSplats, type SplatData } from './splatFile'
+import { COV_SCALE, TEX_WIDTH, readSplats, type SplatData } from './splatFile'
 
 // A 3D Gaussian splat scene, drawn in the story's own canvas so it shares depth with the meshes
 // around it. Each splat is a quad facing the camera, shaped by its covariance projected to the
@@ -177,15 +177,10 @@ export default function SplatCloud({ url, fx, revealX, fade, editY, collapseTo, 
   collapseTo: [number, number, number]
   tint: THREE.Color
 }) {
-  const [data, setData] = useState<SplatData | null>(null)
+  // Suspends until the file has loaded, so the story's placeholder stays up until splats can be drawn.
+  const data = readSplats(url)
   const mesh = useRef<THREE.Mesh>(null)
   const { camera, gl } = useThree()
-
-  useEffect(() => {
-    const ac = new AbortController()
-    loadSplats(url, ac.signal).then(setData).catch((e) => { if (!ac.signal.aborted) console.warn(e) })
-    return () => ac.abort()
-  }, [url])
 
   // The draw resources are built once per file. Pass the options as constants, so they are too.
   const parts = useMemo(() => (data ? build(data, { revealX, fade, editY, collapseTo, tint }) : null), [data, revealX, fade, editY, collapseTo, tint])

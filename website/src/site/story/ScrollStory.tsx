@@ -52,6 +52,22 @@ export default function ScrollStory({ beats, Scene, label, className = '', fallb
   const [visible, setVisible] = useState(false)
   const [use3D, setUse3D] = useState(canRender3D)
   const [compact] = useState(() => window.matchMedia('(max-width: 820px)').matches)
+  // Set when the scene can draw; the placeholder then fades out, and leaves once faded.
+  const [ready, setReady] = useState(false)
+  const [placeholderGone, setPlaceholderGone] = useState(false)
+
+  useEffect(() => {
+    const el = section.current
+    if (!el || !use3D) return
+    const onReady = () => setReady(true)
+    el.addEventListener('story-ready', onReady)
+    return () => el.removeEventListener('story-ready', onReady)
+  }, [use3D])
+  useEffect(() => {
+    if (!ready) return
+    const t = setTimeout(() => setPlaceholderGone(true), 900)
+    return () => clearTimeout(t)
+  }, [ready])
 
   // Prefetch once the page has settled: the scene module's own preload calls fetch its models into the
   // shared cache, and nothing is drawn or mounted until the visitor comes near. It waits a few seconds
@@ -140,6 +156,12 @@ export default function ScrollStory({ beats, Scene, label, className = '', fallb
   return (
     <section ref={section} className={`story ${className}`} aria-label={label}>
       <div className="story-sticky">
+        {/* While the scene's files load, the still mark holds the frame, so it is never empty. */}
+        {!placeholderGone && (
+          <div className={`story-placeholder ${ready ? 'is-done' : ''}`} aria-hidden>
+            <img src="/brand/indelible-mark-opaline-cube-256.webp" alt="" width={256} height={256} />
+          </div>
+        )}
         <div className="story-canvas" aria-hidden>
           {near && (
             <Suspense fallback={null}>

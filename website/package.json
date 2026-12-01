@@ -8,7 +8,10 @@
     "build": "tsc -b && vite build",
     "release": "npm run build && node scripts/precompress.mjs",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "deploy": "npm run release && site-builder deploy dist --epochs 10",
+    "speed": "node scripts/speed.mjs",
+    "warm": "node scripts/warm.mjs"
   },
   "dependencies": {
     "@indelible/shared": "*",

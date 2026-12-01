@@ -31,6 +31,18 @@
 *   **The thread it follows:** the Steward's direction recorded in Imagery's sprint file the same day, *"I need to get to revenue, and not seek contests."* **The first paid pilot is Imagery's, and its record belongs in Imagery's repository**, not here.
 *   **Wound down in full at the Steward's direction.** No website edits since `9aa3e05`.
 
+### After this week: 23 November to 1 December, by 1E (recorded here because this week was never rolled)
+
+⚠ **The roll due at the end of 1 November, October's consolidation and the first §4b review have not run.** This document is still the active week; these entries belong to later weeks and are recorded here so nothing is lost, for S0 to place at the roll.
+
+*   **23 and 24 November: the CoBuild site and the architecture note.** Measured CoBuild's live site (12 to 13 s uncached reads, 5-minute caching, `--epochs 1`), found both sites' files expiring 1 December, and wrote the note on how this site is built and why, which the Steward sent to CoBuild's website team. Filed as `technical/ledger/2026-11-24_SITE_ARCHITECTURE_NOTE_TO_COBUILD.md` and registered in `technical/README.md`. The 26 October wind-down committed as `30ba4f8`.
+*   **1 December: the site's storage lapsed and was restored.** 41 of the site's files expired at 15:10 UTC; the Steward republished (`--epochs 2`) and burned the expired blob objects, confirmed safe beforehand from both sites' sitemaps.
+*   **1 December: Positioning and Voice.** The Translation Lexicon renamed `products/brand/POSITIONING_AND_VOICE.md` at the Steward's direction and brought current: the spine question, the one purpose (trust that reaches the ground), a table of settled words, the Steward's own words from the November listening sessions (checked against the transcripts), Lemma's 41 ratified entries, the 29 October family rulings, and building in public.
+*   **1 December: the article series.** Track B, `products/articles/ARC_PROPOSAL.md` (13 articles, scoped across the whole of Lemma's corpus, Steward ruling); the partner's Track A (the 10-piece learning series and drafts of articles 1 to 5) filed beside it. **Steward, 1 December: neither is to be changed until the Steward and the partner have discussed them;** committed as `4091f37`.
+*   **1 December: building in public.** Steward ruling: *"Building in public is the path for indelible and CoBuild."* Lemma's Blocker 9 removed at the Steward's direction (recorded in Lemma's own week document). Open for the Steward: whether it also lifts `indelible.Infrastructure`'s "what, never how" rule and `indelible.Imagery`'s disclosure blockers 26 and 35.
+*   **1 December: the site's load time.** See 1E's resume block: compression and caching made standard, opening models fetched at once, a still placeholder for every story, splats suspending like models, `npm run speed` and `npm run warm`. New icons from the current mark (the old master still read "indelible.Blob").
+*   **Open, for the Steward:** whether to slim the camera and logo models; "proof of reality" in the partner's Track A, against the retired "provable reality"; the "pilot build for the Montana State Biochar Alliance project" wording, new to this repository.
+
 ---
 
 ## Current state and handoff

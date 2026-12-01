@@ -7,8 +7,12 @@
 // Measured on the 9 October build: JavaScript and CSS 71 to 87 percent smaller, the 3D models and
 // splats 19 to 26 percent, 37.0 MB to 29.7 MB in all.
 //
-// It also sets caching. Files under /assets/ carry a hash of their contents in their names, so a
-// browser keeps them for a year; everything else is kept for a day; index.html is always checked.
+// It also sets caching. Files under /assets/ carry a hash of their contents in their names, so they
+// are kept for a year. The 3D models, fonts and images are kept for 30 days: they are the slowest
+// files to read from Walrus when not cached (up to 14 seconds each, measured 1 December 2026), and
+// the portal's cache (Cloudflare, in front of wal.app) keeps a file only as long as this says.
+// So a changed model, font or image must get a NEW FILE NAME, or visitors keep the old one for up to
+// 30 days. Everything else is kept for a day; index.html and the worker files are always checked.
 //
 // After this runs, `dist/` is for Walrus only: `vite preview` would send the compressed bytes without
 // the header. Preview with `npm run build && npm run preview` instead.
@@ -26,6 +30,8 @@ const TYPES = {
 }
 const YEAR = 'public, max-age=31536000, immutable'
 const DAY = 'public, max-age=86400'
+const MONTH = 'public, max-age=2592000'
+const LONG = /^\/(3d|fonts|brand|imagery|infrastructure)\//
 
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]))
 
@@ -40,7 +46,7 @@ for (const file of walk(DIST)) {
   const ext = path.extname(file).toLowerCase()
   const h = {}
   if (TYPES[ext]) h['Content-Type'] = TYPES[ext]
-  h['Cache-Control'] = rel === '/index.html' || rel === '/registerSW.js' || rel === '/sw.js' ? 'no-cache' : rel.startsWith('/assets/') ? YEAR : DAY
+  h['Cache-Control'] = rel === '/index.html' || rel === '/registerSW.js' || rel === '/sw.js' ? 'no-cache' : rel.startsWith('/assets/') ? YEAR : LONG.test(rel) ? MONTH : DAY
   const raw = fs.readFileSync(file)
   before += raw.length
   if (COMPRESS.has(ext) && raw.length > 1024) {

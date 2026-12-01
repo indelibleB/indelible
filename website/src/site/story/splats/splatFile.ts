@@ -95,3 +95,28 @@ export async function loadSplats(url: string, signal?: AbortSignal): Promise<Spl
   }
   return { count: n, data, height, centers, sh, shHeight, shScale }
 }
+
+// The story waits for its splats the way it waits for its models (React Suspense), so a story's
+// placeholder still stays up until the splats can be drawn. One read a file, kept for the visit.
+const reads = new Map<string, { done: boolean; data: SplatData | null; wait: Promise<void> }>()
+
+/** Returns the file's splats, suspending until they have loaded; null if they could not be read. */
+export function readSplats(url: string): SplatData | null {
+  let r = reads.get(url)
+  if (!r) {
+    const entry = { done: false, data: null as SplatData | null, wait: Promise.resolve() }
+    entry.wait = loadSplats(url).then(
+      (d) => { entry.data = d },
+      (e) => { console.warn(e) },
+    ).finally(() => { entry.done = true })
+    reads.set(url, entry)
+    r = entry
+  }
+  if (!r.done) throw r.wait
+  return r.data
+}
+
+/** Starts reading a file ahead of time, for a story's prefetch. */
+export function preloadSplats(url: string) {
+  try { readSplats(url) } catch { /* still loading */ }
+}

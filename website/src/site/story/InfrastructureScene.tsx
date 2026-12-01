@@ -4,6 +4,7 @@ import { useGLTF } from '@react-three/drei'
 import * as THREE from 'three'
 import StoryCanvas from './StoryCanvas'
 import SplatCloud, { type SplatFx } from './splats/SplatCloud'
+import { preloadSplats } from './splats/splatFile'
 import { BONE, LOGO_ELEVATION, MARK_URL, coatMark, cubeTiming, lerp, placeCube, restPos, restScale, seg, settleMark } from './kit'
 import type { SceneProps } from './ScrollStory'
 
@@ -163,6 +164,8 @@ function Place({ progress, pointer, compact }: Omit<SceneProps, 'active'>) {
 }
 
 useGLTF.preload(MARK_URL, false, true)
+// The splats are the story's largest file; start reading them as soon as this scene's code arrives.
+preloadSplats(window.matchMedia('(max-width: 820px)').matches ? SPLATS_COMPACT : SPLATS)
 
 export default function InfrastructureScene({ progress, pointer, active, compact }: SceneProps) {
   return (
